@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.1 — 2026-12-06
+
+- Preserve mandatory inherited workspace and project architecture constraints in the existing Architecture Context Map, slice planning and implementation review. Verify source-owned criteria and fail acceptance on unresolved mandatory violations. No embedded workspace-specific architecture policy or new workflow state/artifact.
+
 ## 3.1.0 — 2026-12-05
 
 - Context consumes semantic applicability and knowledge kind metadata when available and derives task-specific decision/evidence views. Planning and implementation review use the same pinned rule map and phase-relevant canonical bodies. No duplicated rule authority, new mandatory artifact, stage/state coupling, or change to the fourteen transition rows. Existing 1.x catalog readers remain supported.
