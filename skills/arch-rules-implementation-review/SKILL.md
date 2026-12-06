@@ -40,6 +40,8 @@ The default catalog has related rules (for example AP-020, AP-074, AP-075 and AP
 
 ### 2. Rule-driven checks
 
+Review applicable mandatory workspace/project constraints from the finalized context map at their recorded source revisions alongside applicable AP rules. Trace the actual code and active paths against the canonical local criteria. For a local modularity or functional-core policy, inspect the affected module ownership/layout, public imports, dependency direction, effect boundaries and representative independent execution as required by that policy. Classify concrete violations of mandatory constraints as architecture findings with impact and evidence; an unresolved mandatory violation or missing required evidence fails architecture acceptance. Use the existing findings and verification artifacts. This method supplies no universal directory layout or purity requirement.
+
 For each applicable gate, read the canonical requirements and criteria at the pinned revision. Trace the affected behavior and contracts; select the smallest useful existing evidence (code path, contract test, integration outcome, measured I/O, or design artifact as appropriate). For persistence, follow actual driver execution when the selected rules govern atomicity, concurrency, replay or round trips. Report a concrete architecture finding when the evidence demonstrates a violation. Record relevant deviations and not-applicable reasons; refer unresolved applicability or changed scope back to context. Do not manufacture a port, test, layer or artifact merely to satisfy a generic probe.
 
 ## Output Shape
@@ -82,7 +84,7 @@ VERDICT: PASS | FAIL
   - Verification evidence is missing, relies purely on vacuous receipt mocks, or is non-deterministic.
 - **VERDICT: PASS** only when:
   - Every relevant semantic probe has concrete evidence; irrelevant probes have a justified N/A.
-  - All applicable AP rules pass without open P0, P1, or P2 findings.
+  - All applicable AP rules and mandatory workspace/project constraints pass without open P0, P1, or P2 findings or unresolved mandatory violations.
   - Residual architecture risk is clearly documented and bounded.
   - Only P3 findings (optional maintainability observations, line budget smells) remain triaged.
 
