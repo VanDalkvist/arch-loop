@@ -21,7 +21,7 @@ Use the finalized Architecture Context Map from `arch-rules-context`, including 
 
 ## Decision-driven planning
 
-Use the context map's decision/evidence view if present. Group the applicable canonical rules by the slice's real choices and boundaries, even when their catalog modules differ. Carry design constraints and expected review evidence into the saved plan; identify evidence required before implementation. Where an applicable rule has no assigned decision or evidence group, resolve its role with the context skill. Keep phase views compact and reference AP IDs rather than repeat rule bodies. Do not use phase membership to exclude a requirement.
+Use the context map's decision/evidence view if present. Group the applicable canonical rules by the slice's real choices and boundaries, even when their catalog modules differ. Carry design constraints and expected review evidence into the saved plan; identify evidence required before implementation. Where an applicable rule has no assigned decision or evidence group, resolve its role with the context skill. Keep phase views compact and reference AP IDs rather than repeat rule bodies. Carry applicable mandatory workspace/project constraints from the same context map into each affected slice with their canonical locator and acceptance evidence. Where a local constraint governs module layout, dependency boundaries or purity, plan the actual ownership, import/entrypoint changes and behavioral checks required by that constraint; preserve existing project-approved scope. Do not use phase membership to exclude a requirement.
 
 ## Planning Method
 
@@ -37,7 +37,7 @@ Use the context map's decision/evidence view if present. Group the applicable ca
 ```markdown
 ### Slice N: <behavior / vertical capability>
 - Boundary: <layer/component>
-- AP gates: AP-... (decision/constraint and intended evidence for this slice)
+- Architecture gates: AP-... and applicable workspace/project rule IDs (decision/constraint and intended evidence for this slice)
 - Evidence before change: <behavioral red test or concrete non-code inspection>
 - Implementation: <smallest complete path satisfying applicable gates>
 - Verification: <observable outcome and evidence required by selected rules>
