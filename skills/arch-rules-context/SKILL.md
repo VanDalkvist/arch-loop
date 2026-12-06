@@ -26,7 +26,7 @@ Create a small architecture context map before planning or coding. Do not copy t
 
 ## Workflow
 
-1. Read the current project architecture/spec and any project-owned policy or AGENTS.md.
+1. Read the current project architecture/spec, applicable inherited workspace instructions and project-owned policy or AGENTS.md. Resolve linked canonical architecture constraints at their current authorized source revision. In the Architecture Context Map, record applicable mandatory workspace/project rules separately from AP IDs (stable local ID or section, source/revision, applicability, concrete constraint and evidence). Preserve these obligations alongside the baseline throughout planning and review; resolve conflicts or missing required sources before finalizing. Local policy may strengthen a baseline within its authority and may not waive applicable critical AP rules.
 2. Locate the arch-rules baseline:
    - Prefer a project-pinned copy or project policy pointer.
    - Then use a baseline URL or repository explicitly named by the user.
@@ -65,6 +65,7 @@ Architecture Context Map
 - Rule locators and applicability decisions: AP-ID -> status, path, reason
 - Future-stage relevant rules: ...
 - Archived/local references and unresolved applicability: ...
+- Mandatory workspace/project gates: <rule ID or section, source/revision, applicability, expected evidence>
 - Critical AP gates: AP-...
 - Baseline AP gates: AP-...
 - Not applicable: AP-... because ...
