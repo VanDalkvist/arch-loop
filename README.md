@@ -1,6 +1,6 @@
 # Arch Loop
 
-**Версия workflow: 3.1.1** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
+**Версия workflow: 3.1.2** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
 
 Навыки для агентов, которые запускают архитектурно-осмысленный цикл улучшения репозитория: review -> plan -> fix -> verify -> learn.
 
