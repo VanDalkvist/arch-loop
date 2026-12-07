@@ -26,7 +26,7 @@ Create a small architecture context map before planning or coding. Do not copy t
 
 ## Workflow
 
-1. Read the current project architecture/spec, applicable inherited workspace instructions and project-owned policy or AGENTS.md. Resolve linked canonical architecture constraints at their current authorized source revision. In the Architecture Context Map, record applicable mandatory workspace/project rules separately from AP IDs (stable local ID or section, source/revision, applicability, concrete constraint and evidence). Preserve these obligations alongside the baseline throughout planning and review; resolve conflicts or missing required sources before finalizing. Local policy may strengthen a baseline within its authority and may not waive applicable critical AP rules.
+1. Read the current project architecture/spec, applicable inherited workspace instructions and project-owned policy or AGENTS.md. Resolve linked canonical architecture constraints at their current authorized source revision. In the Architecture Context Map, record applicable mandatory workspace/project rules separately from AP IDs (stable local ID or section, source/revision, applicability, concrete constraint and evidence). Preserve these obligations alongside the baseline throughout planning and review. Reconcile the map against the mandatory local/workspace policy sections declared by the governing instructions, independently of which IDs are already in the map. For each mandatory rule in those sections, record applicable / not applicable (with reason) or unresolved, plus its source revision and evidence obligation. Resolve missing or unreadable sources, omitted IDs, conflicts and unresolved applicability before finalizing. Local policy may strengthen a baseline within its authority and may not waive applicable critical AP rules.
 2. Locate the arch-rules baseline:
    - Prefer a project-pinned copy or project policy pointer.
    - Then use a baseline URL or repository explicitly named by the user.
@@ -34,17 +34,18 @@ Create a small architecture context map before planning or coding. Do not copy t
    - Apply the catalog source and selection contract above. If the selected baseline cannot be read, stop before planning or implementation. Do not invent rules or continue with generic best practices.
 3. Identify the project stage: `mvp`, `prod`, or `scale`, using the owner's current policy and actual operational evidence. Stage-gated rules become mandatory at their stated threshold as defined by the canonical policy and each applicable rule. Real data/security/external obligations remain protected on any stage. If unclear, record uncertainty and the bounded assumption.
 4. Build an `Architecture Context Map`:
+   - Mandatory workspace/project gates with source revisions and explicit applicability dispositions.
    - Applicable critical AP rules.
    - Applicable baseline AP rules.
    - Guidelines that materially affect the design.
    - Explicitly non-applicable stack rules, such as frontend or database rules for a CLI-only project.
    - Known deviations. A deviation from `baseline` must point to a project-owned policy entry; a feature spec alone is not enough.
    - Open implementation decisions that must be settled in the plan.
-5. Update the provisional map after intent/research; settle material open decisions before plan writing. If a proposed direction violates a `critical` AP rule, stop and call out the architecture conflict before planning implementation.
+5. Update the provisional map after intent/research; settle material open decisions before plan writing. If a proposed direction violates a `critical` AP rule or an applicable mandatory local/workspace rule, stop and call out the architecture conflict before planning implementation.
 
 ## Decision and evidence view
 
-For the current task, group applicable rules by the actual engineering decisions and affected boundaries, regardless of catalog module. Maintain one applicability decision per AP-ID and one canonical source revision. Use the selected canonical bodies to derive a compact view:
+For the current task, group applicable rules by the actual engineering decisions and affected boundaries, regardless of catalog module. Maintain one applicability decision per rule ID (qualified by its source where necessary) and one canonical revision per source. Use the selected canonical bodies to derive a compact view:
 
 - Design/context: choices to settle now, governing AP-IDs, constraints and tradeoffs.
 - Planning: affected slice/contract, AP-IDs and evidence that must be designed before execution.
