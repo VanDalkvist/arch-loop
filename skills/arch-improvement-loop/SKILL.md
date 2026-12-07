@@ -76,7 +76,7 @@ In state S9 (Verify Gate), the orchestrator launches two parallel independent ve
 The S9 gate is passed ONLY when BOTH reviewers produce their required verification artifacts with `VERDICT: PASS`. If either reviewer reports `FAIL`:
 - Findings are triaged (`fix-now`, `log-only`, `blocked`).
 - Unresolved P0/P1/P2 issues return to S8 within the verified scope, to S6 for a plan revision within that scope, or to S5 when scope changes. Any open P0, P1, or P2 finding triggers `VERDICT: FAIL` in the review gate.
-- Advancing to S10 (Ledger Update) is blocked until both circuits pass or the failure is explicitly marked `blocked` with user approval.
+- If both circuits pass, record the PASS receipt in S10. If required verification cannot be completed, record the actual FAIL/BLOCKED/NOT_RUN evidence in the existing ledger and continue independent authorized work where possible. Recording a blocker requires no owner approval. Independent acceptance remains incomplete; the target operating contract governs delivery separately. Ask the owner only for a concrete missing authorization or indispensable owner action.
 
 ### Orchestrator Evidence Gate (Pre-S10 Invariant)
 
@@ -87,7 +87,7 @@ Before advancing from S9 to S10, the lead orchestrator must independently inspec
 In S5, classify every finding from S4 using the fix decision rules defined in `arch-improvement-review`:
 - `fix-now`: Bounded P0/P1/P2 defects with an available verification path -> advance to S6.
 - `log-only`: Style, optional cleanup, or low-value refactors -> record in ledger and exclude from plan.
-- `blocked`: Changes needing product approval, secret handling, or migrations -> halt or escalate.
+- `blocked`: A concrete missing authorization, unavailable prerequisite or unresolved material risk blocks the affected change. Record it and continue independent authorized work; ask for owner action only where required.
 
 After preliminary triage, MUST load and invoke [arch-improvement-scope-filter](../arch-improvement-scope-filter/SKILL.md) from the same resolved workflow revision. Pass established intent, finalized Architecture Context Map, findings/triage and authorization. Require its Scope Decision in the existing triage artifact. Missing skill, unreadable source, missing decision or BLOCKED status blocks S6; record the exact gap. S6 consumes a READY decision only. REVIEW_ONLY / NO_SELECTED_FIXES route to S10. Material changes to requirements or selected scope invalidate the decision; return to S5 (refresh the architecture context when affected). The scope-filter skill owns the selection method; the loop owns dispatch, artifact presence and allowed transitions.
 
