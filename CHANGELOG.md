@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.2 — 2026-12-07
+
+- Close the mandatory local/workspace rule coverage gap in context, planning and review. Reconcile declared governing sources and dispositions before acceptance; align orientation and evidence output. No workspace-specific rules or new workflow stages.
+
 ## 3.1.1 — 2026-12-06
 
 - Preserve mandatory inherited workspace and project architecture constraints in the existing Architecture Context Map, slice planning and implementation review. Verify source-owned criteria and fail acceptance on unresolved mandatory violations. No embedded workspace-specific architecture policy or new workflow state/artifact.
