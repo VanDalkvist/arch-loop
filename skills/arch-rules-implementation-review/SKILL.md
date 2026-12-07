@@ -40,7 +40,7 @@ The default catalog has related rules (for example AP-020, AP-074, AP-075 and AP
 
 ### 2. Rule-driven checks
 
-Review applicable mandatory workspace/project constraints from the finalized context map at their recorded source revisions alongside applicable AP rules. Trace the actual code and active paths against the canonical local criteria. For a local modularity or functional-core policy, inspect the affected module ownership/layout, public imports, dependency direction, effect boundaries and representative independent execution as required by that policy. Classify concrete violations of mandatory constraints as architecture findings with impact and evidence; an unresolved mandatory violation or missing required evidence fails architecture acceptance. Use the existing findings and verification artifacts. This method supplies no universal directory layout or purity requirement.
+Before evaluating PASS, reconcile the received context map with the governing instruction sources and their declared mandatory policy sections, at the recorded authorized revisions. Verify each relevant mandatory local/workspace rule has a disposition and evidence; a missing source, omitted ID, unresolved applicability or unfulfilled mandatory obligation blocks acceptance and returns to context where required. Review applicable mandatory workspace/project constraints from the finalized context map alongside applicable AP rules. Trace the actual code and active paths against the canonical local criteria. For a local modularity or functional-core policy, inspect the affected module ownership/layout, public imports, dependency direction, effect boundaries and representative independent execution as required by that policy. Classify concrete violations of mandatory constraints as architecture findings with impact and evidence; an unresolved mandatory violation or missing required evidence fails architecture acceptance. Use the existing findings and verification artifacts. This method supplies no universal directory layout or purity requirement.
 
 For each applicable gate, read the canonical requirements and criteria at the pinned revision. Trace the affected behavior and contracts; select the smallest useful existing evidence (code path, contract test, integration outcome, measured I/O, or design artifact as appropriate). For persistence, follow actual driver execution when the selected rules govern atomicity, concurrency, replay or round trips. Report a concrete architecture finding when the evidence demonstrates a violation. Record relevant deviations and not-applicable reasons; refer unresolved applicability or changed scope back to context. Do not manufacture a port, test, layer or artifact merely to satisfy a generic probe.
 
@@ -69,8 +69,8 @@ If finishing implementation, give a short pass/fail summary:
 
 ```markdown
 Architecture verification
-- Passed: AP-...
-- Not applicable: AP-...
+- Passed: AP-... and applicable local/workspace rule IDs, with evidence
+- Not applicable: rule IDs and reasons
 - Semantic Probes: <evidence-backed PASS / justified N/A per probe>
 - Residual risk: ...
 
