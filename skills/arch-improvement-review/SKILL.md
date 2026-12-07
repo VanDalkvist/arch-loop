@@ -21,6 +21,10 @@ Review against:
 - Error handling, config validation, observability, and operability.
 - Tests that are missing around changed or risky behavior.
 
+## Mechanical architecture evidence
+
+When a project or its workspace declares an executable architecture sensor, invoke its source-owned public command during the existing review of the affected graph. Read the applicable rule configuration, source revision, scan coverage, exclusions and actual diagnostics. Use findings as candidates: inspect the concrete dependency edge, owning public contract and runtime versus type-only or test-only relationship. Retain observed paths and rule IDs in the existing findings and evidence artifacts. Report execution failure or incomplete graph coverage separately from architecture findings. A clean sensor report supports only the rules and graph actually evaluated. Re-run the relevant sensor at a coherent verification checkpoint when a selected fix changes its graph. Preserve native project tests and independent S9 evidence. Prefer one scoped execution; keep expensive audits outside routine edits and avoid duplicate analyzers. Sensor adoption and specific tools remain governed by the project or workspace; no new state or mandatory tool dependency.
+
 ## Technical failure evidence gate
 
 For each technical failure, establish the cause before recommending a repair. Use `superpowers:systematic-debugging` where available, following project policy. In dependency/integration failures resolve the actual version, platform and provider; search public upstream documentation, issue trackers/discussions, release notes and pinned source/tests for the exact sanitized symptom. Apply any project rule requiring this search for every failure. Record source URLs, observed evidence, a root-cause hypothesis and the smallest discriminating reproduction in the existing finding/plan/ledger. If search or the runtime is unavailable, state that limitation and distinguish verified local evidence from hypotheses. Protect secrets/private payloads in search and repros.

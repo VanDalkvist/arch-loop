@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.3 — 2026-12-07
+
+- Consume project-owned mechanical architecture diagnostics in the existing review and verification checkpoints. Distinguish candidate edges, graph coverage and execution failure; preserve portable policy ownership and independent acceptance. No required analyzer or extra state.
+
 ## 3.1.2 — 2026-12-07
 
 - Close the mandatory local/workspace rule coverage gap in context, planning and review. Reconcile declared governing sources and dispositions before acceptance; align orientation and evidence output. No workspace-specific rules or new workflow stages.
