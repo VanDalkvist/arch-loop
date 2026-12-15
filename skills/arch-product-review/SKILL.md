@@ -60,69 +60,13 @@ Actively execute real commands or interactions across three mandatory journeys:
   - Are internal exceptions or raw stack traces shielded from the user?
   - Does failure or cancellation leave background processes, locks, or dirty files hanging?
 
-## Severity Classification (User-Impact Focused)
+## Classify user impact
 
-- **P0 (Catastrophic / Blocker):**
-  - Data loss, corruption, or irreversible destructive action without explicit user confirmation.
-  - Process hangs indefinitely or enters an infinite loop without exiting.
-  - False success: reporting success while the operation silently failed or dropped user data.
-- **P1 (Critical Journey Failure):**
-  - Primary happy path is broken or impossible to complete.
-  - Command crashes with an unhandled runtime error or exits silently with zero feedback.
-  - Inability to recover from a common user mistake without manual database/file intervention.
-- **P2 (Degraded Experience / Unhandled State):**
-  - Unhelpful error message that dumps a raw stack trace or internal error code without next-step guidance.
-  - Blank output or silent exit on empty data without explaining what happened.
-  - Long-running operation with zero feedback, leaving the user unsure if the system is hung.
-  - Broken CLI contract (wrong exit code, unformatted output blob).
-- **P3 (Cosmetic / Minor Polish):**
-  - Minor phrasing, typos, formatting, alignment, or non-blocking ergonomic suggestions.
+Use [arch-review's severity definitions](../arch-review/SKILL.md#finding-format). For example, catastrophic data loss or indefinite hang is P0; a failed primary journey or hollow acknowledgement is P1; degraded feedback, recovery or a secondary edge case is P2 where the consequence is bounded. Cosmetic polish is P3. Grade actual impact; keep one severity authority.
 
-## Structured return to Arch Loop
+## Return and verdict
 
-When invoked in S9, return public-surface scenario evidence, findings, coverage and verdict via the [review artifact contract](../arch-review/references/review-artifact.md). Preserve caller-assigned identity, candidate and scope. The caller supplies rule-source identity for attribution; product review stays black-box and may leave rule mapping unresolved instead of inspecting implementation. Do not claim independent execution if unavailable. Record skipped, blocked and unsafe-to-run scenarios explicitly. No product repairs or external side effects beyond the authorized test scope.
-
-## Canonical Output Format
-
-```markdown
-# Продуктовое ревью [S9b: Product Verify Gate]
-
-## 1. Executed User Journeys
-1. **Happy Path:** `<command or action>` -> `<outcome: PASS / FAIL / issues>`
-2. **Empty / Cold-Start:** `<command or action>` -> `<outcome: PASS / FAIL / issues>`
-3. **Error Recovery:** `<command or action>` -> `<outcome: PASS / FAIL / issues>`
-
-## 2. Findings
-- [P1/P2/P3] <title>
-  - Journey: Happy Path | Empty State | Error Recovery
-  - Action: <exact command or input supplied>
-  - Expectation: <what a user or calling agent legitimately expects>
-  - Reality: <what the system actually printed or did>
-  - Fix decision: fix-now | log-only | blocked
-
-(If no defects are found, state: "Findings: - None")
-
-## 3. Product Verification
-- Primary Journey Complete: YES | NO
-- Feedback & Error Clarity: YES | NO
-- Clean State & Clean Exit: YES | NO
-- Residual User Risk: ...
-
-## Итоговый вердикт
-VERDICT: PASS | FAIL
-```
-
-## Verdict Rules
-
-- **VERDICT: FAIL** if:
-  - Any unresolved P0, P1, or P2 findings exist (P0, P1, and P2 are all blocking defects that fail the review gate).
-  - The primary happy path failed to complete.
-  - Silent failure or false success is detected.
-- **VERDICT: PASS** only when:
-  - All target journeys were tested through real execution.
-  - The primary happy path succeeds completely.
-  - No open P0, P1, or P2 findings exist.
-  - Only P3 findings (minor polish or cosmetic suggestions) remain triaged as `log-only`.
+Return actual public-surface scenario evidence, findings, coverage and circuit verdict using the [shared review artifact contract](../arch-review/references/review-artifact.md). Preserve caller-assigned identity, candidate and scope. The caller supplies rule-source identity for attribution; product review stays black-box and may leave rule mapping unresolved. Report each of the three golden journeys with exact action, expected and observed outcome, verification evidence and any skipped, blocked or unsafe-to-run scenario. Acknowledgements alone do not satisfy the primary journey. Standalone review uses the same verdict semantics and a readable rendering of the same findings, journeys and residual risks. No product repairs or external side effects beyond the authorized test scope.
 
 ## Common Mistakes
 

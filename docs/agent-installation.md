@@ -4,7 +4,7 @@ Use this guide when an agent is asked to install the Arch Loop pack.
 
 ## Install Contract
 
-5.0.0 changes review routing and artifact contracts; reinstall all twelve skills, including their reference directories, from the same revision. The 4.0.0 skill ID migration remains historical. Use the existing install scripts for upgrades; they move only the twelve old names to a sibling `arch-loop-retired-v3` directory outside active discovery and preserve other skills. If a backup already exists for a retired name, resolve the collision manually before continuing. A fresh copy-only installation is sufficient only in a clean skill directory.
+6.0.0 uses source receipt schema version 2. Install all twelve skills including references from one revision. Use the current install scripts. Historical skill-ID migrations are recorded in CHANGELOG; the active installer only installs current skills. If an old independent installation still exposes retired names, resolve it outside active discovery under the host's data-preservation policy. No automatic deletion of user files.
 
 Install every directory under `skills/`:
 
@@ -45,7 +45,7 @@ The three architecture-rule skills are included in this package and can be invok
 
 The target project must provide or point to an architecture-rules baseline. If it does not, use the default public baseline documented by `arch-context`: https://github.com/ai-meatbags/arch-rules
 
-Before running `arch-loop`, resolve a readable baseline and ensure `arch-context` supports preflight and finalization. S2 produces the provisional map; S3 finalizes it after intent/research. Record the installed source revision and workflow VERSION.
+Before running `arch-loop`, resolve a readable baseline and ensure `arch-context` supports preflight and finalization. S2 finalizes the map for review-only; for an improvement cycle S3 finalizes it after intent/research. Record the installed source revision and workflow VERSION.
 
 Fail fast if any dependency is missing:
 

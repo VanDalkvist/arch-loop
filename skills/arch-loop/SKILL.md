@@ -5,7 +5,7 @@ description: "Use for an explicitly requested repository review or architecture 
 
 # Arch Loop
 
-Workflow contract: 5.0.0. Version source: repository `VERSION`.
+Workflow contract: 6.0.0. Version source: repository `VERSION`.
 
 ## Purpose
 
@@ -19,7 +19,7 @@ Hard rules:
 
 - No code edits before a written Superpowers plan exists for the selected fixes.
 - No plan before memory, orientation, and architecture context are loaded.
-- No fix execution outside the plan, except to unblock a verification command; log the exception.
+- Fix execution requires the reviewed scope and plan; refresh the plan through S5/S6/S7 for material changes. Review-only never grants repair authority, including verification-command repairs.
 - Every attempted state returns its required artifact or an explicit failure receipt naming missing evidence. Missing required evidence blocks acceptance or execution, not finalization.
 - Repository integration, version-control strategy, release, and activation belong to the target project's operating contract. This loop supplies scoped verification evidence and does not prescribe delivery mechanics.
 - Use an explicitly authorized scope. Clarify material ambiguity; request approval only when the applicable operating contract or authorization requires it. For a settled task, record the existing intent.
@@ -33,7 +33,7 @@ Resolve caller intent and authority before selecting a route. Ordinary developme
 - Explicit review (including «поревьюй», «поревьюй ещё раз»): use the review-only route. A bare repository/change review requires both S9 circuits. If the caller explicitly restricts the review to one circuit, record the excluded circuit NOT_RUN and overall independent acceptance incomplete. S0/S1/S2 hydrate target, applicable context and prior receipts; finalize the context map for the requested scope without creating a plan. Then S9 -> S10 -> S11 -> S12. Review alone grants no product repair, branch move, publication or delivery authority.
 - Explicit full Arch Loop / authorized improvement: use S0–S8 and required S9 verification. Every unsuccessful round still enters S10/S11 before scoped remediation, replanning, next slice or stop. Existing applicable acceptance and project delivery obligations remain in force.
 - «следующий виток» / continue improvement: start S1 using the saved checkpoint, refresh orientation and intent, and proceed under existing or newly granted execution authority. A request to fix findings enters S5 only after current context, findings and authority are established. Review-only findings do not grant repair authority.
-- A subsequent review request creates a fresh review round even on an unchanged candidate. Resume an interrupted persistence attempt with original IDs rather than rerunning completed reviewers. S12 ends the invocation; a new invocation recovers the S11 checkpoint and enters S1 or S9. No pending background work or implicit next-cycle approval is required.
+- A subsequent review request creates a fresh round even on an unchanged candidate. To resume an interrupted write, hydrate the authorized target and recover the original receipt bytes, IDs and checkpoint locator via `arch-ledger`, then enter S10 directly; do not dispatch S9 again. If recovery is impossible, record the missing evidence and terminate that attempt. A later fresh review links the incomplete round and uses new IDs. S12 ends the invocation; new invocations enter S1, S9 after hydration, or S10 for persistence recovery.
 
 ## State Machine
 
@@ -41,7 +41,7 @@ Resolve caller intent and authority before selecting a route. Ordinary developme
 | --- | --- | --- | --- |
 | S0 Bootstrap | `superpowers:using-superpowers`, local project instructions | Target root, source revision, existing changes, mode and authority | S1; S10 if blocked |
 | S1 Memory Load | `arch-memory` | Active memory lessons or `none` | S2; S10 if blocked |
-| S2 Orientation | `arch-orientation`, `arch-context` | Architecture Context Map; finalized for explicit review | S9 for review-only; S3 for improvement; S10 if blocked |
+| S2 Orientation | `arch-orientation`, `arch-context` | Architecture Context Map; finalized for explicit review | S9 for review-only; S3 for new improvement; S5 for authorized repair of recovered findings; S10 for persistence resume or blocked context |
 | S3 Intent & Research | `superpowers:brainstorming` when applicable, relevant research, `arch-context` | Established intent and finalized Architecture Context Map | S3a; S10 if blocked |
 | S3a Legacy Discovery | `arch-legacy-discovery` | Bounded candidate packet or explicit SKIPPED/NOT_RUN | S4; S10 if blocked |
 | S4 Review | `arch-review`, `arch-implementation-review` | Structured source review receipt (arch-review, incorporating architecture findings) and severity-ranked findings | S5; S10 if blocked |
@@ -49,9 +49,9 @@ Resolve caller intent and authority before selecting a route. Ordinary developme
 | S6 Plan Write | `superpowers:writing-plans`, `arch-slice-planning` | Saved Superpowers plan with checkbox steps | S7; S10 if blocked |
 | S7 Plan Review | `arch-slice-planning`, `superpowers:writing-plans` | Critical review of the plan before execution | S8 if sound; S6 for plan gaps; S5 if scope changes; S10 if blocked |
 | S8 Execute Fix Slice | `arch-fix`, `superpowers:test-driven-development` | Red/green evidence or documented non-code validation | S9 for selected slice verification; S10 if blocked |
-| S9 Verify Gate | `superpowers:verification-before-completion`, `arch-implementation-review`, `arch-product-review` | Terminal structured receipts for both circuits, actual acceptance and coverage | S10 for every terminal attempt |
-| S10 Ledger Update | `arch-ledger` | Source review artifact paths, persistence/readback outcome and cycle checkpoint | S11, including persistence failure |
-| S11 Learn Gate | `arch-memory` | Learning outcome, source links and resumable checkpoint | S12 for review-only or stop; S1 / S9 on authorized continuation; S5 / S6 / S8 for authorized full-cycle follow-up |
+| S9 Verify Gate | `superpowers:verification-before-completion`, `arch-review` + `arch-implementation-review` (one architecture/code circuit), `arch-product-review` | Terminal structured receipts for both circuits, coverage and provisional acceptance | S10 for every terminal attempt |
+| S10 Ledger Update | `arch-ledger` | Available receipts or actual attempted-state failure evidence, persistence/readback, final acceptance and checkpoint or explicit loss | S11, including persistence failure |
+| S11 Learn Gate | `arch-memory` | Learning outcome and existing checkpoint or explicit persistence blocker | S12 for review-only, persistence failure or stop; S1 / S9 on authorized continuation; S5 / S6 / S8 for authorized full-cycle follow-up |
 | S12 Stop | `arch-ledger` | Final summary, checkpoint locator or persistence blocker | terminal |
 
 ## Context and Planning Rules
@@ -77,20 +77,18 @@ Require the executor to follow the reviewed plan and the execution/evidence cont
 
 ### Two-Circuit Parallel Verification (S9)
 
-Freeze reviewed candidate, scope, authority, workflow/baseline revisions and applicable expected evidence. Allocate a round ID and a review ID for each circuit. Dispatch the two independent circuits in parallel when the host supports it:
+Freeze authority, applicable context, expected coverage, candidate and review scope using the [common review artifact contract](../arch-review/references/review-artifact.md). For change reviews resolve the actual base and candidate diff, including exclusions, before dispatch; inspect the same range against the settled intent. Record governing policy revisions separately from candidate policy changes. Allocate a round ID and distinct review IDs for the two circuits. Dispatch independently, in parallel when supported:
 
-1. Architectural reviewer: `arch-implementation-review`, with finalized map and scoped change.
+1. Architecture/code reviewer: load `arch-review` for general review scope and technical evidence gates and `arch-implementation-review` for applicable architecture probes. One reviewer owns one architecture receipt.
 2. Product reviewer: `arch-product-review`, with public surfaces, intended outcomes, candidate identity and safe execution limits. Preserve black-box isolation.
 
-Run the required verification skill and consume actual terminal reviewer returns under the [common review artifact contract](../arch-review/references/review-artifact.md). The lead inspects the actual candidate and returned evidence; a dispatch acknowledgement, inline substitute, missing artifact, changed candidate or malformed result cannot establish independent acceptance. When independence or a required execution surface is unavailable, preserve available evidence and the exact BLOCKED/NOT_RUN gap. Do not invent a reviewer or a result.
+Run `superpowers:verification-before-completion` and reconcile actual terminal returns with the frozen scope and evidence using the common contract. The lead checks the actual diff or declared repository scope and accounts for concurrent changes. A changed candidate requires fresh evidence for affected coverage. Dispatch acknowledgement, inline evidence, missing results or malformed receipts cannot establish independent acceptance; retain real partial evidence and actual execution provenance. The reviewer owns its circuit verdict; the orchestrator determines provisional acceptance at S9 and finalizes aggregate acceptance with S10 persistence evidence under the common contract.
 
-Both independent circuit verdicts must be PASS, their coverage and evidence sufficient, and no open P0/P1/P2 or unresolved mandatory obligation may remain for overall acceptance PASS. A confirmed blocking finding yields FAIL; missing required proof prevents PASS. Record actual verdict and completion separately. Do not mark an unexecuted required circuit N/A.
-
-**Every terminal attempt enters S10, regardless of verdict.** S10 validates/persists/readbacks the receipts and records a checkpoint; S11 evaluates learning even for an incomplete or failed attempt. A failed write is an explicit persistence blocker, with recoverable evidence and original IDs retained. It cannot be described as saved, and an overall PASS is not established without valid durable receipts. Stop with the recovery locator if persistence is blocked; resume the same write before dependent continuation. After S11, review-only returns control to the caller. In an explicitly authorized full cycle, select the next planned slice (S8), bounded remediation (S8), plan revision (S6), scope change (S5) or new independent round (S9) only under existing authority and relevant guards. A new review of a changed candidate gets fresh evidence. A subsequent user-observed result is scoped evidence (candidate, scenario, expected/observed effect, source); it cannot substitute for unseen checks or independent execution. Never repair inside S9 or silently lower a verdict to make progress.
+Every terminal attempt enters S10; `arch-ledger` owns persistence, recovery and readback. For early failures in S0–S8 record only actual attempted states and available evidence; do not manufacture S9 receipts or select an unverified repository to write them. S11 evaluates learning after S10. A persistence blocker returns through S11 to S12 and can resume at S10 as described under Entry and continuation. Review-only returns control after S11. An authorized full cycle can select the next reviewed slice or bounded in-plan remediation at S8, replan at S6/S7, return to S5 on scope change, or start a fresh S9 when evidence changes; existing plan and authority guards apply. User-observed outcomes are scoped evidence of the exact candidate and scenario, not a substitute for unseen checks or independent execution.
 
 ## Triage Gate (S5)
 
-In S4, `arch-review` owns the discovery receipt; `arch-implementation-review` contributes original architecture evidence and findings. Preserve and validate the discovery receipt through `arch-ledger` in S5 before any selected fixes execute. In S5, classify every finding from S4 using the fix decision rules defined in `arch-review`:
+In S4, `arch-review` owns the discovery receipt; `arch-implementation-review` contributes original architecture evidence and findings. Preserve and validate the discovery receipt through `arch-ledger` in S5 before any selected fixes execute. In S5, classify findings from the current S4 or recovered S9 receipts using the fix decision rules defined in `arch-review`:
 - `fix-now`: Bounded P0/P1/P2 defects with an available verification path -> advance to S6.
 - `log-only`: Style, optional cleanup, or low-value refactors -> record in ledger and exclude from plan.
 - `blocked`: A concrete missing authorization, unavailable prerequisite or unresolved material risk blocks the affected change. Record it and continue independent authorized work; ask for owner action only where required.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.0.0 — 2026-12-15
+
+- Restore general code-review scope inside the existing architecture/code circuit; pin actual diff base/candidate and exclusions for change reviews.
+- One verdict authority, explicit per-circuit versus aggregate acceptance, receipt schema version 2 with cross-field guards. Historical receipts remain immutable at their pinned schema revision.
+- Explicit S10 persistence resume, conflict and lost-evidence outcomes; early blocked states retain real evidence only. Remove superseded reviewer verdict/output templates and historical v3 migration logic from active installers. Keep all twelve skill IDs and two circuits.
+- Native schema tests exercise adversarial combinations; live independent agent acceptance remains a separate requirement.
+
 ## 5.0.0 — 2026-12-15
 
 - Explicit review entry at S9 after context hydration; review-only always finalizes S10/S11 and returns control. Full improvement cycles retain scoped remediation after recording each terminal attempt. Ordinary development does not implicitly schedule S9.

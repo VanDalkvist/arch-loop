@@ -19,13 +19,13 @@ Use the first existing project-local file:
 
 If none exists, create the same directory family selected by `arch-memory`.
 
-## Persist review rounds
+## Persist and resume review rounds
 
-For S4/S9 consume original structured receipts under the [review artifact contract](../arch-review/references/review-artifact.md). Store them in `reviews/<reviewId>.json` beside the selected ledger; record relative locators and exact candidate identity in the cycle section. Use existing project-approved storage and access boundaries. Review IDs are immutable per attempt; compare existing content before a retry, reuse an identical receipt, and record a conflict rather than overwriting different evidence. Do not duplicate a cycle/round entry on retry.
+Consume the original receipts under the [review artifact contract](../arch-review/references/review-artifact.md). Store them in `reviews/<reviewId>.json` beside the selected ledger, subject to project storage and access rules. Preserve original bytes and record the actual round identity, receipt locators, scope and candidate. Use the existing authorized host/project artifact surface to retain original returns as soon as available, before relying on conversational context alone. Record a recovery locator only if the bytes can actually be recovered. No new storage service is required.
 
-Validate against the referenced native JSON Schema with available trusted tooling, check semantic invariants from the contract and read actual saved content back. If validation or write/readback cannot be completed, preserve available sanitized receipt (or a failure receipt) through the authorized path, name the exact gap, and return BLOCKED or NOT_VERIFIED persistence. Do not fabricate missing findings or rerun reviewers solely because a write failed.
+Validate incoming receipts with the referenced native JSON Schema and semantic checks; read back the saved content. For a failed write or interrupted S10, recover the original bytes and IDs from the actual locator. Check destination: identical content is success; different content at the same identity is a conflict; absent content may be written from the original. Never overwrite conflicting evidence or rerun reviewers solely to retry a write. If the original is lost, record the missing evidence and stop that attempt; a later explicitly requested review has new IDs and links the incomplete attempt. Without an authorized destination or recoverable source report the blocker in the available authorized context, with no false saved status or invented locator. When native validation cannot run, preserve the provisional receipt and mark validation NOT_VERIFIED.
 
-Persist the S4 discovery receipt at S5 before execution; S10 links it rather than rewriting it. S10 records every terminal attempt, including FAIL, BLOCKED and NOT_RUN. The human ledger references original receipts and preserves triage, repair and follow-up decisions; render summaries from those fields without reclassifying evidence. Record overall verification, persistence status, unresolved checks and the next permissible route. S11 adds its learning outcome and links to the same checkpoint; verify the updated record. A failed checkpoint write remains explicit.
+Persist S4 discovery at S5 before execution; S10 links it. At S10 record every terminal attempt including early blocked states; store only actual receipts and state failure evidence, never fabricate unattempted S9 results. Use one round subsection with separate review completion, verdict, acceptance, validation, persistence and next route. S11 adds its learning outcome and references to this checkpoint and reads back the update; an unavailable checkpoint remains an explicit blocker. Historical receipts stay immutable and refer to their original workflow/schema revision; new receipts use the current schema only.
 
 ## What To Record
 
@@ -39,8 +39,9 @@ Append one section per cycle and one subsection per review round using its round
 - Source candidate, workflow and rule revisions:
 - Context / plan locator:
 - Source review receipts (reviewIds and paths):
-- Completion and acceptance verdict:
-- Persistence/readback status and failure reason:
+- Review completion and circuit verdicts:
+- Overall acceptance:
+- Validation and persistence/readback status, failure reason and available recovery locator:
 - Learning outcome and references (S11):
 - Next permissible route / resume locator:
 

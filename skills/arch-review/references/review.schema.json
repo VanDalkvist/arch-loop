@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "const": 1
+      "const": 2
     },
     "reviewId": {
       "type": "string",
@@ -82,7 +82,8 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/check"
-      }
+      },
+      "uniqueItems": true
     },
     "findings": {
       "type": "array",
@@ -664,6 +665,31 @@
             "minLength": 1
           },
           "uniqueItems": true
+        },
+        "scopeKind": {
+          "enum": [
+            "change",
+            "repository"
+          ]
+        },
+        "baseRevision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "excludedPaths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -671,7 +697,28 @@
         "revision",
         "snapshot",
         "scope",
-        "paths"
+        "paths",
+        "scopeKind",
+        "baseRevision",
+        "excludedPaths"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scopeKind": {
+                "const": "repository"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "baseRevision": {
+                "type": "null"
+              }
+            }
+          }
+        }
       ]
     },
     "producer": {
@@ -824,51 +871,14 @@
           "completion": {
             "const": "COMPLETE"
           },
-          "target": {
-            "properties": {
-              "revision": {
-                "type": "string",
-                "minLength": 1
-              },
-              "snapshot": {
-                "type": "string",
-                "minLength": 1
-              }
-            }
-          },
-          "baseline": {
-            "properties": {
-              "namespace": {
-                "type": "string",
-                "minLength": 1
-              },
-              "version": {
-                "type": "string",
-                "minLength": 1
-              },
-              "revision": {
-                "type": "string",
-                "minLength": 1
-              }
-            }
-          },
-          "contextRef": {
-            "type": "string",
-            "minLength": 1
-          },
           "producer": {
             "properties": {
               "execution": {
                 "const": "independent"
-              },
-              "identity": {
-                "type": "string",
-                "minLength": 1
               }
             }
           },
           "coverage": {
-            "minItems": 1,
             "items": {
               "allOf": [
                 {
@@ -886,9 +896,6 @@
                 }
               ]
             }
-          },
-          "gaps": {
-            "maxItems": 0
           },
           "findings": {
             "not": {
@@ -1010,6 +1017,298 @@
                   }
                 }
               ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "circuit": {
+            "const": "discovery"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "producer": {
+            "properties": {
+              "skill": {
+                "const": "arch-review"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "circuit": {
+            "const": "architecture"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "producer": {
+            "properties": {
+              "skill": {
+                "const": "arch-implementation-review"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "circuit": {
+            "const": "product"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "producer": {
+            "properties": {
+              "skill": {
+                "const": "arch-product-review"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "NOT_APPLICABLE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "completion": {
+            "const": "COMPLETE"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "completion": {
+            "const": "COMPLETE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "properties": {
+              "revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "snapshot": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "scopeKind": {
+                      "const": "change"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "baseRevision": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "paths": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "baseline": {
+            "properties": {
+              "namespace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "contextRef": {
+            "type": "string",
+            "minLength": 1
+          },
+          "producer": {
+            "properties": {
+              "identity": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "FAIL"
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "coverage": {
+                "contains": {
+                  "properties": {
+                    "outcome": {
+                      "const": "FAIL"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "findings": {
+                "contains": {
+                  "properties": {
+                    "severity": {
+                      "enum": [
+                        "P0",
+                        "P1",
+                        "P2"
+                      ]
+                    },
+                    "confirmation": {
+                      "const": "confirmed"
+                    },
+                    "disposition": {
+                      "enum": [
+                        "open",
+                        "fix-now",
+                        "log-only",
+                        "blocked"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "S9"
+          },
+          "verdict": {
+            "const": "BLOCKED"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "properties": {
+                "coverage": {
+                  "contains": {
+                    "properties": {
+                      "outcome": {
+                        "const": "FAIL"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "findings": {
+                  "contains": {
+                    "properties": {
+                      "severity": {
+                        "enum": [
+                          "P0",
+                          "P1",
+                          "P2"
+                        ]
+                      },
+                      "confirmation": {
+                        "const": "confirmed"
+                      },
+                      "disposition": {
+                        "enum": [
+                          "open",
+                          "fix-now",
+                          "log-only",
+                          "blocked"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "circuit": {
+            "const": "product"
+          },
+          "verdict": {
+            "const": "PASS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "contains": {
+              "properties": {
+                "kind": {
+                  "const": "journey"
+                },
+                "outcome": {
+                  "const": "PASS"
+                }
+              }
             }
           }
         }

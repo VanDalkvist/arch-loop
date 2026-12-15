@@ -44,53 +44,9 @@ Before evaluating PASS, reconcile the received context map with the governing in
 
 For each applicable gate, read the canonical requirements and criteria at the pinned revision. Trace the affected behavior and contracts; select the smallest useful existing evidence (code path, contract test, integration outcome, measured I/O, or design artifact as appropriate). For persistence, follow actual driver execution when the selected rules govern atomicity, concurrency, replay or round trips. Report a concrete architecture finding when the evidence demonstrates a violation. Record relevant deviations and not-applicable reasons; refer unresolved applicability or changed scope back to context. Do not manufacture a port, test, layer or artifact merely to satisfy a generic probe.
 
-## Structured return to Arch Loop
+## Return and verdict
 
-When invoked by S4 or S9, return original architecture evidence, rule dispositions, findings and verdict using the [review artifact contract](../arch-review/references/review-artifact.md). Carry caller's immutable scope and identity; do not infer missing rule applicability or acceptance. For S4 return findings and coverage to `arch-review`, which owns the single discovery receipt; for S9 return your own architecture receipt. S9 requires a fresh independent invocation; if unavailable, retain actual evidence and report the gap. A standalone invocation retains its existing readable report contract.
-
-## Output Shape
-
-If reviewing code, report findings first:
-
-```markdown
-Semantic Probes
-- Dependency Traceability: <verified line numbers or finding>
-- Runtime Completeness: <clean / split-brain finding>
-- Entry Point Wiring: <verified entrypoint wiring or finding>
-- Implementation Completeness: <genuine / hollow finding>
-
-Findings
-- [P1] <AP-ID>: <file:line> <problem and impact>
-
-Open questions
-- ...
-
-Verification
-- ...
-```
-
-If finishing implementation, give a short pass/fail summary:
-
-```markdown
-Architecture verification
-- Passed: AP-... and applicable local/workspace rule IDs, with evidence
-- Not applicable: rule IDs and reasons
-- Semantic Probes: <evidence-backed PASS / justified N/A per probe>
-- Residual risk: ...
-
-VERDICT: PASS | FAIL
-```
-
-## Verdict Rules
-
-- **VERDICT: FAIL** if:
-  - Any unresolved P0, P1, or P2 architecture finding exists against applicable rules or contracts.
-  - Verification evidence is missing, relies purely on vacuous receipt mocks, or is non-deterministic.
-- **VERDICT: PASS** only when:
-  - Every relevant semantic probe has concrete evidence; irrelevant probes have a justified N/A.
-  - All applicable AP rules and mandatory workspace/project constraints pass without open P0, P1, or P2 findings or unresolved mandatory violations.
-  - Residual architecture risk is clearly documented and bounded.
-  - Only P3 findings (optional maintainability observations, line budget smells) remain triaged.
+For S4 contribute original findings and coverage to `arch-review`, which owns the discovery receipt. For S9 load `arch-review` and perform its general review scope (correctness, security, data integrity, contracts, operability and relevant tests) alongside the applicable architecture probes in this skill. Evaluate overlapping evidence once. Own a single architecture/code receipt. Use the caller's frozen scope and the [shared review artifact contract](../arch-review/references/review-artifact.md). Fresh independent execution is required for circuit PASS. If unavailable, retain the actual evidence and report the gap. Standalone review uses the same verdict semantics and reports findings, semantic probe evidence, applicable AP/local gates and residual risks in a readable form.
 
 ## Common Mistakes
 

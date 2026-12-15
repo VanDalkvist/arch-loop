@@ -37,7 +37,7 @@ For changes affecting resource consumption, apply the relevant architecture rule
 
 ## Structured review artifact
 
-Own the single S4 discovery receipt, including the architecture review contribution; both S9 producer invocations independently use the [review artifact contract](references/review-artifact.md) and its [JSON Schema](references/review.schema.json). Produce original structured findings and coverage directly from evidence. The caller allocates review/round identity; `arch-ledger` owns persistence. Preserve existing severity and fix decision semantics; separate finding confirmation, identity and disposition. Standalone review may use the same contract.
+Own the single S4 discovery receipt, including the architecture review contribution. For S9, supply this skill's general code-review scope and evidence gates within the architecture/code circuit; `arch-implementation-review` owns that circuit's original receipt. Both S9 producers use the [review artifact contract](references/review-artifact.md) and its [JSON Schema](references/review.schema.json). Produce original structured findings and coverage directly from evidence. The caller allocates review/round identity; `arch-ledger` owns persistence. Preserve existing severity and fix decision semantics; separate finding confirmation, identity and disposition. Standalone review may use the same contract.
 
 ## Finding Format
 
@@ -51,8 +51,8 @@ Own the single S4 discovery receipt, including the architecture review contribut
 
 Severity:
 
-- P0: data loss, credential leak, destructive side effect, impossible core journey, severe security issue.
-- P1: broken core behavior, public contract regression, critical architecture boundary violation.
+- P0: catastrophic impact such as data loss, credential leak, irreversible unauthorized destructive side effect, severe security issue or an unbounded hang.
+- P1: broken core behavior or primary journey, false-success acknowledgement without delivered result, public contract regression, critical architecture boundary violation.
 - P2: real defect with bounded blast radius or missing verification around risky behavior.
 - P3: maintainability issue, confusing structure, weak naming, style, or optional cleanup.
 
@@ -64,18 +64,9 @@ Log only when the issue is style, broad refactor, speculative design, unclear va
 
 Block when the fix needs product approval, architecture change, secret handling, data migration, external side effects, or destructive operations.
 
-## Verdict Rules
+## Verdict and output
 
-When evaluating an implementation slice or reviewing code:
-
-- **VERDICT: FAIL** if:
-  - Any unresolved P0, P1, or P2 findings exist (P0, P1, and P2 are all blocking defects that fail the gate).
-  - Architecture boundaries or public contracts are violated.
-  - Verification evidence is missing or inconclusive.
-- **VERDICT: PASS** only when:
-  - No open P0, P1, or P2 findings exist.
-  - All selected fixes have verifiable evidence.
-  - Only P3 findings (style, optional cleanup, minor maintainability observations) remain triaged as `log-only`.
+Use the [shared review artifact contract](references/review-artifact.md) for all review verdicts, including standalone review. Render the human-readable findings from the original evidence; do not maintain a separate status policy or reclassify findings for presentation.
 
 ## Guardrails
 

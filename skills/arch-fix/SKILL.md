@@ -38,8 +38,8 @@ For every new technical failure, including verification failures, apply the tech
 
 When addressing defects returned from the S9 verification gate:
 
-- **Do NOT spawn an amnesiac subagent:** A fresh agent without context spends up to 70% of its budget re-discovering the codebase and often misinterprets the finding.
-- **Resume the active implementer session:** Re-dispatch the existing implementer subagent with the structured findings packet (`path:line`, reproduction command, and reviewer draft patch if provided).
+- Resume the existing implementer session when the host supports it. Pass the original finding IDs and evidence, candidate scope, reproduction, and any reviewer draft patch.
+- If that session is unavailable, recover the reviewed plan, receipts and current candidate before an authorized implementation continuation. Do not invent a resumed session or repeat completed work.
 - **Reviewer Drafts / Oracle Gate:** If a reviewer proposed a candidate draft patch, the implementer evaluates and tests it. A fix is accepted only when the automated test oracle confirms the reproduction test passes without regressions.
 
 ## Reasonable Patch Standard

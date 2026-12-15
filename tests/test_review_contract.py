@@ -1,5 +1,4 @@
 """Native JSON Schema contract tests; these do not execute agent workflows."""
-import copy
 import json
 from pathlib import Path
 import unittest
@@ -14,10 +13,11 @@ LINK = {"namespace": "rules", "ruleId": "AP-011", "source": "fixture:rules",
 
 def receipt():
     return {
-        "schemaVersion": 1, "reviewId": "r-architecture", "roundId": "r",
+        "schemaVersion": 2, "reviewId": "r-architecture", "roundId": "r",
         "stage": "S9", "circuit": "architecture",
         "target": {"repository": "example", "revision": "fixture-head",
-                   "snapshot": "fixture-head", "scope": "public command", "paths": ["README.md"]},
+                   "snapshot": "fixture-head", "scope": "public command", "paths": ["README.md"],
+                   "scopeKind": "change", "baseRevision": "fixture-base", "excludedPaths": []},
         "workflowRevision": "fixture-workflow", "baseline": {
             "namespace": "rules", "version": "1.0.0", "revision": "fixture-rules-1"},
         "contextRef": "fixture:context", "planRef": None,
@@ -124,6 +124,75 @@ class ReviewContractTest(unittest.TestCase):
         r = receipt()
         r["coverage"][0]["source"] = None
         self.invalid(r)
+
+    def test_fail_requires_actual_failure(self):
+        r = receipt()
+        self.invalid(dict(r, verdict="FAIL"))
+        r["coverage"][0]["outcome"] = "FAIL"
+        self.valid(dict(r, verdict="FAIL"))
+
+    def test_producer_matches_circuit(self):
+        r = receipt()
+        r["circuit"] = "product"
+        self.invalid(r)
+        r["producer"]["skill"] = "arch-product-review"
+        r["coverage"][0].update(kind="journey", id="happy")
+        self.valid(r)
+
+    def test_discovery_completion_consistent(self):
+        r = receipt()
+        r.update(stage="S4", circuit="discovery", verdict="NOT_APPLICABLE",
+                 completion="INCOMPLETE", gaps=["missing scope"])
+        r["producer"].update(skill="arch-review", execution="inline")
+        self.invalid(r)
+        self.valid(dict(r, verdict="BLOCKED"))
+        r.update(completion="COMPLETE", gaps=[])
+        r["target"].update(revision=None, snapshot=None)
+        self.invalid(r)
+
+    def test_duplicate_coverage_rejected(self):
+        r = receipt()
+        r["coverage"].append(dict(r["coverage"][0]))
+        self.invalid(r)
+
+    def test_product_pass_requires_journey(self):
+        r = receipt()
+        r["circuit"] = "product"
+        r["producer"]["skill"] = "arch-product-review"
+        self.invalid(r)
+        r["coverage"].append(dict(r["coverage"][0], id="happy", kind="journey"))
+        self.valid(r)
+
+    def test_review_scope_requires_base_for_complete_change(self):
+        r = receipt()
+        r["target"]["baseRevision"] = None
+        self.invalid(r)
+        r.update(verdict="BLOCKED", completion="INCOMPLETE", gaps=["missing base"])
+        self.valid(r)
+        r = receipt()
+        r["target"].update(scopeKind="repository", baseRevision=None)
+        self.valid(r)
+        r["target"]["baseRevision"] = "unrelated-base"
+        self.invalid(r)
+
+    def test_blocked_cannot_hide_confirmed_failure(self):
+        r = receipt()
+        r.update(verdict="BLOCKED", completion="INCOMPLETE", gaps=["missing other evidence"],
+                 findings=[finding()])
+        self.invalid(r)
+        self.valid(dict(r, verdict="FAIL"))
+
+    def test_unresolved_blocking_finding_prevents_pass(self):
+        r = receipt()
+        f = finding()
+        f["confirmation"] = "unresolved"
+        r["findings"] = [f]
+        self.invalid(r)
+        r.update(verdict="BLOCKED", completion="INCOMPLETE", gaps=["unresolved finding"])
+        self.valid(r)
+
+    def test_historical_schema_version_not_active(self):
+        self.invalid(dict(receipt(), schemaVersion=1))
 
     def test_closed_shape(self):
         self.invalid(dict(receipt(), rawTranscript="must not export"))
