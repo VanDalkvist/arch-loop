@@ -1,5 +1,5 @@
 ---
-name: arch-rules-context
+name: arch-context
 description: Use when a project has an architecture/spec document and an arch-rules baseline should constrain planning, implementation, or review decisions.
 ---
 

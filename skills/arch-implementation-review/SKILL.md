@@ -1,5 +1,5 @@
 ---
-name: arch-rules-implementation-review
+name: arch-implementation-review
 description: Use when reviewing, verifying, or finishing code that was planned against an arch-rules architecture baseline.
 ---
 
@@ -17,7 +17,7 @@ Review implementation against the architecture baseline, not just tests. Lead wi
 
 ## Catalog consumption
 
-Consume the finalized Architecture Context Map from `arch-rules-context` at its exact baseline version and revision. Load full canonical text for applicable review gates, including affected new boundaries; return to context on scope/stage changes or missing/unresolved rule references. The probes below are review techniques; their example IDs do not activate rules by themselves. Apply archive/reserved/unknown handling via the context skill, preserve explicitly required local obligations, and never claim PASS from a catalog label or successor alone.
+Consume the finalized Architecture Context Map from `arch-context` at its exact baseline version and revision. Load full canonical text for applicable review gates, including affected new boundaries; return to context on scope/stage changes or missing/unresolved rule references. The probes below are review techniques; their example IDs do not activate rules by themselves. Apply archive/reserved/unknown handling via the context skill, preserve explicitly required local obligations, and never claim PASS from a catalog label or successor alone.
 
 ## Decision-driven review
 

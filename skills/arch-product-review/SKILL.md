@@ -1,9 +1,9 @@
 ---
-name: arch-improvement-product-review
+name: arch-product-review
 description: Black-box synthetic user journey review for CLIs, APIs, agent tools, and UIs. Traverses real user journeys as an outside operator without inspecting internal implementation code.
 ---
 
-# Arch Improvement Product Review (Black-Box Synthetic User Testing)
+# Arch Product Review (Black-Box Synthetic User Testing)
 
 ## Purpose
 
@@ -27,7 +27,7 @@ INTERACT EXCLUSIVELY THROUGH COMPILED / PRODUCTION SURFACES.
 
 ## When To Use
 
-- In state S9 of `arch-improvement-loop` as the product verification circuit alongside `arch-rules-implementation-review`.
+- In state S9 of `arch-loop` as the product verification circuit alongside `arch-implementation-review`.
 - When evaluating any feature, bugfix, or refactor to verify that the end-to-end user or operator experience remains intact, coherent, and free of regressions.
 - When an implementation passes unit tests but needs verification against actual user expectations, CLI/UI ergonomics, and edge states.
 

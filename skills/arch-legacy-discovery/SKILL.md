@@ -1,5 +1,5 @@
 ---
-name: arch-improvement-legacy-discovery
+name: arch-legacy-discovery
 description: Discover a bounded set of dead production paths, unused dependencies and retired contracts before review. Use for legacy cleanup, migrations, and architecture simplification.
 ---
 

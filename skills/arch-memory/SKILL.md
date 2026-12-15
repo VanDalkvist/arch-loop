@@ -1,9 +1,9 @@
 ---
-name: arch-improvement-memory
+name: arch-memory
 description: Use when a codebase-improvement cycle needs to read or update project-local lessons, recurring execution failures, review heuristics, or process corrections.
 ---
 
-# Arch Improvement Memory
+# Arch Memory
 
 ## Purpose
 

@@ -1,11 +1,11 @@
 ---
-name: arch-improvement-loop
+name: arch-loop
 description: "Use when asked to repeatedly review and improve an existing codebase, especially when the work must combine Superpowers, architecture rules, feedback, fixes, and durable markdown logging. Триггеры: «придумай как сделать», «арх ревью», «архитектурное ревью», «арх луп», «почини через арх луп», «рефакторинг», «сделай фичу», «добавь сервис», «создай модуль», «анализ кодовой базы»."
 ---
 
-# Arch Improvement Loop
+# Arch Loop
 
-Workflow contract: 3.1.0. Version source: repository `VERSION`.
+Workflow contract: 4.0.0. Version source: repository `VERSION`.
 
 ## Purpose
 
@@ -24,33 +24,33 @@ Hard rules:
 - Repository integration, version-control strategy, release, and activation belong to the target project's operating contract. This loop supplies scoped verification evidence and does not prescribe delivery mechanics.
 - Use an explicitly authorized scope. Clarify material ambiguity; request approval only when the applicable operating contract or authorization requires it. For a settled task, record the existing intent.
 - The orchestrator owns state transitions, required skills and artifacts. Canonical architecture policy and application methods remain with their owners. Pass the finalized map and plan to the required skills; consume their findings/evidence and verdicts. Do not restate rule requirements, criteria, or execution methods here.
-- Technical failures in S4/S8/S9 route through `arch-improvement-review`'s evidence gate; use `arch-improvement-fix` for bounded remediation, re-enter triage/planning when scope changes, and retain source-linked evidence in existing artifacts. No new cycle state.
+- Technical failures in S4/S8/S9 route through `arch-review`'s evidence gate; use `arch-fix` for bounded remediation, re-enter triage/planning when scope changes, and retain source-linked evidence in existing artifacts. No new cycle state.
 
 ## State Machine
 
 | State | Required skills | Required artifact | Allowed next states |
 | --- | --- | --- | --- |
 | S0 Bootstrap | `superpowers:using-superpowers`, local project instructions | Target root, source revision and existing changes | S1 |
-| S1 Memory Load | `arch-improvement-memory` | Active memory lessons or `none` | S2 |
-| S2 Orientation | `arch-improvement-orientation`, `arch-rules-context` | Provisional Architecture Context Map with hard constraints | S3 |
-| S3 Intent & Research | `superpowers:brainstorming` when applicable, relevant research, `arch-rules-context` | Established intent and finalized Architecture Context Map; approval only when required by applicable policy | S3a |
-| S3a Legacy Discovery | `arch-improvement-legacy-discovery` | Bounded candidate packet or explicit SKIPPED/NOT_RUN | S4 |
-| S4 Review | `arch-improvement-review`, `arch-rules-implementation-review` | Severity-ranked findings | S5 |
-| S5 Triage & Scope Filter | `arch-improvement-review`, `arch-improvement-scope-filter` (MUST), `arch-improvement-ledger` | Triage and Scope Decision | S6 only with READY; S10 for REVIEW_ONLY / NO_SELECTED_FIXES; S11 if BLOCKED |
-| S6 Plan Write | `superpowers:writing-plans`, `arch-rules-slice-planning` | Saved Superpowers plan with checkbox steps | S7 |
-| S7 Plan Review | `arch-rules-slice-planning`, `superpowers:writing-plans` | Critical review of the plan before execution | S8 if plan is sound; S6 for plan gaps within approved scope; S5 if scope changes; S11 if blocked |
-| S8 Execute Fix Slice | `arch-improvement-fix`, `superpowers:test-driven-development` | Red/green evidence or documented non-code validation | S9 per slice; S8 for next slice |
-| S9 Verify Gate | `superpowers:verification-before-completion`, `arch-rules-implementation-review`, `arch-improvement-product-review` | Fresh verification evidence (dual-circuit PASS) | S10 if all selected fixes verified; S8 if a planned slice remains; S5 if scope changes; S11 if blocked |
-| S10 Ledger Update | `arch-improvement-ledger` | Cycle section in markdown ledger | S11 |
-| S11 Learn Gate | `arch-improvement-memory` | New memory entry or explicit `no durable lesson` | S1 for another cycle; S12 to stop |
-| S12 Stop | `arch-improvement-ledger` | Final summary with ledger path | terminal |
+| S1 Memory Load | `arch-memory` | Active memory lessons or `none` | S2 |
+| S2 Orientation | `arch-orientation`, `arch-context` | Provisional Architecture Context Map with hard constraints | S3 |
+| S3 Intent & Research | `superpowers:brainstorming` when applicable, relevant research, `arch-context` | Established intent and finalized Architecture Context Map; approval only when required by applicable policy | S3a |
+| S3a Legacy Discovery | `arch-legacy-discovery` | Bounded candidate packet or explicit SKIPPED/NOT_RUN | S4 |
+| S4 Review | `arch-review`, `arch-implementation-review` | Severity-ranked findings | S5 |
+| S5 Triage & Scope Filter | `arch-review`, `arch-scope-filter` (MUST), `arch-ledger` | Triage and Scope Decision | S6 only with READY; S10 for REVIEW_ONLY / NO_SELECTED_FIXES; S11 if BLOCKED |
+| S6 Plan Write | `superpowers:writing-plans`, `arch-slice-planning` | Saved Superpowers plan with checkbox steps | S7 |
+| S7 Plan Review | `arch-slice-planning`, `superpowers:writing-plans` | Critical review of the plan before execution | S8 if plan is sound; S6 for plan gaps within approved scope; S5 if scope changes; S11 if blocked |
+| S8 Execute Fix Slice | `arch-fix`, `superpowers:test-driven-development` | Red/green evidence or documented non-code validation | S9 per slice; S8 for next slice |
+| S9 Verify Gate | `superpowers:verification-before-completion`, `arch-implementation-review`, `arch-product-review` | Fresh verification evidence (dual-circuit PASS) | S10 if all selected fixes verified; S8 if a planned slice remains; S5 if scope changes; S11 if blocked |
+| S10 Ledger Update | `arch-ledger` | Cycle section in markdown ledger | S11 |
+| S11 Learn Gate | `arch-memory` | New memory entry or explicit `no durable lesson` | S1 for another cycle; S12 to stop |
+| S12 Stop | `arch-ledger` | Final summary with ledger path | terminal |
 
 ## Context and Planning Rules
 
 S2 loads constraints before design. S3 settles intent and research, then finalizes the same context map before review/planning. For an already established review-only task, record the review scope and finalize the map directly. Use the applicable clarification workflow or project-authorized equivalent; do not add an approval requirement solely because a generic template contains one. If the selected workflow requires approval beyond available authorization, stop or use a permitted equivalent.
 
 
-In S6, delegate plan creation to `superpowers:writing-plans` and `arch-rules-slice-planning`. Save it to the Superpowers plan location unless local instructions override it:
+In S6, delegate plan creation to `superpowers:writing-plans` and `arch-slice-planning`. Save it to the Superpowers plan location unless local instructions override it:
 
 ```text
 docs/superpowers/plans/YYYY-MM-DD-arch-improvement-cycle-N.md
@@ -62,16 +62,16 @@ Do not execute S8 until S7 has critically reviewed the saved plan.
 
 ## Execution Rules
 
-In S7/S8, delegate execution to `arch-improvement-fix` (supported by `superpowers:executing-plans` or `superpowers:subagent-driven-development`).
+In S7/S8, delegate execution to `arch-fix` (supported by `superpowers:executing-plans` or `superpowers:subagent-driven-development`).
 
-Require the executor to follow the reviewed plan and the execution/evidence contract of `arch-improvement-fix`. Send the selected scope, finalized context map and current plan; retain the returned evidence. Remediation follows that skill's procedure.
+Require the executor to follow the reviewed plan and the execution/evidence contract of `arch-fix`. Send the selected scope, finalized context map and current plan; retain the returned evidence. Remediation follows that skill's procedure.
 
 ### Two-Circuit Parallel Verification (S9)
 
 In state S9 (Verify Gate), the orchestrator launches two parallel independent verification circuits:
 
-1. **Architectural Reviewer:** Dispatched with `arch-rules-implementation-review` (returns architecture findings and verdict under the finalized context map).
-2. **Product Reviewer:** Dispatched with `arch-improvement-product-review` (returns independent user-outcome evidence and verdict).
+1. **Architectural Reviewer:** Dispatched with `arch-implementation-review` (returns architecture findings and verdict under the finalized context map).
+2. **Product Reviewer:** Dispatched with `arch-product-review` (returns independent user-outcome evidence and verdict).
 
 The S9 gate is passed ONLY when BOTH reviewers produce their required verification artifacts with `VERDICT: PASS`. If either reviewer reports `FAIL`:
 - Findings are triaged (`fix-now`, `log-only`, `blocked`).
@@ -84,12 +84,12 @@ Before advancing from S9 to S10, the lead orchestrator must independently inspec
 
 ## Triage Gate (S5)
 
-In S5, classify every finding from S4 using the fix decision rules defined in `arch-improvement-review`:
+In S5, classify every finding from S4 using the fix decision rules defined in `arch-review`:
 - `fix-now`: Bounded P0/P1/P2 defects with an available verification path -> advance to S6.
 - `log-only`: Style, optional cleanup, or low-value refactors -> record in ledger and exclude from plan.
 - `blocked`: A concrete missing authorization, unavailable prerequisite or unresolved material risk blocks the affected change. Record it and continue independent authorized work; ask for owner action only where required.
 
-After preliminary triage, MUST load and invoke [arch-improvement-scope-filter](../arch-improvement-scope-filter/SKILL.md) from the same resolved workflow revision. Pass established intent, finalized Architecture Context Map, findings/triage and authorization. Require its Scope Decision in the existing triage artifact. Missing skill, unreadable source, missing decision or BLOCKED status blocks S6; record the exact gap. S6 consumes a READY decision only. REVIEW_ONLY / NO_SELECTED_FIXES route to S10. Material changes to requirements or selected scope invalidate the decision; return to S5 (refresh the architecture context when affected). The scope-filter skill owns the selection method; the loop owns dispatch, artifact presence and allowed transitions.
+After preliminary triage, MUST load and invoke [arch-scope-filter](../arch-scope-filter/SKILL.md) from the same resolved workflow revision. Pass established intent, finalized Architecture Context Map, findings/triage and authorization. Require its Scope Decision in the existing triage artifact. Missing skill, unreadable source, missing decision or BLOCKED status blocks S6; record the exact gap. S6 consumes a READY decision only. REVIEW_ONLY / NO_SELECTED_FIXES route to S10. Material changes to requirements or selected scope invalidate the decision; return to S5 (refresh the architecture context when affected). The scope-filter skill owns the selection method; the loop owns dispatch, artifact presence and allowed transitions.
 
 ## Stop Conditions
 

@@ -1,9 +1,9 @@
 ---
-name: arch-improvement-ledger
+name: arch-ledger
 description: Use when an arch-improvement cycle needs durable markdown records of findings, fix decisions, patches, skipped style issues, verification, residual risk, and cycle outcomes.
 ---
 
-# Arch Improvement Ledger
+# Arch Ledger
 
 ## Purpose
 
@@ -17,7 +17,7 @@ Use the first existing project-local file:
 2. `.arch-improvement/review-log.md`
 3. A project-policy equivalent named by local instructions.
 
-If none exists, create the same directory family selected by `arch-improvement-memory`.
+If none exists, create the same directory family selected by `arch-memory`.
 
 ## What To Record
 

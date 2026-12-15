@@ -1,9 +1,9 @@
 ---
-name: arch-improvement-orientation
+name: arch-orientation
 description: Use when starting or refreshing a codebase-improvement cycle and the agent must find the real repository, source of truth, architecture constraints, test surface, and active implementation path.
 ---
 
-# Arch Improvement Orientation
+# Arch Orientation
 
 ## Purpose
 
@@ -18,7 +18,7 @@ Prevent reviews and fixes from drifting into the wrong repo, stale docs, or gene
    - Prefer project-pinned architecture docs and project-owned rules.
    - Then locate a pinned `arch-rules` copy or use the upstream `arch-rules` baseline named by project policy.
    - If only a public upstream exists, use it as a baseline and record that assumption.
-5. Build a provisional Architecture Context Map with `arch-rules-context`; finalize it after intent clarification/research or against an already established review scope.
+5. Build a provisional Architecture Context Map with `arch-context`; finalize it after intent clarification/research or against an already established review scope.
 6. Identify verification surfaces: unit tests, integration tests, lint/typecheck/build, manual smoke checks, logs, local services, or provider contracts.
 7. Record blockers and assumptions in the ledger before deeper review.
 
@@ -31,7 +31,7 @@ Architecture Context Map
 - Stage: mvp | prod | scale | unknown
 - Source docs: ...
 - Active paths: ...
-- Mandatory workspace/project gates: see the canonical context map format in `arch-rules-context`.
+- Mandatory workspace/project gates: see the canonical context map format in `arch-context`.
 - Critical gates: AP-...
 - Baseline gates: AP-...
 - Not applicable: ...

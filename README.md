@@ -1,6 +1,6 @@
 # Arch Loop
 
-**Версия workflow: 3.1.2** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
+**Версия workflow: 4.0.0** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
 
 Навыки для агентов, которые запускают архитектурно-осмысленный цикл улучшения репозитория: review -> plan -> fix -> verify -> learn.
 
@@ -25,24 +25,24 @@
 
 Пакет намеренно разбит на маленькие skills:
 
-- `arch-improvement-loop` - тонкий orchestrator/state machine цикла.
-- `arch-improvement-memory` - project-local память повторяющихся уроков.
-- `arch-improvement-orientation` - поиск настоящего repo root, source of truth, active paths и test surface.
-- `arch-improvement-legacy-discovery` - ограниченный поиск мёртвого кода и лишних зависимостей; отдельный read-only инструмент.
-- `arch-improvement-scope-filter` - самостоятельная методика Парето и пяти шагов; обязательный вызов S5 перед финальным планом.
-- `arch-improvement-review` - severity-ranked review с разделением `fix-now`, `log-only`, `blocked`.
-- `arch-improvement-fix` - bounded repair через TDD и architecture gates.
-- `arch-improvement-product-review` - независимое продуктовое ревью пользовательского сценария, ожиданий vs реальности и полноты UX/CLI состояний.
-- `arch-improvement-ledger` - markdown-журнал findings, решений, правок, verification и residual risk.
-- `arch-rules-context` — определение применимости выбранного baseline и Architecture Context Map.
-- `arch-rules-slice-planning` — применение правил к плану и срезам.
-- `arch-rules-implementation-review` — архитектурное ревью по применимым правилам.
+- `arch-loop` - тонкий orchestrator/state machine цикла.
+- `arch-memory` - project-local память повторяющихся уроков.
+- `arch-orientation` - поиск настоящего repo root, source of truth, active paths и test surface.
+- `arch-legacy-discovery` - ограниченный поиск мёртвого кода и лишних зависимостей; отдельный read-only инструмент.
+- `arch-scope-filter` - самостоятельная методика Парето и пяти шагов; обязательный вызов S5 перед финальным планом.
+- `arch-review` - severity-ranked review с разделением `fix-now`, `log-only`, `blocked`.
+- `arch-fix` - bounded repair через TDD и architecture gates.
+- `arch-product-review` - независимое продуктовое ревью пользовательского сценария, ожиданий vs реальности и полноты UX/CLI состояний.
+- `arch-ledger` - markdown-журнал findings, решений, правок, verification и residual risk.
+- `arch-context` — определение применимости выбранного baseline и Architecture Context Map.
+- `arch-slice-planning` — применение правил к плану и срезам.
+- `arch-implementation-review` — архитектурное ревью по применимым правилам.
 
 Контекст использует смысловые условия применимости (`appliesWhen`) и тип знания (`kind`), когда они присутствуют в закреплённом каталоге. Для конкретной задачи формирует компактные представления решений, срезов, ограничений реализации и доказательств ревью. Эти представления ссылаются на один Architecture Context Map; правила остаются независимыми от стадий workflow.
 
-Все 12 скиллов поставляются из одного репозитория. Context, Slice Planning и Implementation Review допускают самостоятельный вызов по своему контракту. Для полного цикла обязательна точка входа `arch-improvement-loop`.
+Все 12 скиллов поставляются из одного репозитория. Context, Slice Planning и Implementation Review допускают самостоятельный вызов по своему контракту. Для полного цикла обязательна точка входа `arch-loop`.
 
-Важный принцип: `arch-improvement-loop` не должен становиться god-skill. Он только управляет переходами state machine. Работу делают узкие skills.
+Важный принцип: `arch-loop` не должен становиться god-skill. Он только управляет переходами state machine. Работу делают узкие skills.
 
 ## Что Считается Успешным Циклом
 
@@ -71,7 +71,7 @@
 | S3 Intent & Research | уточнить замысел, исследовать применимые вопросы, финализировать карту; approval по полномочиям проекта |
 | S3a Legacy Discovery | до трёх кандидатов на удаление или явный SKIPPED/NOT_RUN |
 | S4 Review | найти реальные defects и risks |
-| S5 Triage & Scope Filter | Обязательный `arch-improvement-scope-filter`; Scope Decision; READY → S6; REVIEW_ONLY / NO_SELECTED_FIXES → S10; BLOCKED → S11 |
+| S5 Triage & Scope Filter | Обязательный `arch-scope-filter`; Scope Decision; READY → S6; REVIEW_ONLY / NO_SELECTED_FIXES → S10; BLOCKED → S11 |
 | S6 Plan Write | сохранить Superpowers plan |
 | S7 Plan Review | критически проверить план до исполнения |
 | S8 Execute Fix Slice | чинить только planned slices |
@@ -84,12 +84,12 @@
 
 В состоянии **S9 Verify Gate** оркестратор запускает двух параллельных независимых сабагентов:
 
-1. **Архитектурный ревьюер** (`arch-rules-implementation-review`):
+1. **Архитектурный ревьюер** (`arch-implementation-review`):
    - проверка архитектурных границ и композиционных корней;
    - соответствие baseline AP-правилам;
    - применимые архитектурные ограничения из Context Map;
    - детерминизм и изоляция тестов.
-2. **Продуктовый ревьюер** (`arch-improvement-product-review`):
+2. **Продуктовый ревьюер** (`arch-product-review`):
    - сквозная трассировка пользовательского сценария (User Journey): ввод → реакция → результат → ошибки;
    - сопоставление ожиданий пользователя/оператора с фактическим поведением;
    - проверка слепых зон: отсутствие «тихих проглатываний» ошибок, полнота UX/CLI-обратной связи;
@@ -109,7 +109,7 @@
                ▼                           ▼
     ┌──────────────────────┐    ┌──────────────────────┐
     │     Архитектура      │    │       Продукт        │
-    │  arch-rules-impl-    │    │   arch-improvement-  │
+    │  arch-implementation- │    │   arch-product-  │
     │       review         │    │   product-review     │
     │                      │    │                      │
     │ • границы слоёв      │    │ • сквозной сценарий  │
@@ -137,8 +137,8 @@ flowchart TD
     S8[S8 Execute Fix Slice] --> S9[S9 Verify Gate]
     subgraph S9_Parallel["Параллельный двухконтурный гейт"]
         direction LR
-        Arch["Архитектурный ревьюер<br/>(arch-rules-implementation-review)<br/>• Границы слоев<br/>• AP-правила<br/>• Применимые критерии<br/>• Детерминизм тестов"]
-        Prod["Продуктовый ревьюер<br/>(arch-improvement-product-review)<br/>• Сквозной User Journey<br/>• Ожидания vs Реальность<br/>• Слепые зоны UX/CLI<br/>• Необработанные состояния"]
+        Arch["Архитектурный ревьюер<br/>(arch-implementation-review)<br/>• Границы слоев<br/>• AP-правила<br/>• Применимые критерии<br/>• Детерминизм тестов"]
+        Prod["Продуктовый ревьюер<br/>(arch-product-review)<br/>• Сквозной User Journey<br/>• Ожидания vs Реальность<br/>• Слепые зоны UX/CLI<br/>• Необработанные состояния"]
     end
     S9 --> Arch
     S9 --> Prod
@@ -184,10 +184,10 @@ flowchart TD
 
 Минимальная поверхность arch-rules & review:
 
-- `arch-rules-context`
-- `arch-rules-slice-planning`
-- `arch-rules-implementation-review`
-- `arch-improvement-product-review`
+- `arch-context`
+- `arch-slice-planning`
+- `arch-implementation-review`
+- `arch-product-review`
 
 ## Bootstrap Для Агента
 
@@ -200,13 +200,13 @@ flowchart TD
    - явно указанный baseline URL;
    - иначе [ai-meatbags/arch-rules](https://github.com/ai-meatbags/arch-rules).
 4. Проверить наличие всех `arch-*` skills из этого репозитория.
-5. Проверить доступность baseline и `arch-rules-context`.
-6. Запустить `arch-improvement-loop`: предварительная карта на S2, финальная на S3.
+5. Проверить доступность baseline и `arch-context`.
+6. Запустить `arch-loop`: предварительная карта на S2, финальная на S3.
 
 Fail-fast форма:
 
 ```text
-Cannot start arch-improvement-loop.
+Cannot start arch-loop.
 Missing: <Superpowers skill | arch-rules skill | readable architecture-rules baseline>
 Tried: <paths and URLs checked>
 Next action: <install dependency or provide baseline URL/path>
@@ -247,7 +247,7 @@ Next action: <install dependency or provide baseline URL/path>
 
 ```text
 First ensure Superpowers is installed and that these skills are available: superpowers:using-superpowers, superpowers:writing-plans, superpowers:executing-plans, superpowers:test-driven-development, superpowers:verification-before-completion.
-Before running arch-improvement-loop, resolve a readable architecture-rules baseline. Prefer project-pinned rules; otherwise use https://github.com/ai-meatbags/arch-rules.
+Before running arch-loop, resolve a readable architecture-rules baseline. Prefer project-pinned rules; otherwise use https://github.com/ai-meatbags/arch-rules.
 Install all skills from https://github.com/VanDalkvist/arch-loop/tree/main/skills into Codex.
 Use the Codex skill-installer flow if available. Install all twelve arch-* skills from the same revision.
 Fail fast if Superpowers, required Arch Loop skills, or a readable baseline is missing.

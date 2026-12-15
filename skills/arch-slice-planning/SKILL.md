@@ -1,5 +1,5 @@
 ---
-name: arch-rules-slice-planning
+name: arch-slice-planning
 description: Use when turning an architecture document and arch-rules context map into an implementation plan or task breakdown.
 ---
 
@@ -11,13 +11,13 @@ Convert architecture intent into implementation slices that preserve boundaries.
 
 ## Use With Superpowers
 
-- Use after `arch-rules-context`.
+- Use after `arch-context`.
 - Use alongside `superpowers:writing-plans`.
 - Each implementation slice should be executed with `superpowers:test-driven-development` unless the user explicitly excludes TDD.
 
 ## Catalog consumption
 
-Use the finalized Architecture Context Map from `arch-rules-context`, including baseline version/revision, applicability decisions and rule locators. Read selected canonical rule bodies and verification criteria at that exact revision. Return to `arch-rules-context` on material scope/stage change or unresolved reference; never infer rules from numeric ranges, titles or tags. For archived explicit references follow the context skill's status/migration contract. A generated index is discovery metadata; requirements live in canonical bodies.
+Use the finalized Architecture Context Map from `arch-context`, including baseline version/revision, applicability decisions and rule locators. Read selected canonical rule bodies and verification criteria at that exact revision. Return to `arch-context` on material scope/stage change or unresolved reference; never infer rules from numeric ranges, titles or tags. For archived explicit references follow the context skill's status/migration contract. A generated index is discovery metadata; requirements live in canonical bodies.
 
 ## Decision-driven planning
 

@@ -4,26 +4,28 @@ Use this guide when an agent is asked to install the Arch Loop pack.
 
 ## Install Contract
 
+4.0.0 changes the skill IDs. Use the existing install scripts for upgrades; they move only the twelve old names to a sibling `arch-loop-retired-v3` directory outside active discovery and preserve other skills. If a backup already exists for a retired name, resolve the collision manually before continuing. A fresh copy-only installation is sufficient only in a clean skill directory.
+
 Install every directory under `skills/`:
 
-- `arch-improvement-loop`
-- `arch-improvement-memory`
-- `arch-improvement-orientation`
-- `arch-improvement-legacy-discovery`
-- `arch-improvement-scope-filter`
-- `arch-improvement-review`
-- `arch-improvement-product-review`
-- `arch-improvement-fix`
-- `arch-improvement-ledger`
-- `arch-rules-context`
-- `arch-rules-slice-planning`
-- `arch-rules-implementation-review`
+- `arch-loop`
+- `arch-memory`
+- `arch-orientation`
+- `arch-legacy-discovery`
+- `arch-scope-filter`
+- `arch-review`
+- `arch-product-review`
+- `arch-fix`
+- `arch-ledger`
+- `arch-context`
+- `arch-slice-planning`
+- `arch-implementation-review`
 
-Do not install only `arch-improvement-loop`; it is an orchestrator and depends on the narrower skills.
+Do not install only `arch-loop`; it is an orchestrator and depends on the narrower skills.
 
 ## Required Dependencies
 
-This pack depends on Superpowers. Do not run `arch-improvement-loop` until the target environment has the Superpowers plugin or equivalent Superpowers skills installed.
+This pack depends on Superpowers. Do not run `arch-loop` until the target environment has the Superpowers plugin or equivalent Superpowers skills installed.
 
 Canonical links:
 
@@ -41,14 +43,14 @@ Required Superpowers skill surface:
 
 The three architecture-rule skills are included in this package and can be invoked independently. Install all twelve from the same revision for the full loop.
 
-The target project must provide or point to an architecture-rules baseline. If it does not, use the default public baseline documented by `arch-rules-context`: https://github.com/ai-meatbags/arch-rules
+The target project must provide or point to an architecture-rules baseline. If it does not, use the default public baseline documented by `arch-context`: https://github.com/ai-meatbags/arch-rules
 
-Before running `arch-improvement-loop`, resolve a readable baseline and ensure `arch-rules-context` supports preflight and finalization. S2 produces the provisional map; S3 finalizes it after intent/research. Record the installed source revision and workflow VERSION.
+Before running `arch-loop`, resolve a readable baseline and ensure `arch-context` supports preflight and finalization. S2 produces the provisional map; S3 finalizes it after intent/research. Record the installed source revision and workflow VERSION.
 
 Fail fast if any dependency is missing:
 
 ```text
-Cannot start arch-improvement-loop.
+Cannot start arch-loop.
 Missing: <Superpowers skill | arch-rules skill | readable architecture-rules baseline>
 Tried: <paths and URLs checked>
 Next action: <install dependency or provide baseline URL/path>

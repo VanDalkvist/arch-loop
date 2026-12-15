@@ -1,9 +1,9 @@
 ---
-name: arch-improvement-fix
+name: arch-fix
 description: Use when an arch-improvement review has selected bounded findings for repair and the agent must patch only reasonable defects while preserving architecture boundaries and verification integrity.
 ---
 
-# Arch Improvement Fix
+# Arch Fix
 
 ## Purpose
 
@@ -20,9 +20,9 @@ Before editing:
 
 ## Fix Flow
 
-For every new technical failure, including verification failures, apply the technical failure evidence gate in `arch-improvement-review` before a further fix or rerun. Use upstream-first diagnosis and `superpowers:systematic-debugging` where available; record the result in the existing plan/ledger. Re-enter triage/planning if cause, scope or ownership changes. Preserve the original failure and verify the smallest real native reproduction before a full run.
+For every new technical failure, including verification failures, apply the technical failure evidence gate in `arch-review` before a further fix or rerun. Use upstream-first diagnosis and `superpowers:systematic-debugging` where available; record the result in the existing plan/ledger. Re-enter triage/planning if cause, scope or ownership changes. Preserve the original failure and verify the smallest real native reproduction before a full run.
 
-1. Convert each fix-now finding into a small slice with `arch-rules-slice-planning`.
+1. Convert each fix-now finding into a small slice with `arch-slice-planning`.
 2. For behavior changes and bugfixes, use `superpowers:test-driven-development` and the acceptance evidence in the reviewed plan, derived from applicable canonical rules:
    - Write or update the smallest behavioral test that exposes the problem.
    - Run a behavioral check that observes the intended result; follow the plan's evidence contract.
@@ -30,7 +30,7 @@ For every new technical failure, including verification failures, apply the tech
    - Implement the smallest boundary-preserving fix that delivers the intended behavior.
    - Rerun the targeted test.
 3. For non-code fixes such as docs or config examples, define a concrete validation command or inspection check.
-4. Run `arch-rules-implementation-review` on touched boundaries.
+4. Run `arch-implementation-review` on touched boundaries.
 5. Run broader verification only when the change touches shared behavior or public contracts.
 6. Send every skipped or deferred item to the ledger with the reason.
 

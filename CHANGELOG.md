@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.0.0 — 2026-12-15
+
+- Breaking skill ID rename: `arch-loop`, `arch-review`, `arch-fix`, `arch-ledger`, `arch-memory`, `arch-orientation`, `arch-legacy-discovery`, `arch-scope-filter`, `arch-product-review`, `arch-context`, `arch-implementation-review`, `arch-slice-planning`. Install all twelve together. No aliases. Existing artifact paths, rule catalog ownership, workflow stages and required evidence remain unchanged.
+- Existing installers relocate only the twelve retired skill IDs outside active skill discovery, preserving previous copies. Reinstall/restart your agent to pick up the new names. Structured findings are a separate design checkpoint.
+
 ## 3.1.3 — 2026-12-07
 
 - Consume project-owned mechanical architecture diagnostics in the existing review and verification checkpoints. Distinguish candidate edges, graph coverage and execution failure; preserve portable policy ownership and independent acceptance. No required analyzer or extra state.

@@ -1,9 +1,9 @@
 ---
-name: arch-improvement-scope-filter
+name: arch-scope-filter
 description: Use when selecting a bounded architecture improvement scope after findings, research and intent are established, especially before a final implementation plan or when the scope changes.
 ---
 
-# Arch Improvement Scope Filter
+# Arch Scope Filter
 
 ## Purpose
 Produce a bounded, evidence-based scope decision using Pareto and the ordered five-step engineering filter. The caller owns workflow transitions, authorization and artifact locations.

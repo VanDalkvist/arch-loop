@@ -1,9 +1,9 @@
 ---
-name: arch-improvement-review
+name: arch-review
 description: Use when reviewing an existing codebase for an arch-improvement cycle where findings must be severity-ranked, architecture-aware, product-aware, and separated from style-only observations.
 ---
 
-# Arch Improvement Review
+# Arch Review
 
 ## Purpose
 
