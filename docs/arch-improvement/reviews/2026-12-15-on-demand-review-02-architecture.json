@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "roundId": "2026-12-15-on-demand-review-02",
+  "stage": "S9",
+  "target": {
+    "repository": "VanDalkvist/arch-loop",
+    "revision": "c415759bfa6e99afa24c918cfa7eac04084bf370",
+    "snapshot": "c415759bfa6e99afa24c918cfa7eac04084bf370",
+    "scope": "Review 4.0.0 to 5.0.0 change; base 128bf379f57d7e7e8f8968792f4d9679b2d0374f.",
+    "paths": [
+      "skills/arch-loop/SKILL.md",
+      "skills/arch-review/SKILL.md",
+      "skills/arch-review/references/review-artifact.md",
+      "skills/arch-review/references/review.schema.json",
+      "skills/arch-ledger/SKILL.md",
+      "skills/arch-memory/SKILL.md",
+      "skills/arch-implementation-review/SKILL.md",
+      "skills/arch-product-review/SKILL.md",
+      "tests/test_review_contract.py",
+      "README.md",
+      "docs/superpowers/plans/2026-12-15-on-demand-review.md",
+      "docs/arch-improvement/review-log.md"
+    ]
+  },
+  "workflowRevision": "c415759bfa6e99afa24c918cfa7eac04084bf370",
+  "baseline": {
+    "namespace": "arch-rules",
+    "version": "1.1.1",
+    "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65"
+  },
+  "contextRef": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/docs/superpowers/plans/2026-12-15-on-demand-review.md",
+  "planRef": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/docs/superpowers/plans/2026-12-15-on-demand-review.md",
+  "completion": "INCOMPLETE",
+  "reviewId": "2026-12-15-on-demand-review-02-architecture",
+  "circuit": "architecture",
+  "producer": {
+    "skill": "arch-implementation-review",
+    "execution": "inline",
+    "identity": "lead-source-review"
+  },
+  "verdict": "FAIL",
+  "coverage": [
+    {
+      "id": "source-review",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "FAIL",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-loop/SKILL.md",
+      "reason": "Six source/contract findings.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-loop/SKILL.md",
+          "observation": "Inspected pinned implementation, old revision and CE references."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-review/references/review.schema.json",
+          "observation": "Native validator executed on byte-identical reconstructed schema; six adversarial fixtures accepted."
+        }
+      ]
+    },
+    {
+      "id": "independent-architecture",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "NOT_RUN",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-implementation-review/SKILL.md",
+      "reason": "Independent dispatch unavailable.",
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "occurrenceId": "2026-12-15-on-demand-review-02-R01",
+      "findingId": "AL-5-R01",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "General review coverage omitted",
+      "severity": "P1",
+      "confirmation": "confirmed",
+      "impact": "Explicit review can miss correctness, security, data integrity and error-handling defects.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-loop/SKILL.md#L78-L89",
+          "observation": "S9 dispatches architecture/product only; explicit review bypasses S4."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-review/SKILL.md#L12-L22",
+          "observation": "General review specifies additional coverage."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-loop",
+          "ruleId": "Review Scope",
+          "source": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-review/SKILL.md#L12-L22",
+          "revision": "c415759bfa6e99afa24c918cfa7eac04084bf370",
+          "status": "mapped",
+          "reason": "New route omits required general review scope."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-15-on-demand-review-02-R02",
+      "findingId": "AL-5-R02",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Conflicting verdict authorities",
+      "severity": "P1",
+      "confirmation": "confirmed",
+      "impact": "Identical missing evidence may receive different terminal statuses.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-implementation-review/SKILL.md#L84-L93",
+          "observation": "Missing verification is FAIL."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-product-review/SKILL.md#L111-L125",
+          "observation": "Verdict format PASS/FAIL."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-review/references/review-artifact.md#L14-L15",
+          "observation": "Missing execution is BLOCKED/NOT_RUN."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-050",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/contracts/AP-050.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Inconsistent status semantics."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-15-on-demand-review-02-R03",
+      "findingId": "AL-5-R03",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Incomplete persistence recovery route",
+      "severity": "P1",
+      "confirmation": "confirmed",
+      "impact": "A failed S10 followed by lost context can lose receipt identity or require duplicate work.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-loop/SKILL.md#L33-L55",
+          "observation": "Retry uses original IDs; re-entry names S1/S9 only."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-loop/SKILL.md#L89",
+          "observation": "Recovery locator required; no missing-locator outcome."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-ledger/SKILL.md#L24-L32",
+          "observation": "Known receipt replay specified; failed-write recovery source unspecified."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-012",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/contracts/AP-012.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Missing prerequisite requires explicit safe failure."
+        },
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-050",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/contracts/AP-050.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Resume transition inconsistent."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-15-on-demand-review-02-R04",
+      "findingId": "AL-5-R04",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Missing immutable change range",
+      "severity": "P1",
+      "confirmation": "confirmed",
+      "impact": "Main-first review can inspect the wrong range; edited review policy can influence its own assessment.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-loop/SKILL.md#L80-L85",
+          "observation": "Scope frozen without required base revision or explicit changed-policy treatment."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-review/references/review-artifact.md#L7",
+          "observation": "Target snapshot and paths, no explicit diff base."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/128bf379f57d7e7e8f8968792f4d9679b2d0374f/skills/arch-loop/SKILL.md",
+          "observation": "Old Pre-S10 invariant required lead inspection against recorded starting revision and paths."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-loop",
+          "ruleId": "Review evidence scope",
+          "source": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-loop/SKILL.md#L80-L85",
+          "revision": "c415759bfa6e99afa24c918cfa7eac04084bf370",
+          "status": "mapped",
+          "reason": "Required candidate coverage lacks explicit base identity."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-15-on-demand-review-02-R05",
+      "findingId": "AL-5-R05",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Schema accepts contradictory receipt states",
+      "severity": "P2",
+      "confirmation": "confirmed",
+      "impact": "Mechanically decidable invalid combinations pass schema validation.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-review/references/review.schema.json#L716-L809",
+          "observation": "Exact schema blob 38513360fcaaa507acd50ad7dd87b1b946f9cb48 accepted S4 INCOMPLETE/NOT_APPLICABLE and COMPLETE with null revision/snapshot and no gaps."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-review/references/review.schema.json#L817-L1008",
+          "observation": "Accepted FAIL with all checks PASS/no findings and product circuit with architecture producer. Duplicate coverage and product PASS with only rule coverage also accepted; those two require semantic checks."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-050",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/contracts/AP-050.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Status combinations must be consistent."
+        },
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-012",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/contracts/AP-012.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Invalid inputs should fail at boundary."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-15-on-demand-review-02-R06",
+      "findingId": "AL-5-R06",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Behavioral regression matrix remains unexecuted",
+      "severity": "P2",
+      "confirmation": "confirmed",
+      "impact": "No demonstrated agent-level proof of routing, failed write recovery, repeated review or actual learning.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/docs/superpowers/plans/2026-12-15-on-demand-review.md#L18-L25",
+          "observation": "Verification remains unchecked."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/tests/test_review_contract.py#L1-L13",
+          "observation": "Native tests verify schema only."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/docs/arch-improvement/review-log.md#L7-L14",
+          "observation": "Original S9 independent acceptance unavailable."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-075",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/verification/AP-075.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Changed workflow protocol lacks demonstrated walking skeleton."
+        },
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-076",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/verification/AP-076.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Shape tests do not establish agent behavior."
+        }
+      ],
+      "disposition": "open"
+    }
+  ],
+  "gaps": [
+    "Independent architecture execution and complete applicability assessment unavailable."
+  ],
+  "residualRisk": [
+    "Runtime agent behavior unverified."
+  ]
+}

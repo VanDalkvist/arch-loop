@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "roundId": "2026-12-15-on-demand-review-02",
+  "stage": "S9",
+  "target": {
+    "repository": "VanDalkvist/arch-loop",
+    "revision": "c415759bfa6e99afa24c918cfa7eac04084bf370",
+    "snapshot": "c415759bfa6e99afa24c918cfa7eac04084bf370",
+    "scope": "Review 4.0.0 to 5.0.0 change; base 128bf379f57d7e7e8f8968792f4d9679b2d0374f.",
+    "paths": [
+      "skills/arch-loop/SKILL.md",
+      "skills/arch-review/SKILL.md",
+      "skills/arch-review/references/review-artifact.md",
+      "skills/arch-review/references/review.schema.json",
+      "skills/arch-ledger/SKILL.md",
+      "skills/arch-memory/SKILL.md",
+      "skills/arch-implementation-review/SKILL.md",
+      "skills/arch-product-review/SKILL.md",
+      "tests/test_review_contract.py",
+      "README.md",
+      "docs/superpowers/plans/2026-12-15-on-demand-review.md",
+      "docs/arch-improvement/review-log.md"
+    ]
+  },
+  "workflowRevision": "c415759bfa6e99afa24c918cfa7eac04084bf370",
+  "baseline": {
+    "namespace": "arch-rules",
+    "version": "1.1.1",
+    "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65"
+  },
+  "contextRef": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/docs/superpowers/plans/2026-12-15-on-demand-review.md",
+  "planRef": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/docs/superpowers/plans/2026-12-15-on-demand-review.md",
+  "completion": "INCOMPLETE",
+  "reviewId": "2026-12-15-on-demand-review-02-product",
+  "circuit": "product",
+  "producer": {
+    "skill": "arch-product-review",
+    "execution": "not_run",
+    "identity": null
+  },
+  "verdict": "NOT_RUN",
+  "coverage": [
+    {
+      "id": "agent-public-journeys",
+      "kind": "journey",
+      "applicability": "applicable",
+      "outcome": "NOT_RUN",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-product-review/SKILL.md",
+      "reason": "Fresh independent black-box host unavailable.",
+      "evidence": []
+    }
+  ],
+  "findings": [],
+  "gaps": [
+    "Independent happy path, cold start and recovery not executed."
+  ],
+  "residualRisk": [
+    "Actual adherence and resumption unverified."
+  ]
+}
