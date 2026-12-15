@@ -7,17 +7,15 @@ description: Use when an arch-improvement cycle needs durable markdown records o
 
 ## Purpose
 
-Keep detailed review and repair history outside the chat. The final user answer stays short; the ledger carries the trace.
+Own durable source receipt storage, decision history and recoverable round checkpoints. Keep the trace outside chat. Finding semantics belong to arch-review, review evidence to original producers, and lessons to arch-memory.
 
 ## Locate Ledger
 
-Use the first existing project-local file:
+Use an explicit project-policy location first. Otherwise use the first existing project-local file: `docs/arch-improvement/review-log.md`, then `.arch-improvement/review-log.md`. If none exists, create the same directory family selected by `arch-memory`. Do not silently switch between conflicting locations; preserve existing evidence and follow the authorized owner location.
 
-1. `docs/arch-improvement/review-log.md`
-2. `.arch-improvement/review-log.md`
-3. A project-policy equivalent named by local instructions.
+## Recover prior findings
 
-If none exists, create the same directory family selected by `arch-memory`.
+At S5/S9 recover relevant prior round references and decision history from the authorized ledger and original receipts. Supply the actual original finding IDs/locators and existing evidence of disposition, including known open findings from earlier relevant rounds that the last receipt omitted. Use recorded workflow/schema provenance for historical evidence, not the current schema to reject older receipts. Follow source references only as needed for this scope; report missing/ambiguous evidence and history gaps. Do not infer closure from missing occurrences, build a second registry, or reclassify findings here; the shared review contract owns reconciliation.
 
 ## Persist and resume review rounds
 
@@ -25,73 +23,35 @@ Consume the original receipts under the [review artifact contract](../arch-revie
 
 Validate incoming receipts with the referenced native JSON Schema and semantic checks; read back the saved content. For a failed write or interrupted S10, recover the original bytes and IDs from the actual locator. Check destination: identical content is success; different content at the same identity is a conflict; absent content may be written from the original. Never overwrite conflicting evidence or rerun reviewers solely to retry a write. If the original is lost, record the missing evidence and stop that attempt; a later explicitly requested review has new IDs and links the incomplete attempt. Without an authorized destination or recoverable source report the blocker in the available authorized context, with no false saved status or invented locator. When native validation cannot run, preserve the provisional receipt and mark validation NOT_VERIFIED.
 
-Persist S4 discovery at S5 before execution; S10 links it. At S10 record every terminal attempt including early blocked states; store only actual receipts and state failure evidence, never fabricate unattempted S9 results. Use one round subsection with separate review completion, verdict, acceptance, validation, persistence and next route. S11 adds its learning outcome and references to this checkpoint and reads back the update; an unavailable checkpoint remains an explicit blocker. Historical receipts stay immutable and refer to their original workflow/schema revision; new receipts use the current schema only.
+Persist S4 discovery at S5 before execution; S10 links it. At S10 record every terminal attempt including early blocked states; store only actual receipts and state failure evidence, never fabricate unattempted S9 results. Use one round subsection with separate review completion, verdict, acceptance, validation, persistence and next route. At S11 consume arch-memory's returned outcome, update the existing checkpoint and read back the update; an unavailable checkpoint remains an explicit blocker. Historical receipts stay immutable and refer to their original workflow/schema revision; new receipts use the current schema only.
 
 ## What To Record
 
-Append one section per cycle and one subsection per review round using its roundId. On retry locate that subsection; preserve existing evidence and update only persistence/learning outcomes.
+One section per cycle and one subsection per review round using its roundId. On retry locate that subsection; preserve original evidence and prior decisions, update only verified persistence/learning outcomes. Reference the source artifact rather than re-authoring its evidence or taxonomy.
 
 ```markdown
 ## Cycle N - YYYY-MM-DD - <scope>
 
 ### Review round <roundId>
-- Mode and authorized scope:
-- Source candidate, workflow and rule revisions:
+- Mode / scope and candidate / governing workflow:
 - Context / plan locator:
-- Source review receipts (reviewIds and paths):
-- Review completion and circuit verdicts:
-- Overall acceptance:
-- Validation and persistence/readback status, failure reason and available recovery locator:
-- Learning outcome and references (S11):
+- Original receipt references:
+- Prior-finding reconciliation: original findingId (or unresolved occurrence locator) + receipt ref -> linked current occurrence ref, or explicit unassessed/excluded reason
+- Decisions: findingId + receipt ref -> selected/deferred/blocked repair and reason; plan/check reference for any applied fix
+- Completion / circuit verdicts / aggregate acceptance:
+- Validation / persistence / readback or exact recovery blocker:
+- Remaining work / residual risks: references and decision reasons
+- Learning outcome and canonical lesson reference (S11):
 - Next permissible route / resume locator:
-
-### Context
-- Branch:
-- Source docs:
-- Architecture gates:
-- Memory entries used:
-
-### Findings
-- [P1] <title> - fix-now | log-only | blocked
-  - Evidence:
-  - Impact:
-  - Rule:
-
-### Fixes Applied
-- <finding title>
-  - Changed:
-  - Tests:
-  - Architecture check:
-
-### Logged Only
-- <item> - <why it was not fixed>
-
-### Verification
-- Command/check:
-- Result:
-
-### Residual Risk
-- ...
-
-### Lessons For Memory
-- ...
 ```
+
+Record actual execution evidence not already in a receipt via the existing plan or ledger reference. Human summaries may display original finding titles and severity as projections with stable references; source facts remain authoritative in the receipts. No duplicate full finding list, coverage table or learning narrative. Preserve historical ledger entries unchanged.
 
 ## Logging Rules
 
-- Log all findings with their actual severity, confirmation and disposition. Preserve open or blocked P0–P2 even when deferred. Only optional observations are `log-only` by default.
+- Reference original findings and actual decisions; preserve open or blocked P0–P2 even when deferred. Do not reclassify source evidence.
 - Keep sensitive data out of the ledger. Redact tokens, secrets, chat contents, private user data, and provider credentials.
 - Include enough evidence that a later agent can recheck the issue without trusting the prior agent.
 - If the repo uses issue tracker IDs, include them, but do not require any external system.
 
-## Final Response Shape
-
-Summarize:
-
-- Fixed: count and titles.
-- Logged only: count.
-- Blocked: count and reason.
-- Verification: commands/checks.
-- Review round ID, acceptance and completion status.
-- Persistence/readback and learning outcome.
-- Ledger/checkpoint path or exact blocker.
+Return the actual receipt/checkpoint locators, persistence and recovery evidence to the caller. The orchestrator owns the final user report.

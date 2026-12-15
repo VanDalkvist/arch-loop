@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.1.0 — 2026-12-16
+
+- Reconcile known prior in-scope findings before aggregate acceptance; preserve original identity, explicit unassessed/excluded evidence and linked verified closure using existing receipts and ledger. No new schema or registry.
+- Product review evaluates user job, product intent and functional/experiential journeys, including public conversational agent workflows. Preserve black-box isolation and independent execution evidence.
+- Execution consumes reviewed slices; remove duplicate planning and triage instructions. Ledger owns source retrieval, decision references and checkpoints; memory owns learning; orchestrator owns final reporting.
+- Retain all twelve skills, two independent circuits and receipt schema v2. Historical artifacts unchanged.
+
 ## 6.0.0 — 2026-12-15
 
 - Restore general code-review scope inside the existing architecture/code circuit; pin actual diff base/candidate and exclusions for change reviews.

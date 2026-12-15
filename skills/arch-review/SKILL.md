@@ -37,17 +37,11 @@ For changes affecting resource consumption, apply the relevant architecture rule
 
 ## Structured review artifact
 
-Own the single S4 discovery receipt, including the architecture review contribution. For S9, supply this skill's general code-review scope and evidence gates within the architecture/code circuit; `arch-implementation-review` owns that circuit's original receipt. Both S9 producers use the [review artifact contract](references/review-artifact.md) and its [JSON Schema](references/review.schema.json). Produce original structured findings and coverage directly from evidence. The caller allocates review/round identity; `arch-ledger` owns persistence. Preserve existing severity and fix decision semantics; separate finding confirmation, identity and disposition. Standalone review may use the same contract.
+Own the single S4 discovery receipt, including the architecture review contribution. For S9, supply this skill's general code-review scope and evidence gates within the architecture/code circuit; `arch-implementation-review` owns that circuit's original receipt. Both S9 producers use the [review artifact contract](references/review-artifact.md) and its [JSON Schema](references/review.schema.json). Produce original structured findings and coverage directly from evidence. Own the finding identity, severity, triage and prior-finding reconciliation method in the common contract. The caller allocates review/round identity and applies the aggregate gate; `arch-ledger` owns retrieval and persistence. Preserve existing severity and fix decision semantics; separate finding confirmation, identity and disposition. Standalone review may use the same contract.
 
 ## Finding Format
 
-```markdown
-- [P1] <title>
-  - Evidence: <file:line, command, failing test, or contract>
-  - Impact: <user/product/architecture/runtime consequence>
-  - Rule: <AP-ID or project rule, if applicable>
-  - Fix decision: fix-now | log-only | blocked
-```
+Use the original structured receipt for findings. Human-readable reports show the stable finding ID, title, severity, impact, concise evidence reference and current disposition as a projection of that receipt.
 
 Severity:
 
@@ -60,7 +54,7 @@ Severity:
 
 Fix now when the finding is P0-P2, the repair is bounded, and verification is available.
 
-Log only when the issue is style, broad refactor, speculative design, unclear value, or too large for the current cycle.
+Log only when the issue is style, broad refactor, speculative design, unclear value, or too large for the current cycle. Deferral of a confirmed P0–P2 does not close it or permit acceptance of the affected scope.
 
 Block when the fix needs product approval, architecture change, secret handling, data migration, external side effects, or destructive operations.
 

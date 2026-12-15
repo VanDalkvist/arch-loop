@@ -4,7 +4,7 @@ Use this guide when an agent is asked to install the Arch Loop pack.
 
 ## Install Contract
 
-6.0.0 uses source receipt schema version 2. Install all twelve skills including references from one revision. Use the current install scripts. Historical skill-ID migrations are recorded in CHANGELOG; the active installer only installs current skills. If an old independent installation still exposes retired names, resolve it outside active discovery under the host's data-preservation policy. No automatic deletion of user files.
+6.1.0 uses the unchanged source receipt schema version 2 and adds prior-finding reconciliation and product-intent assessment. Install the matching skill pack as a unit. Install all twelve skills including references from one revision. Use the current install scripts. Historical skill-ID migrations are recorded in CHANGELOG; the active installer only installs current skills. If an old independent installation still exposes retired names, resolve it outside active discovery under the host's data-preservation policy. No automatic deletion of user files.
 
 Install every directory under `skills/`:
 
