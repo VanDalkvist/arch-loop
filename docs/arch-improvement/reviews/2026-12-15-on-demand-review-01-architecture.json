@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "roundId": "2026-12-15-on-demand-review-01",
+  "stage": "S9",
+  "target": {
+    "repository": "VanDalkvist/arch-loop",
+    "revision": "564b3ebb8ecb8e81805001d58d2e5c1013d70a35",
+    "snapshot": null,
+    "scope": "On-demand review lifecycle and structured receipt contract",
+    "paths": [
+      "skills/arch-loop/SKILL.md",
+      "skills/arch-review/SKILL.md",
+      "skills/arch-review/references/review.schema.json",
+      "skills/arch-ledger/SKILL.md",
+      "skills/arch-memory/SKILL.md",
+      "skills/arch-implementation-review/SKILL.md",
+      "skills/arch-product-review/SKILL.md",
+      "tests/test_review_contract.py"
+    ]
+  },
+  "workflowRevision": "564b3ebb8ecb8e81805001d58d2e5c1013d70a35",
+  "baseline": {
+    "namespace": "arch-rules",
+    "version": "1.1.1",
+    "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65"
+  },
+  "contextRef": "https://github.com/VanDalkvist/arch-loop/blob/564b3ebb8ecb8e81805001d58d2e5c1013d70a35/docs/superpowers/plans/2026-12-15-on-demand-review.md",
+  "planRef": "https://github.com/VanDalkvist/arch-loop/blob/564b3ebb8ecb8e81805001d58d2e5c1013d70a35/docs/superpowers/plans/2026-12-15-on-demand-review.md",
+  "completion": "INCOMPLETE",
+  "findings": [],
+  "reviewId": "2026-12-15-on-demand-review-01-architecture",
+  "circuit": "architecture",
+  "producer": {
+    "skill": "arch-implementation-review",
+    "execution": "inline",
+    "identity": "lead-source-review"
+  },
+  "verdict": "BLOCKED",
+  "coverage": [
+    {
+      "id": "source-contract",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "PASS",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/564b3ebb8ecb8e81805001d58d2e5c1013d70a35/skills/arch-loop/SKILL.md",
+      "reason": "Source-level checks only",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/564b3ebb8ecb8e81805001d58d2e5c1013d70a35/skills/arch-loop/SKILL.md",
+          "observation": "Seven static checks passed, including explicit review routing and finalization."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/564b3ebb8ecb8e81805001d58d2e5c1013d70a35/tests/test_review_contract.py",
+          "observation": "Eleven native schema tests passed; removal of two guard groups caused two failures, then restored green."
+        }
+      ]
+    },
+    {
+      "id": "independent-architecture",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "NOT_RUN",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/564b3ebb8ecb8e81805001d58d2e5c1013d70a35/skills/arch-implementation-review/SKILL.md",
+      "reason": "Independent reviewer dispatch unavailable in this session.",
+      "evidence": []
+    }
+  ],
+  "gaps": [
+    "Independent architecture circuit not executed; inline source checks are partial evidence."
+  ],
+  "residualRisk": [
+    "Runtime agent adherence, complete AP coverage and independent acceptance remain unverified."
+  ]
+}

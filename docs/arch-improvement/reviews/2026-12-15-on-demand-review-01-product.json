@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "roundId": "2026-12-15-on-demand-review-01",
+  "stage": "S9",
+  "target": {
+    "repository": "VanDalkvist/arch-loop",
+    "revision": "564b3ebb8ecb8e81805001d58d2e5c1013d70a35",
+    "snapshot": null,
+    "scope": "On-demand review lifecycle and structured receipt contract",
+    "paths": [
+      "skills/arch-loop/SKILL.md",
+      "skills/arch-review/SKILL.md",
+      "skills/arch-review/references/review.schema.json",
+      "skills/arch-ledger/SKILL.md",
+      "skills/arch-memory/SKILL.md",
+      "skills/arch-implementation-review/SKILL.md",
+      "skills/arch-product-review/SKILL.md",
+      "tests/test_review_contract.py"
+    ]
+  },
+  "workflowRevision": "564b3ebb8ecb8e81805001d58d2e5c1013d70a35",
+  "baseline": {
+    "namespace": "arch-rules",
+    "version": "1.1.1",
+    "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65"
+  },
+  "contextRef": "https://github.com/VanDalkvist/arch-loop/blob/564b3ebb8ecb8e81805001d58d2e5c1013d70a35/docs/superpowers/plans/2026-12-15-on-demand-review.md",
+  "planRef": "https://github.com/VanDalkvist/arch-loop/blob/564b3ebb8ecb8e81805001d58d2e5c1013d70a35/docs/superpowers/plans/2026-12-15-on-demand-review.md",
+  "completion": "INCOMPLETE",
+  "findings": [],
+  "reviewId": "2026-12-15-on-demand-review-01-product",
+  "circuit": "product",
+  "producer": {
+    "skill": "arch-product-review",
+    "execution": "not_run",
+    "identity": null
+  },
+  "verdict": "NOT_RUN",
+  "coverage": [
+    {
+      "id": "fresh-agent-review-and-resume",
+      "kind": "journey",
+      "applicability": "applicable",
+      "outcome": "NOT_RUN",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/564b3ebb8ecb8e81805001d58d2e5c1013d70a35/skills/arch-product-review/SKILL.md",
+      "reason": "No fresh executable agent host with independent product review capability available.",
+      "evidence": []
+    }
+  ],
+  "gaps": [
+    "Live invocation of the updated skill, both circuits, terminal persistence, learning and resume not executed end to end."
+  ],
+  "residualRisk": [
+    "Published loader metadata is verified separately; activation and behavioral adherence are unverified."
+  ]
+}
