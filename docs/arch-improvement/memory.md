@@ -16,3 +16,9 @@ Evidence: [candidate tests](https://github.com/VanDalkvist/arch-loop/blob/564b3e
 - Follow-up reproduction: exact schema blob 38513360fcaaa507acd50ad7dd87b1b946f9cb48; native Draft202012Validator 4.26.0 accepted all six mutations. The [audit disposition](review-log.md#ai-psychiatry-audit--repair-scope-for-round-02-2026-12-15) lists reproducible input mutations and distinguishes four structural contradictions from two semantic obligations. Reuse the same finding IDs; a second audit of unchanged evidence does not establish a separate defect.
 
 - Stabilization result: schema v2 at [6e32b9d](https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-review/references/review.schema.json), native tests 20/20; all six previously accepted counterexamples now rejected on the exact candidate, without a legacy decoder. Retain the same evidence class: structural validation and isolated installer checks do not prove independent agent adherence. [Verification round](review-log.md#2026-12-15-review-stabilization-03).
+
+## 2026-12-15 — Finding identity and closure
+- Context: review of 6.0.0 after source remediation of the previous findings.
+- Observation: prior repair receipt carries no finding occurrences while independent closure remains explicitly open; the shared contract specifies identity and closure evidence but omits mandatory reconciliation of known in-scope open findings across rounds.
+- Use next time: distinguish source remediation from verified closure, recover original IDs and compare prior open findings with the current reviewed scope; an absent finding is not closure evidence. Keep primary evidence in original receipts, decisions in ledger. Treat this as a source-backed design lesson, not observed runtime failure.
+- Evidence: [round 03 architecture](reviews/2026-12-15-review-stabilization-03-architecture.json), [round 04](review-log.md#2026-12-15-product-meaning-review-04).

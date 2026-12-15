@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 2,
+  "roundId": "2026-12-15-product-meaning-review-04",
+  "stage": "S9",
+  "target": {
+    "repository": "VanDalkvist/arch-loop",
+    "revision": "6e32b9d5b15979cd42a5e3e19076f884cfe6a110",
+    "snapshot": "6e32b9d5b15979cd42a5e3e19076f884cfe6a110",
+    "scope": "Product/semantic and architecture source review of 6.0.0 stabilization; current ledger and receipts at c8b8ac5 are evidence, not candidate code.",
+    "paths": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/agent-installation.md",
+      "scripts/install-claude.sh",
+      "scripts/install-codex.sh",
+      "skills/arch-fix/SKILL.md",
+      "skills/arch-implementation-review/SKILL.md",
+      "skills/arch-ledger/SKILL.md",
+      "skills/arch-loop/SKILL.md",
+      "skills/arch-memory/SKILL.md",
+      "skills/arch-product-review/SKILL.md",
+      "skills/arch-review/SKILL.md",
+      "skills/arch-review/references/review-artifact.md",
+      "skills/arch-review/references/review.schema.json",
+      "tests/test_review_contract.py"
+    ],
+    "scopeKind": "change",
+    "baseRevision": "a5ac157950b3ba8b799039b9e586b83ef20267c6",
+    "excludedPaths": []
+  },
+  "workflowRevision": "c8b8ac5d2fb6a4ec324b311a053d2a3ccdccc37d",
+  "baseline": {
+    "namespace": "arch-rules",
+    "version": "1.1.1",
+    "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65"
+  },
+  "contextRef": "https://github.com/VanDalkvist/arch-loop/blob/c8b8ac5d2fb6a4ec324b311a053d2a3ccdccc37d/docs/arch-improvement/review-log.md#2026-12-15-review-stabilization-03",
+  "planRef": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/docs/superpowers/plans/2026-12-15-review-contract-stabilization.md",
+  "completion": "INCOMPLETE",
+  "reviewId": "2026-12-15-product-meaning-review-04-architecture",
+  "circuit": "architecture",
+  "producer": {
+    "skill": "arch-implementation-review",
+    "execution": "inline",
+    "identity": "lead-source-and-product-assessment"
+  },
+  "verdict": "FAIL",
+  "coverage": [
+    {
+      "id": "source-contract-and-product-assessment",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "FAIL",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-loop/SKILL.md",
+      "reason": "Four confirmed source/design gaps; no independent execution or runtime failure claim.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-review/references/review-artifact.md#findings-and-coverage",
+          "observation": "Identity reuse and evidence for resolved findings are specified; no mandatory enumeration/reconciliation of prior in-scope open findings before aggregate acceptance."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-product-review/SKILL.md#core-invariant-black-box-isolation",
+          "observation": "Public compiled/packaged surfaces are specified via CLI, network and SDK examples; conversational skill invocation is not explicitly described."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-loop/SKILL.md#context-and-planning-rules",
+          "observation": "S6 creates the plan and S7 reviews it before S8."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-review/references/review-artifact.md",
+          "observation": "Human reports are projections of original evidence."
+        }
+      ]
+    },
+    {
+      "id": "previous-repairs",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "PASS",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/c8b8ac5d2fb6a4ec324b311a053d2a3ccdccc37d/docs/arch-improvement/review-log.md",
+      "reason": "Source-level checks of the five selected prior repair directions; independent closure remains open.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c8b8ac5d2fb6a4ec324b311a053d2a3ccdccc37d/docs/arch-improvement/review-log.md#2026-12-15-review-stabilization-03",
+          "observation": "Source repair evidence and explicit acceptance gap retained; current source includes the five changes."
+        }
+      ]
+    },
+    {
+      "id": "independent-architecture",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "NOT_RUN",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-implementation-review/SKILL.md",
+      "reason": "No authorized independent reviewer dispatch in current session.",
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "occurrenceId": "2026-12-15-product-meaning-review-04-R01",
+      "findingId": "AL-6-R01",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Prior open findings lack mandatory round-to-round reconciliation",
+      "severity": "P1",
+      "confirmation": "confirmed",
+      "impact": "A repeat review can omit a previously open blocker from its current findings and leave closure ambiguous. A missing occurrence is not evidence of resolution.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-review/references/review-artifact.md#findings-and-coverage",
+          "observation": "Identity reuse and evidence for resolved findings are specified; no mandatory enumeration/reconciliation of prior in-scope open findings before aggregate acceptance."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-loop/SKILL.md#two-circuit-parallel-verification-s9",
+          "observation": "S9 reconciles terminal receipts with frozen scope, but does not require disposition of known open findings."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/c8b8ac5d2fb6a4ec324b311a053d2a3ccdccc37d/docs/arch-improvement/reviews/2026-12-15-review-stabilization-03-architecture.json",
+          "observation": "Prior source remediation is described in residualRisk; findings is empty, with independent confirmation explicitly open. This is not a false PASS."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-050",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/contracts/AP-050.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Significant finding lifecycle transitions require explicit validation."
+        },
+        {
+          "namespace": "arch-loop",
+          "ruleId": "Finding identity and closure",
+          "source": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-review/references/review-artifact.md#findings-and-coverage",
+          "revision": "6e32b9d5b15979cd42a5e3e19076f884cfe6a110",
+          "status": "mapped",
+          "reason": "Preserve original findings and evidence of closure across rounds."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-15-product-meaning-review-04-R02",
+      "findingId": "AL-6-R02",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Product assessment contract lacks explicit user-job critique and conversational workflow surface",
+      "severity": "P2",
+      "confirmation": "confirmed",
+      "impact": "The requested product/meaning critique and evidence of the primary conversational agent journey have no explicit method; generic black-box execution alone cannot establish feature usefulness or friction.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-product-review/SKILL.md#core-invariant-black-box-isolation",
+          "observation": "Public compiled/packaged surfaces are specified via CLI, network and SDK examples; conversational skill invocation is not explicitly described."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-product-review/SKILL.md#the-three-golden-journeys-execution-matrix",
+          "observation": "Three execution journeys cover outcome, empty and error recovery; product intent, value and unnecessary work lack explicit assessment criteria."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-018",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/modularity/AP-018.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "External behavior should be described as a clear contract; this is a product-method design gap, not an observed runtime defect."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-15-product-meaning-review-04-R03",
+      "findingId": "AL-6-R03",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Execution repeats slice planning and orchestration repeats triage policy",
+      "severity": "P2",
+      "confirmation": "confirmed",
+      "impact": "An already reviewed plan can be re-sliced during execution, and changes to triage policy require synchronized edits to multiple skills.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-loop/SKILL.md#context-and-planning-rules",
+          "observation": "S6 creates the plan and S7 reviews it before S8."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-fix/SKILL.md#fix-flow",
+          "observation": "Step 1 requires converting each fix-now finding into a small slice again."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-loop/SKILL.md#triage-gate-s5",
+          "observation": "Orchestrator repeats fix-now/log-only/blocked classification."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-review/SKILL.md#fix-decision-rules",
+          "observation": "Arch-review already owns these decisions; the text differs in detail."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-015",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/modularity/AP-015.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Avoid duplicate decision rules and work."
+        },
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-018",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/modularity/AP-018.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Separate plan ownership from execution and orchestration."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-15-product-meaning-review-04-R04",
+      "findingId": "AL-6-R04",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Ledger template duplicates primary evidence and omits stable finding references",
+      "severity": "P2",
+      "confirmation": "confirmed",
+      "impact": "Independently authored Markdown copies can drift from original receipts and make per-finding history harder to trace.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-review/references/review-artifact.md",
+          "observation": "Human reports are projections of original evidence."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-ledger/SKILL.md#what-to-record",
+          "observation": "Findings, evidence, impact, rule and verification are repeated in Markdown; finding template has a title but no required findingId/receipt locator."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-015",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/modularity/AP-015.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Keep primary evidence single-owned and avoid independently repeated facts."
+        },
+        {
+          "namespace": "arch-loop",
+          "ruleId": "Receipt projection",
+          "source": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-review/references/review-artifact.md",
+          "revision": "6e32b9d5b15979cd42a5e3e19076f884cfe6a110",
+          "status": "mapped",
+          "reason": "Ledger should reference source evidence and own decisions/continuation."
+        }
+      ],
+      "disposition": "open"
+    }
+  ],
+  "gaps": [
+    "Full independent review and complete rule applicability assessment not established."
+  ],
+  "residualRisk": [
+    "Prior R06 remains OPEN_VERIFICATION; no real-agent failure or quality improvement measured.",
+    "Prior R01-R05 are source-remediated, independent closure is not established; do not duplicate them as new defect occurrences."
+  ]
+}
