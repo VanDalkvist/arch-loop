@@ -122,3 +122,8 @@ Proposal: distinguish completion of a verification attempt / work cycle from tec
 - [run-log.py](https://github.com/EveryInc/compound-engineering-plugin/blob/6ac8fc35e542f97f803031191513d17d99ba4999/skills/ce-code-review/scripts/run-log.py) folds explicit stage events into timings, counts, known tokens and incomplete states; records observed event receipts only, cannot prove a workflow stage actually did its semantic job. Consider existing native trace/event data first.
 
 Suggested sensor acceptance: read-only local run on upstream fixtures and an authorized sanitized real transcript at a known host version; expected events/unknown coverage, no raw secret export, stable source event identity where possible, false-positive/missing-event checks. Source retrieval via authorized Git succeeded; exact script transfer to isolated shell failed due unavailable network/DNS, so no native execution or performance claims. No new runtime or mandatory telemetry pipeline. Keep review findings and tool error observations distinct. Sensor event data can support session-friction analysis; source reviewers still evaluate Arch Rules against applicable requirements and evidence.
+
+
+## Follow-up comparative research (2026-12-15)
+
+[Arch Loop × Compound Engineering: composable review and compounding](compound-engineering-comparison.md) expands the stage-by-stage and skill-by-skill comparison, proposes an independently callable S9 → S10 → S11 lifecycle, and records external engineering evidence and acceptance scenarios. Research/design only; active workflow and implementation remain unchanged.
