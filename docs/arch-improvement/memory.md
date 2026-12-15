@@ -12,3 +12,5 @@ Evidence: [candidate tests](https://github.com/VanDalkvist/arch-loop/blob/564b3e
 - Cause: positive fixtures and selected negative controls covered only part of the closed status space.
 - Use next time: test cross-field invariants with mutated otherwise-valid receipts and distinguish schema checks from semantic and live behavioral evidence. Preserve the observed counterexample before proposing repairs.
 - Evidence: [review round](review-log.md#2026-12-15-on-demand-review-02), [pinned schema](https://github.com/VanDalkvist/arch-loop/blob/c415759bfa6e99afa24c918cfa7eac04084bf370/skills/arch-review/references/review.schema.json).
+
+- Follow-up reproduction: exact schema blob 38513360fcaaa507acd50ad7dd87b1b946f9cb48; native Draft202012Validator 4.26.0 accepted all six mutations. The [audit disposition](review-log.md#ai-psychiatry-audit--repair-scope-for-round-02-2026-12-15) lists reproducible input mutations and distinguishes four structural contradictions from two semantic obligations. Reuse the same finding IDs; a second audit of unchanged evidence does not establish a separate defect.
