@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "roundId": "2026-12-16-receipt-contract-review-06",
+  "stage": "S9",
+  "target": {
+    "repository": "VanDalkvist/arch-loop",
+    "revision": "134f6c1c5922f516f449738effe353b18a380cc7",
+    "snapshot": "134f6c1c5922f516f449738effe353b18a380cc7",
+    "scope": "Targeted source contract and Arch Rules linkage audit; no independent agent execution.",
+    "paths": [
+      "skills/arch-review/references/review.schema.json",
+      "skills/arch-review/references/review-artifact.md",
+      "skills/arch-context/SKILL.md",
+      "skills/arch-implementation-review/SKILL.md",
+      "tests/test_review_contract.py",
+      "docs/arch-improvement/reviews/"
+    ],
+    "scopeKind": "repository",
+    "baseRevision": null,
+    "excludedPaths": []
+  },
+  "workflowRevision": "134f6c1c5922f516f449738effe353b18a380cc7",
+  "baseline": {
+    "namespace": "arch-rules",
+    "version": "1.1.1",
+    "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65"
+  },
+  "contextRef": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/docs/arch-improvement/review-log.md#2026-12-16-review-continuity-05",
+  "planRef": null,
+  "completion": "INCOMPLETE",
+  "reviewId": "2026-12-16-receipt-contract-review-06-architecture",
+  "circuit": "architecture",
+  "producer": {
+    "skill": "arch-implementation-review",
+    "execution": "inline",
+    "identity": "lead-schema-audit"
+  },
+  "verdict": "FAIL",
+  "coverage": [
+    {
+      "id": "receipt-schema-and-rule-contract",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "FAIL",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-review/references/review.schema.json",
+      "reason": "Native counterexamples and source contract audit expose five gaps.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-review/references/review.schema.json",
+          "observation": "Exact blob ed8180761a84d53fcc8111b8a9d510b192319b7c, jsonschema 4.26.0, 11 expected native outcomes observed."
+        }
+      ]
+    },
+    {
+      "id": "independent-architecture",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "NOT_RUN",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-implementation-review/SKILL.md",
+      "reason": "Independent execution not established in this targeted audit.",
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "occurrenceId": "2026-12-16-receipt-contract-review-06-R01",
+      "findingId": "AL-6-SCHEMA-R01",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Rule reference resolution is underspecified",
+      "severity": "P1",
+      "confirmation": "confirmed",
+      "impact": "Unknown, reserved or wrong-revision AP links can be structurally valid and enter downstream counts.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-review/references/review.schema.json",
+          "observation": "Exact native schema accepts AP-999, reserved AP-030, mismatched rule revision and AP-999 coverage."
+        },
+        {
+          "locator": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/catalog.json",
+          "observation": "AP-030 is reserved; the pinned catalog owns active membership."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-050",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/contracts/AP-050.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Reference data requires canonical identity and explicit validation."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-16-receipt-contract-review-06-R02",
+      "findingId": "AL-6-SCHEMA-R02",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Rule coverage lacks an explicit expected-set binding",
+      "severity": "P1",
+      "confirmation": "confirmed",
+      "impact": "A generic verification PASS can omit AP assessments; downstream coverage denominator is unavailable.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-review/references/review.schema.json",
+          "observation": "Architecture PASS with only generic verification coverage is structurally valid; rule rows lack a qualified rule identity."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-context/SKILL.md",
+          "observation": "Context selects applicable rules and expected evidence; receipt contract does not define a machine-readable binding to that set."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/docs/arch-improvement/review-log.md",
+          "observation": "Ten historical receipts contain 19 coverage entries, zero kind=rule; these are incomplete reviews, not false PASS evidence."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-loop",
+          "ruleId": "Rule selection and evidence view",
+          "source": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-context/SKILL.md",
+          "revision": "134f6c1c5922f516f449738effe353b18a380cc7",
+          "status": "mapped",
+          "reason": "Preserve applicability and expected rule evidence across review."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-16-receipt-contract-review-06-R03",
+      "findingId": "AL-6-SCHEMA-R03",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Attribution states and rationale are ambiguous",
+      "severity": "P1",
+      "confirmation": "confirmed",
+      "impact": "Local-only links, mixed accepted/disputed links and unclassified cases can produce inconsistent AP statistics.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-review/references/review-artifact.md",
+          "observation": "Other requires consulted catalog but no match; unresolved requires missing evidence. No precise mixed-state precedence or AP-vs-local distinction."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-review/references/review.schema.json",
+          "observation": "Other has no mapping rationale field; unresolved with mapped link and duplicate rule pair with changed reason are accepted; mapped with mixed statuses rejected."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-050",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/contracts/AP-050.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Define classification status semantics consistently."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-16-receipt-contract-review-06-R04",
+      "findingId": "AL-6-SCHEMA-R04",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Rule obligation and verdict are conflated",
+      "severity": "P2",
+      "confirmation": "confirmed",
+      "impact": "A nonmandatory guideline assessment expressed as FAIL cannot coexist with receipt PASS; authors may hide advisory evidence or overblock.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-review/references/review.schema.json",
+          "observation": "AP-015 coverage FAIL rejects PASS and permits FAIL; no obligation/advisory marker."
+        },
+        {
+          "locator": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/policy.md",
+          "observation": "Guidelines alone do not block project decisions; priority, minStage and applicability are separate."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-050",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/contracts/AP-050.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Outcome and aggregate acceptance require explicit status semantics."
+        }
+      ],
+      "disposition": "open"
+    },
+    {
+      "occurrenceId": "2026-12-16-receipt-contract-review-06-R05",
+      "findingId": "AL-6-SCHEMA-R05",
+      "identity": "new",
+      "priorRefs": [],
+      "title": "Authoring instructions lack field-level definitions and complete examples",
+      "severity": "P2",
+      "confirmation": "confirmed",
+      "impact": "Agents must infer producer ownership, nullability, identity generation and status choice from a long prose contract and test fixtures.",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-review/references/review.schema.json",
+          "observation": "17 required root fields, 7 definitions, zero description and example annotations."
+        },
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/134f6c1c5922f516f449738effe353b18a380cc7/skills/arch-review/references/review-artifact.md",
+          "observation": "No complete JSON authoring example; status semantics exist in prose but field-level source/ownership and mapping cases are incomplete."
+        },
+        {
+          "locator": "https://github.com/EveryInc/compound-engineering-plugin/blob/6ac8fc35e542f97f803031191513d17d99ba4999/skills/ce-code-review/references/findings-schema.json",
+          "observation": "20 description annotations explain field meaning and authoring responsibility."
+        }
+      ],
+      "ruleMapping": "mapped",
+      "ruleLinks": [
+        {
+          "namespace": "arch-rules",
+          "ruleId": "AP-018",
+          "source": "https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/modularity/AP-018.md",
+          "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65",
+          "status": "mapped",
+          "reason": "Clear external contracts support independent consumers."
+        }
+      ],
+      "disposition": "open"
+    }
+  ],
+  "gaps": [
+    "Independent review and complete rule applicability assessment not established."
+  ],
+  "residualRisk": [
+    "Historic receipts and previous findings unchanged; no measured agent compliance or downstream ingestion."
+  ]
+}
