@@ -35,6 +35,10 @@ Prefer the supported native path; demonstrate a missing capability before propos
 
 For changes affecting resource consumption, apply the relevant architecture rules from the Architecture Context Map and the target project's operating contract. Require fresh, risk-proportionate evidence for the changed path before accepting a fix or scaling expensive operations. Record observed costs, verification scope and unresolved evidence gaps in the existing finding or ledger. Preserve the established failure and reconciliation contracts.
 
+## Structured review artifact
+
+Own the single S4 discovery receipt, including the architecture review contribution; both S9 producer invocations independently use the [review artifact contract](references/review-artifact.md) and its [JSON Schema](references/review.schema.json). Produce original structured findings and coverage directly from evidence. The caller allocates review/round identity; `arch-ledger` owns persistence. Preserve existing severity and fix decision semantics; separate finding confirmation, identity and disposition. Standalone review may use the same contract.
+
 ## Finding Format
 
 ```markdown

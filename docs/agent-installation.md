@@ -4,7 +4,7 @@ Use this guide when an agent is asked to install the Arch Loop pack.
 
 ## Install Contract
 
-4.0.0 changes the skill IDs. Use the existing install scripts for upgrades; they move only the twelve old names to a sibling `arch-loop-retired-v3` directory outside active discovery and preserve other skills. If a backup already exists for a retired name, resolve the collision manually before continuing. A fresh copy-only installation is sufficient only in a clean skill directory.
+5.0.0 changes review routing and artifact contracts; reinstall all twelve skills, including their reference directories, from the same revision. The 4.0.0 skill ID migration remains historical. Use the existing install scripts for upgrades; they move only the twelve old names to a sibling `arch-loop-retired-v3` directory outside active discovery and preserve other skills. If a backup already exists for a retired name, resolve the collision manually before continuing. A fresh copy-only installation is sufficient only in a clean skill directory.
 
 Install every directory under `skills/`:
 

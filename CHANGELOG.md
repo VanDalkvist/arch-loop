@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.0.0 — 2026-12-15
+
+- Explicit review entry at S9 after context hydration; review-only always finalizes S10/S11 and returns control. Full improvement cycles retain scoped remediation after recording each terminal attempt. Ordinary development does not implicitly schedule S9.
+- Common JSON review artifact for S4 and both S9 circuits, with candidate/coverage/evidence/identity and explicit incomplete outcomes; ledger owns durable receipts and checkpoint readback. Strict independent acceptance remains required. Existing twelve skill IDs and project-owned delivery policy remain.
+- Review artifacts and transition behavior change together; install the complete matching skill pack. No CE runtime dependency, new workflow stage or downstream automatic export.
+
 ## 4.0.0 — 2026-12-15
 
 - Breaking skill ID rename: `arch-loop`, `arch-review`, `arch-fix`, `arch-ledger`, `arch-memory`, `arch-orientation`, `arch-legacy-discovery`, `arch-scope-filter`, `arch-product-review`, `arch-context`, `arch-implementation-review`, `arch-slice-planning`. Install all twelve together. No aliases. Existing artifact paths, rule catalog ownership, workflow stages and required evidence remain unchanged.

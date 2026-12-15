@@ -1,6 +1,6 @@
 # Arch Loop
 
-**Версия workflow: 4.0.0** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
+**Версия workflow: 5.0.0** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
 
 Навыки для агентов, которые запускают архитектурно-осмысленный цикл улучшения репозитория: review -> plan -> fix -> verify -> learn.
 
@@ -33,7 +33,7 @@
 - `arch-review` - severity-ranked review с разделением `fix-now`, `log-only`, `blocked`.
 - `arch-fix` - bounded repair через TDD и architecture gates.
 - `arch-product-review` - независимое продуктовое ревью пользовательского сценария, ожиданий vs реальности и полноты UX/CLI состояний.
-- `arch-ledger` - markdown-журнал findings, решений, правок, verification и residual risk.
+- `arch-ledger` - сохранение исходных review receipts и markdown-журнал решений, правок, verification и residual risk.
 - `arch-context` — определение применимости выбранного baseline и Architecture Context Map.
 - `arch-slice-planning` — применение правил к плану и срезам.
 - `arch-implementation-review` — архитектурное ревью по применимым правилам.
@@ -44,120 +44,34 @@
 
 Важный принцип: `arch-loop` не должен становиться god-skill. Он только управляет переходами state machine. Работу делают узкие skills.
 
-## Что Считается Успешным Циклом
+## Режимы работы
 
-Хороший цикл даёт не “я посмотрел, стало лучше”, а набор проверяемых артефактов:
-
-- найденный source of truth проекта;
-- `Architecture Context Map`;
-- список findings с severity;
-- triage: `fix-now`, `log-only`, `blocked`;
-- сохранённый Superpowers plan;
-- red/green или другой честный verification для каждой правки;
-- ledger section;
-- memory update, если цикл нашёл повторяемый урок.
-
-Если чего-то из этого нет, агент не должен заявлять, что цикл завершён.
-
-## State Machine
-
-Цикл работает как state machine:
-
-| State | Смысл |
+| Команда | Маршрут |
 | --- | --- |
-| S0 Bootstrap | repo root, source revision, existing changes, local instructions |
-| S1 Memory Load | прочитать project-local memory |
-| S2 Orientation | найти source of truth и предварительную Architecture Context Map |
-| S3 Intent & Research | уточнить замысел, исследовать применимые вопросы, финализировать карту; approval по полномочиям проекта |
-| S3a Legacy Discovery | до трёх кандидатов на удаление или явный SKIPPED/NOT_RUN |
-| S4 Review | найти реальные defects и risks |
-| S5 Triage & Scope Filter | Обязательный `arch-scope-filter`; Scope Decision; READY → S6; REVIEW_ONLY / NO_SELECTED_FIXES → S10; BLOCKED → S11 |
-| S6 Plan Write | сохранить Superpowers plan |
-| S7 Plan Review | критически проверить план до исполнения |
-| S8 Execute Fix Slice | чинить только planned slices |
-| S9 Verify Gate | свежая verification evidence (двухконтурный гейт: арх + продукт) |
-| S10 Ledger Update | записать полный markdown trace |
-| S11 Learn Gate | обновить memory или явно сказать `no durable lesson` |
-| S12 Stop | короткий финальный отчёт |
+| «Поревьюй» / «поревьюй ещё раз» | восстановить контекст → S9 → S10 → S11 → S12 |
+| «Арх луп» / явно порученный полный цикл | S0–S8 → S9 → S10 → S11; продолжение в рамках полномочий либо S12 |
+| «Следующий виток» | восстановить checkpoint, S1 и последующие стадии |
+| Обычная разработка | штатные проверки и правила целевого проекта |
 
-### Двухконтурный Гейт Верификации (S9 Verify Gate)
-
-В состоянии **S9 Verify Gate** оркестратор запускает двух параллельных независимых сабагентов:
-
-1. **Архитектурный ревьюер** (`arch-implementation-review`):
-   - проверка архитектурных границ и композиционных корней;
-   - соответствие baseline AP-правилам;
-   - применимые архитектурные ограничения из Context Map;
-   - детерминизм и изоляция тестов.
-2. **Продуктовый ревьюер** (`arch-product-review`):
-   - сквозная трассировка пользовательского сценария (User Journey): ввод → реакция → результат → ошибки;
-   - сопоставление ожиданий пользователя/оператора с фактическим поведением;
-   - проверка слепых зон: отсутствие «тихих проглатываний» ошибок, полнота UX/CLI-обратной связи;
-   - закрытие всех состояний: пустые данные, отмена (Ctrl-C), фоновый режим, ошибки.
-
-```text
-                  ┌──────────────────────┐
-                  │ S8 Execute Fix Slice │
-                  └──────────┬───────────┘
-                             │
-                             ▼
-                  ┌──────────────────────┐
-                  │    S9 Verify Gate    │
-                  └──────────┬───────────┘
-                             │ (параллельный запуск)
-               ┌─────────────┴─────────────┐
-               ▼                           ▼
-    ┌──────────────────────┐    ┌──────────────────────┐
-    │     Архитектура      │    │       Продукт        │
-    │  arch-implementation- │    │   arch-product-  │
-    │       review         │    │   product-review     │
-    │                      │    │                      │
-    │ • границы слоёв      │    │ • сквозной сценарий  │
-    │ • AP-правила         │    │ • ожидания vs факт   │
-    │ • бюджет строк       │    │ • blind spots UX/CLI │
-    │ • детерминизм тестов │    │ • unhandled states   │
-    └──────────┬───────────┘    └──────────┬───────────┘
-               │                           │
-               └─────────────┬─────────────┘
-                             ▼
-                    Оба VERDICT: PASS?
-                            / \
-                       ДА  /   \  НЕТ (FAIL)
-                          /     \
-                         ▼       ▼
-              ┌─────────────┐   ┌──────────────────────┐
-              │ S10 Ledger  │   │ S8 Fix / S6 Replan   │
-              │   Update    │   │ (возврат на доработку│
-              └─────────────┘   │  или triage/blocked) │
-                                └──────────────────────┘
-```
+S9 выполняет два независимых контура: архитектурный (`arch-implementation-review`) и продуктовый (`arch-product-review`). Оба используют общий [структурированный контракт ревью](skills/arch-review/references/review-artifact.md). S4 использует этот же контракт для исходных findings. Для review-only обязательный план разработки отсутствует; S2 финализирует контекст проверки. Ревью не предоставляет полномочий исправлять продукт.
 
 ```mermaid
 flowchart TD
-    S8[S8 Execute Fix Slice] --> S9[S9 Verify Gate]
-    subgraph S9_Parallel["Параллельный двухконтурный гейт"]
-        direction LR
-        Arch["Архитектурный ревьюер<br/>(arch-implementation-review)<br/>• Границы слоев<br/>• AP-правила<br/>• Применимые критерии<br/>• Детерминизм тестов"]
-        Prod["Продуктовый ревьюер<br/>(arch-product-review)<br/>• Сквозной User Journey<br/>• Ожидания vs Реальность<br/>• Слепые зоны UX/CLI<br/>• Необработанные состояния"]
-    end
-    S9 --> Arch
-    S9 --> Prod
-    Arch --> Gate{"Оба VERDICT: PASS?"}
-    Prod --> Gate
-    Gate -->|ДА| S10[S10 Ledger Update]
-    Gate -->|НЕТ| Replan["S8 Fix / S6 Replan<br/>(возврат на доработку)"]
+    Context[Контекст S0-S2] -->|Явное ревью| S9[S9]
+    Context -->|Полный цикл| Work[S3-S8]
+    Work --> S9
+    S9 --> Arch[Architecture]
+    S9 --> Product[Product]
+    Arch --> S10[S10 Ledger]
+    Product --> S10
+    S10 --> S11[S11 Learn]
+    S11 --> S12[S12 Stop / checkpoint]
+    S11 -->|Разрешённое продолжение полного цикла| Work
 ```
 
-Гейт **S9** считается пройденным только тогда, когда **ОБА** ревьюера выдают `VERDICT: PASS`. Любые открытые замечания **P0, P1 или P2** дают `VERDICT: FAIL` и блокируют переход в S10 до их исправления. Только замечания P3 (стиль, косметика) могут быть залогированы как `log-only` без провала гейта.
+Каждая терминальная попытка S9 проходит S10 и S11, включая FAIL, BLOCKED и NOT_RUN. Оба независимых контура должны подтвердить PASS для приёмки; открытые P0–P2 и недостающие обязательные доказательства исключают PASS. Сохраняются исходные JSON receipts, ссылки в ledger и результат обучения. При ошибке записи фиксируется блокер сохранения. Новый вызов ревью восстанавливает checkpoint и получает новую идентичность проверки; повтор записи использует исходные ID. Каноническая таблица переходов находится в [arch-loop](skills/arch-loop/SKILL.md).
 
-Жёсткие правила:
-
-- никаких code edits до сохранённого Superpowers plan;
-- никакого plan без memory, orientation и Architecture Context Map;
-- никаких fix вне плана, кроме минимального unblock verification, и это логируется;
-- никакого перехода между состояниями без обязательного артефакта.
-
-Политика интеграции, выпуска и активации принадлежит целевому проекту. Для оценки изменений цикл фиксирует исходную ревизию и фактический срез. Для review-only результатом служат findings, triage и ledger; реализация и S9 не запускаются.
+Политика интеграции, выпуска и активации принадлежит целевому проекту.
 
 ## Зависимости
 
@@ -293,11 +207,15 @@ Claude Code skills documentation: https://code.claude.com/docs/en/skills
 
 - memory: `docs/arch-improvement/memory.md` или `.arch-improvement/memory.md`
 - ledger: `docs/arch-improvement/review-log.md` или `.arch-improvement/review-log.md`
+- исходные JSON-артефакты ревью: `reviews/<reviewId>.json` рядом с выбранным ledger
 - plans: `docs/superpowers/plans/YYYY-MM-DD-arch-improvement-cycle-N.md`, если local instructions не говорят иначе
 
 Эти файлы нужны, чтобы следующий цикл не начинался с нуля.
 
 ## Проверка
+
+Структурный контракт: `python -m unittest discover -s tests -p 'test_review_contract.py'` в окружении с установленным native `jsonschema` (Draft 2020-12). Эти тесты проверяют схему и негативные примеры; независимый запуск агентного workflow требует отдельной проверки.
+
 
 ```sh
 find skills -name SKILL.md -maxdepth 3 -print

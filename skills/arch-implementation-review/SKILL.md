@@ -44,6 +44,10 @@ Before evaluating PASS, reconcile the received context map with the governing in
 
 For each applicable gate, read the canonical requirements and criteria at the pinned revision. Trace the affected behavior and contracts; select the smallest useful existing evidence (code path, contract test, integration outcome, measured I/O, or design artifact as appropriate). For persistence, follow actual driver execution when the selected rules govern atomicity, concurrency, replay or round trips. Report a concrete architecture finding when the evidence demonstrates a violation. Record relevant deviations and not-applicable reasons; refer unresolved applicability or changed scope back to context. Do not manufacture a port, test, layer or artifact merely to satisfy a generic probe.
 
+## Structured return to Arch Loop
+
+When invoked by S4 or S9, return original architecture evidence, rule dispositions, findings and verdict using the [review artifact contract](../arch-review/references/review-artifact.md). Carry caller's immutable scope and identity; do not infer missing rule applicability or acceptance. For S4 return findings and coverage to `arch-review`, which owns the single discovery receipt; for S9 return your own architecture receipt. S9 requires a fresh independent invocation; if unavailable, retain actual evidence and report the gap. A standalone invocation retains its existing readable report contract.
+
 ## Output Shape
 
 If reviewing code, report findings first:

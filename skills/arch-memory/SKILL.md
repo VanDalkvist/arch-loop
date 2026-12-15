@@ -28,9 +28,15 @@ At the start of each improvement cycle:
 - Treat memory as hints, not proof. Recheck current repo facts before acting.
 - If a memory entry conflicts with current source of truth, follow source of truth and log the conflict.
 
+## S11 learning outcome
+
+Evaluate every terminal review attempt after S10, including failed or incomplete review. Read actual structured receipts and persistence status supplied by the caller. A missing or unverified receipt supports only scoped observations or hypotheses; never promote an unconfirmed finding into an established lesson.
+
+Return `NO_CHANGE` with reason, `HYPOTHESIS` or `PROPOSED_CHANGE` with source and limits, `LEARNED` only with verified canonical write/readback, or `BLOCKED` with the exact gap. Provide a source-linked learning outcome identifying what was learned, its evidence, canonical owner and actual persistence/readback result. Prefer existing coverage and the cheapest durable prevention: removal of a demonstrated duplicate cause, existing executable check, scoped instruction or durable guide. Propose product repairs or new executable controls for the authorized execution path; S11 does not modify the reviewed product or invalidate its evidence silently. Standing instruction changes and cross-project knowledge follow the target project's existing governance. Record a write failure as BLOCKED, never as learned/saved. Update the existing checkpoint with the outcome; no new learning store.
+
 ## Write After Learning
 
-Append only durable lessons from the current execution:
+Append only durable lessons from the current execution. Search existing entries first; update the matching lesson with genuinely new verified evidence rather than adding duplicates. Applicable lesson types:
 
 - A recurring failure mode.
 - A better source-of-truth lookup.

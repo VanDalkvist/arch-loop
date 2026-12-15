@@ -78,6 +78,10 @@ Actively execute real commands or interactions across three mandatory journeys:
 - **P3 (Cosmetic / Minor Polish):**
   - Minor phrasing, typos, formatting, alignment, or non-blocking ergonomic suggestions.
 
+## Structured return to Arch Loop
+
+When invoked in S9, return public-surface scenario evidence, findings, coverage and verdict via the [review artifact contract](../arch-review/references/review-artifact.md). Preserve caller-assigned identity, candidate and scope. The caller supplies rule-source identity for attribution; product review stays black-box and may leave rule mapping unresolved instead of inspecting implementation. Do not claim independent execution if unavailable. Record skipped, blocked and unsafe-to-run scenarios explicitly. No product repairs or external side effects beyond the authorized test scope.
+
 ## Canonical Output Format
 
 ```markdown
