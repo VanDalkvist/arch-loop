@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "roundId": "2026-12-15-review-stabilization-03",
+  "stage": "S9",
+  "target": {
+    "repository": "VanDalkvist/arch-loop",
+    "revision": "6e32b9d5b15979cd42a5e3e19076f884cfe6a110",
+    "snapshot": "6e32b9d5b15979cd42a5e3e19076f884cfe6a110",
+    "scope": "Source stabilization of R01-R05; actual implementation diff; post-change candidate contract verification.",
+    "paths": [
+      "CHANGELOG.md",
+      "README.md",
+      "VERSION",
+      "docs/agent-installation.md",
+      "scripts/install-claude.sh",
+      "scripts/install-codex.sh",
+      "skills/arch-fix/SKILL.md",
+      "skills/arch-implementation-review/SKILL.md",
+      "skills/arch-ledger/SKILL.md",
+      "skills/arch-loop/SKILL.md",
+      "skills/arch-memory/SKILL.md",
+      "skills/arch-product-review/SKILL.md",
+      "skills/arch-review/SKILL.md",
+      "skills/arch-review/references/review-artifact.md",
+      "skills/arch-review/references/review.schema.json",
+      "tests/test_review_contract.py"
+    ],
+    "scopeKind": "change",
+    "baseRevision": "a5ac157950b3ba8b799039b9e586b83ef20267c6",
+    "excludedPaths": []
+  },
+  "workflowRevision": "6e32b9d5b15979cd42a5e3e19076f884cfe6a110",
+  "baseline": {
+    "namespace": "arch-rules",
+    "version": "1.1.1",
+    "revision": "7071d05cb9c099e42f3923111700401cc0dbfe65"
+  },
+  "contextRef": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/docs/superpowers/plans/2026-12-15-review-contract-stabilization.md",
+  "planRef": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/docs/superpowers/plans/2026-12-15-review-contract-stabilization.md",
+  "completion": "INCOMPLETE",
+  "reviewId": "2026-12-15-review-stabilization-03-architecture",
+  "circuit": "architecture",
+  "producer": {
+    "skill": "arch-implementation-review",
+    "execution": "inline",
+    "identity": "lead-source-verification"
+  },
+  "verdict": "BLOCKED",
+  "coverage": [
+    {
+      "id": "scope-and-verdict",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "PASS",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-loop/SKILL.md",
+      "reason": "Source contract verification",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-loop/SKILL.md",
+          "observation": "10/10 static checks of final candidate: routing, scope, authority, reference integrity and retired instruction removal."
+        }
+      ]
+    },
+    {
+      "id": "native-schema",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "PASS",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/tests/test_review_contract.py",
+      "reason": "Native Draft202012Validator 4.26.0 on exact candidate blobs",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/tests/test_review_contract.py",
+          "observation": "20/20 tests passed; differential probes: 6/6 accepted by v1 and rejected by v2; schema ed8180761a84d53fcc8111b8a9d510b192319b7c, tests 83a83ccfba96be3beb18858e277b9aa4d37c063a."
+        }
+      ]
+    },
+    {
+      "id": "installer-fixture",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "PASS",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/scripts/install-codex.sh",
+      "reason": "Exact scripts on isolated fixture with placeholder skill contents",
+      "evidence": [
+        {
+          "locator": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/scripts/install-codex.sh",
+          "observation": "Codex and Claude installers each ran twice; 12 skill paths, exact schema, unrelated fixture preserved. No owner-machine install."
+        }
+      ]
+    },
+    {
+      "id": "independent-architecture",
+      "kind": "verification",
+      "applicability": "applicable",
+      "outcome": "NOT_RUN",
+      "source": "https://github.com/VanDalkvist/arch-loop/blob/6e32b9d5b15979cd42a5e3e19076f884cfe6a110/skills/arch-implementation-review/SKILL.md",
+      "reason": "Independent agent dispatch unavailable.",
+      "evidence": []
+    }
+  ],
+  "findings": [],
+  "gaps": [
+    "Independent architecture invocation and full applicable-rule acceptance not established; source verification only."
+  ],
+  "residualRisk": [
+    "R01-R05 source remediation recorded in ledger; independent confirmation and real agent behavior remain open."
+  ]
+}
