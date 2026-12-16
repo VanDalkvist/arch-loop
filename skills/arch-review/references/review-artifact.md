@@ -1,6 +1,6 @@
 # Source review artifact
 
-`arch-review` owns this contract and [JSON Schema](review.schema.json), version 2. S4 has one discovery receipt owned by arch-review. S9 has one architecture/code receipt owned by arch-implementation-review (using arch-review methods) and one product receipt owned by arch-product-review. The orchestrator owns dispatch and aggregate acceptance; arch-review owns finding identity, lifecycle and reconciliation semantics; arch-ledger owns source retrieval, durable receipts, decision history and checkpoint recovery; arch-memory owns learning. Human reports are projections of original evidence. Standalone reviews follow these verdict meanings; the workflow schema applies to S4/S9 receipts.
+`arch-review` owns this contract and [JSON Schema](review.schema.json), version 3. New workflow release: 7.0.0. S4 has one discovery receipt owned by arch-review. S9 has one architecture/code receipt owned by arch-implementation-review (using arch-review methods) and one product receipt owned by arch-product-review. The orchestrator owns dispatch and aggregate acceptance; arch-review owns finding identity, lifecycle and reconciliation semantics; arch-ledger owns source retrieval, durable receipts, decision history and checkpoint recovery; arch-memory owns learning. Human reports are projections of original evidence. Standalone reviews follow these verdict meanings; the workflow schema applies to S4/S9 receipts. S4 has one discovery receipt owned by arch-review. S9 has one architecture/code receipt owned by arch-implementation-review (using arch-review methods) and one product receipt owned by arch-product-review. The orchestrator owns dispatch and aggregate acceptance; arch-review owns finding identity, lifecycle and reconciliation semantics; arch-ledger owns source retrieval, durable receipts, decision history and checkpoint recovery; arch-memory owns learning. Human reports are projections of original evidence. Standalone reviews follow these verdict meanings; the workflow schema applies to S4/S9 receipts.
 
 ## Scope and identity
 
@@ -10,10 +10,92 @@ A new review uses new reviewIds; retrying persistence uses the original IDs/byte
 
 ## Findings and coverage
 
-- Produce each finding once in the original review. Assign a unique occurrenceId; reuse the original findingId when a previous finding is demonstrably the same defect, with priorRefs. Assign a new stable findingId to a new defect. When identity is uncertain, set identity=unresolved, findingId=null and retain candidate priorRefs. Exact identity matching may be mechanical; semantic equivalence requires evidence. A review occurrence is not an independent recurrence.
-- Preserve severity, confirmation and disposition separately. Every finding needs concrete impact and evidence. Unverified suspicion stays unresolved. Deferred P0–P2 remain blocking; only mark a prior defect resolved with evidence of closure in the reviewed candidate. Preserve original IDs across repair and review; later verification is a new occurrence.
-- ruleMapping=mapped for grounded rule links, other when the relevant canonical catalog was consulted and no rule matches, disputed for evidence-backed disputed mapping, unresolved when evidence or applicability is missing. Multiple links are permitted with namespace, ID, canonical source/revision, status and reason. Never fabricate AP attribution.
-- Coverage records each actually examined rule, public journey or verification with unique identity (kind and id), applicability, outcome and evidence. Missing coverage remains unknown/NOT_RUN. Product review must actually exercise its three golden journeys or record unavailable required evidence; a PASS product receipt needs actual journey evidence. N/A requires an evidenced applicability reason; an unavailable required check remains BLOCKED/NOT_RUN.
+### Finding identity
+
+- Produce each finding once in the original review. Assign a unique `occurrenceId`; reuse the original `findingId` when a previous finding is demonstrably the same defect, with `priorRefs`. Assign a new stable `findingId` to a new defect. When identity is uncertain, set `identity=unresolved`, `findingId=null` and retain candidate prior references where known. Exact identity matching may be mechanical; semantic equivalence requires evidence. A review occurrence is not an independent recurrence.
+- Preserve severity, confirmation and disposition separately. Every finding needs concrete impact and evidence. Unverified suspicion stays unresolved. Deferred P0–P2 remain visible and blocking under the verdict rules. Only mark a prior defect resolved with evidence of closure in the reviewed candidate. Preserve original IDs across repair and review; later verification is a new occurrence.
+- Severity expresses observed impact. AP priority expresses the rule's normative strength. Keep both meanings separate.
+
+### One qualified rule identity
+
+Use the same `ruleRef` object for finding attribution and rule coverage:
+
+```json
+{
+  "namespace": "arch-rules",
+  "ruleId": "AP-050",
+  "source": "https://github.com/ai-meatbags/arch-rules/blob/<revision>/rules/contracts/AP-050.md",
+  "revision": "<exact immutable source revision>"
+}
+```
+
+- `namespace`: stable logical source namespace, such as `arch-rules`, `projects-home`, or a project-policy namespace.
+- `ruleId`: canonical ID within that namespace.
+- `source`: exact rule file or section locator.
+- `revision`: exact immutable revision containing that rule. A referenced rule always has a non-null revision.
+- For the selected baseline namespace, the reference must use the receipt's exact baseline revision and the path recorded for that ID in that revision's `index.json`. Local/workspace rules use their own namespace, source locator and source revision.
+- Do not copy rule titles, priority, maturity stage, applicability metadata or normative text into the receipt. The source remains authoritative.
+
+A finding uses `ruleLinks[] = { rule: ruleRef, status, reason }`. Multiple independent obligations may govern one finding. `status=mapped` records an established relationship; `status=disputed` records a grounded candidate whose relationship remains contested. Each link has its own reason.
+
+### Finding attribution states
+
+- `mapped`: one or more rule links; every link has `status=mapped`. A local-only finding uses the actual local/workspace rule namespace and ID. No aggregate `mappingReason` is needed.
+- `other`: no rule links. The reviewer/lead inspected the selected baseline and applicable local/workspace sources and found no governing rule. Supply `mappingReason` naming the inspected sources and why none match.
+- `disputed`: at least one grounded candidate link has `status=disputed`; established mapped links may coexist. Supply `mappingReason` describing the contested relationship.
+- `unresolved`: no rule links because evidence is insufficient to identify a grounded candidate. Supply `mappingReason` describing the missing evidence. If a concrete candidate exists and its applicability is contested, use `disputed`.
+
+Use `other` only after relevant rule sources were inspected. Use `unresolved` when evidence is missing. Never invent AP IDs or turn unresolved attribution into Other to improve statistics. The schema requires the matching link/reason combinations; arch-ledger verifies their source meaning.
+
+### Review Evidence Set and coverage
+
+The finalized Architecture Context Map owns a finite **Review Evidence Set** for the exact review scope. This is the expected coverage denominator. It contains only checks that materially govern the reviewed change or behavior:
+
+- selected AP rules whose applicability and obligations affect the scope;
+- applicable mandatory workspace/project policy obligations, recorded with their own stable IDs and sources;
+- selected verification checks with stable IDs and expected evidence;
+- public journey classes assigned to the product circuit.
+
+The context map records each expected rule as its qualified `ruleRef`, applicability, requirement effect and expected evidence. Non-rule checks have a stable ID, kind and expected evidence. Record unresolved mandatory applicability explicitly; it prevents PASS. The lead freezes the set and circuit assignment before reviewer dispatch. A material scope/applicability change returns to arch-context and refreshes the same map before changing the expected set.
+
+Each receipt contains exactly one coverage row for every expected item assigned to that circuit. An expected check that could not be executed remains present with `BLOCKED` or `NOT_RUN` and an explicit gap. Unassigned or additional checks need a grounded scope/context reason. Semantic identity is `kind + (namespace, ruleId)` for rule rows and `kind + id` for other rows; journey identity also includes its `journeyClass`. Duplicate identities remain invalid even when their JSON objects differ.
+
+Coverage records observed outcomes:
+
+```json
+{
+  "kind": "rule",
+  "rule": {
+    "namespace": "arch-rules",
+    "ruleId": "AP-050",
+    "source": "https://github.com/ai-meatbags/arch-rules/blob/<revision>/rules/contracts/AP-050.md",
+    "revision": "<exact immutable source revision>"
+  },
+  "requirement": "blocking",
+  "applicability": "applicable",
+  "outcome": "PASS",
+  "reason": "The canonical status contract and its transition criteria were checked.",
+  "evidence": [
+    { "locator": "src/status.ts", "observation": "The canonical status set and allowed transitions are enforced." }
+  ]
+}
+```
+
+- Rule rows use the shared `ruleRef`; they do not carry a second free-form AP `id`.
+- Verification rows use `kind=verification`, a stable `id`, source, applicability, outcome, reason and evidence.
+- Journey rows use `kind=journey`, stable `id`, `journeyClass`, public source, applicability, outcome, reason and evidence.
+- The architecture circuit records rule and verification checks. The product circuit records public journeys only. S4 discovery may record rule and verification checks. JSON Schema enforces these circuit-specific shapes.
+- The Review Evidence Set is scope-selected. Inspecting metadata for all active APs is part of context discovery; receipt coverage remains limited to the rules and obligations selected for this review. Do not generate a catalog-wide AP matrix or require every guideline on every review.
+
+### Requirement effect and assessment outcome
+
+Keep normative obligation separate from the observed outcome:
+
+- `requirement=blocking`: a failed applicable criterion prevents PASS under the canonical priority, project stage, applicability, approved deviation and local mandatory policy.
+- `requirement=advisory`: a recommendation is materially assessed and recorded; its failure remains visible and does not alone prevent PASS.
+- `requirement=unknown`: the obligation effect is unresolved. The row must be BLOCKED/NOT_RUN and the circuit cannot PASS.
+
+`applicability` answers whether the rule governs this scope. `outcome` answers what the evidence showed. `NOT_APPLICABLE` requires a concrete reason and evidence. A failed advisory assessment may coexist with a PASS verdict when every blocking obligation and required verification passes. An advisory failure alone cannot establish FAIL.
 
 ## Prior-finding reconciliation
 
@@ -30,18 +112,37 @@ The lead applies this method once to the frozen expected set and actual returns,
 
 ## Verdict authority
 
-Completion describes assessed scope; verdict describes outcome. COMPLETE requires known target/baseline/context, all required checks assessed, at least one actual PASS/FAIL check, no unknown or unexecuted applicable check, and no gaps. INCOMPLETE requires an explicit gap. Both can preserve confirmed findings.
+Completion describes the assessed scope; verdict describes its result.
 
-S4 discovery uses NOT_APPLICABLE for COMPLETE discovery (no acceptance claim), BLOCKED for partial discovery or NOT_RUN when no review occurred. S9 circuit verdicts use:
-- FAIL: a confirmed open P0–P2 finding or actual failed required check, even if other evidence is missing.
-- BLOCKED: a required prerequisite, independent dispatch, evidence or applicability is unresolved and no confirmed blocking failure is established. Inline review may provide partial evidence.
-- NOT_RUN: no reviewer execution; missing-result receipt uses execution=not_run, null identity, no invented findings or executed checks.
-- PASS: this circuit independently executed at the frozen candidate with complete applicable coverage, no failed check, no open confirmed or unresolved P0–P2 or unresolved mandatory obligation. The product circuit needs actual journey PASS evidence, plus all required journey coverage. No individual circuit requires the other circuit's result to report its own verdict.
+- `COMPLETE` means every item in the frozen Review Evidence Set assigned to this circuit was assessed, there are no unresolved/unexecuted expected checks, at least one real PASS/FAIL assessment exists, and `gaps=[]`.
+- `INCOMPLETE` requires at least one explicit gap. Preserve all findings and actual evidence already observed.
+- `FAIL`: a confirmed open P0–P2 finding, or an actually failed blocking check. A failed advisory rule alone does not establish FAIL.
+- `BLOCKED`: a required prerequisite, independent dispatch, evidence, applicability or requirement effect is unresolved, with no confirmed blocking failure established. Inline review may preserve partial evidence but cannot PASS.
+- `NOT_RUN`: no reviewer execution. Use `execution=not_run`, null producer identity, no findings and no invented executed checks.
+- `PASS`: the circuit independently executed at the frozen candidate with COMPLETE coverage, no failed blocking check, no failed required journey/verification, no open confirmed or unresolved P0–P2 finding, and no unresolved mandatory obligation. Assessed advisory failures remain in coverage and may coexist with PASS.
+- S4 discovery uses `NOT_APPLICABLE` for COMPLETE discovery (no acceptance claim), `BLOCKED` for partial discovery, or `NOT_RUN` when no review occurred.
+- Product PASS requires all three golden journey classes: `happy_path`, `empty_state`, and `error_recovery`. Each class needs an actual PASS or evidence-backed NOT_APPLICABLE result; at least one journey must PASS. The product reviewer remains black-box and exercises only public behavior.
+- Each circuit reports its own result independently. The architecture circuit owns code, rule and technical verification; the product circuit owns public user journeys.
 
-The orchestrator alone reconciles provisional acceptance at S9 and final acceptance after S10 validation/readback: any confirmed blocking failure gives FAIL; otherwise missing required evidence, invalid receipts or failed persistence prevents PASS. Overall PASS requires both independent circuit PASS receipts for the same scope/candidate, distinct actual reviewer identities, applicable mandatory verification, verified durable receipts, and complete prior-finding reconciliation with no unresolved applicable blocking obligation. Record completion, acceptance, validation, persistence and learning separately. A deliberately excluded circuit is NOT_RUN with scope reason; a narrower review does not establish full acceptance. The human report must preserve those distinctions.
+The orchestrator alone reconciles provisional acceptance at S9 and final acceptance after S10 validation/readback. Any confirmed blocking failure gives FAIL; otherwise missing required evidence, invalid receipts or failed persistence prevents PASS. Overall PASS requires both independent circuit PASS receipts for the same scope/candidate, distinct actual reviewer identities, applicable mandatory verification, verified durable receipts, and complete prior-finding reconciliation with no unresolved applicable blocking obligation. Record completion, acceptance, validation, persistence and learning separately. A deliberately excluded circuit is NOT_RUN with a scope reason; a narrower review does not establish full acceptance. The human report preserves those distinctions.
 
 ## Validation boundary
 
-Use an available trusted native Draft 2020-12 validator (e.g. Python jsonschema), then reconcile semantic invariants: distinct review/occurrence identities, same exact candidate/scope across circuits, unique coverage identities, valid prior refs and the frozen prior-finding reconciliation, actual required rule/journey coverage, grounded mapping, real independent provenance, and actual authority/effects. Structural checks cannot establish those facts. If native validation is unavailable, preserve the provisional receipt and report NOT_VERIFIED. No second general-purpose validator.
+Run a trusted native Draft 2020-12 validator (for example, the existing Python `jsonschema` dependency) against schema v3. Then arch-ledger performs these semantic checks using the source revisions and context already recovered for the review:
+
+1. **Baseline integrity:** resolve `VERSION`, `catalog.json`, `index.json` and rule bodies at one exact baseline revision. Verify their version agreement, issued ID range, reserved records, unique identities and indexed source paths.
+2. **Qualified references:** resolve every `ruleRef` at its declared source revision. For refs in the selected baseline namespace, require the exact top-level baseline revision and the canonical `index.json` path. Reject unknown/reserved IDs and archived IDs used as active rules. An explicitly historical archived reference retains its archived status/reason and is never auto-substituted with a successor. For local/workspace namespaces, verify the stable rule ID or heading anchor in the exact source revision.
+3. **Expected coverage:** compare the receipt against the frozen Review Evidence Set in `contextRef`. Require exactly one row per assigned expected item, no missing expected rows, no duplicate semantic identities and no ungrounded extras. Do not infer an empty expected set from an empty receipt; read the context map. Do not require a catalog-wide AP matrix.
+4. **Cross-reference consistency:** finding links and rule coverage use the same qualified `ruleRef`. Reject duplicate `namespace + ruleId` links even when reasons differ. Baseline refs must agree with the receipt baseline; local refs must agree with their own source revisions.
+5. **Attribution semantics:** `mapped` has only established links; `other` records completed source inspection with no match; `disputed` has at least one grounded disputed candidate; `unresolved` records insufficient evidence and has no candidate links. Check the required mapping rationale and local-only namespaces.
+6. **Obligation semantics:** derive `blocking`/ `advisory` from canonical priority, maturity stage, applicability, approved deviations and local mandatory policy. Unknown applicability or requirement effect blocks PASS. An advisory FAIL remains observable and non-blocking by itself.
+7. **Circuit and round integrity:** verify circuit-specific coverage shape, all three product journey classes for product PASS, same round/workflow/baseline/candidate/scope across both S9 receipts, distinct independent reviewer identities, valid prior references and frozen prior-finding reconciliation.
+8. **Persistence:** read back the exact original receipt bytes from the authorized ledger location. A successful write call alone does not establish persistence.
+
+JSON Schema establishes structure and local field combinations. It cannot establish membership in a dynamically selected catalog, equality with an external revision, expected-set completeness, semantic duplicate identity, or actual evidence truth; those checks belong to the existing arch-ledger boundary. Do not add a second general-purpose validator or new runtime for these checks.
+
+If native validation or required source evidence is unavailable, preserve the provisional receipt and report `NOT_VERIFIED`/the specific gap. Never convert an unverified receipt into PASS. Historical v1/v2 receipts remain immutable and refer to their pinned original schema; new receipts use v3. No active legacy decoder is introduced.
+
+Use [arch-ledger](../../arch-ledger/SKILL.md) for persistence, recovery, idempotency and readback. Preserve historical receipts with their pinned original schema. Do not publish private evidence or introduce new effects without project authority.
 
 Use [arch-ledger](../../arch-ledger/SKILL.md) for persistence, recovery, idempotency and readback. Preserve historical receipts with their pinned original schema; no active legacy decoder. Do not publish private evidence or introduce new effects without project authority.

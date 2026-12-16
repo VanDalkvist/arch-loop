@@ -43,6 +43,22 @@ Create a small architecture context map before planning or coding. Do not copy t
    - Open implementation decisions that must be settled in the plan.
 5. Update the provisional map after intent/research; settle material open decisions before plan writing. If a proposed direction violates a `critical` AP rule or an applicable mandatory local/workspace rule, stop and call out the architecture conflict before planning implementation.
 
+## Review Evidence Set
+
+For every finalized review context, record a finite **Review Evidence Set** inside the existing Architecture Context Map. This set is the exact expected coverage denominator for the review:
+
+- Include selected AP rules whose applicability and obligations materially affect the reviewed scope.
+- Include applicable mandatory workspace/project policy obligations with their stable IDs/section locators, source revisions and evidence obligations.
+- Include selected technical verification checks with stable IDs and expected evidence.
+- Include public journey classes assigned to the product circuit.
+- For each rule, record the qualified identity `namespace`, `ruleId`, `source`, `revision`, plus applicability, requirement effect (`blocking`, `advisory`, or unresolved) and expected evidence.
+- For each non-rule check, record its kind, stable ID, applicability and expected evidence.
+- Keep unresolved mandatory applicability visible; it prevents PASS until resolved.
+
+The metadata scan across active APs remains a context-discovery operation. The Review Evidence Set contains only checks selected for this scope; it is not a catalog-wide coverage matrix. Do not add every active AP or every guideline to every review.
+
+The lead freezes the set and assigns its entries to the architecture or product circuit before dispatch. Each receipt records exactly one coverage row per assigned entry. If scope or applicability changes, refresh the same context map before changing the expected set. Do not create a second context or coverage registry.
+
 ## Decision and evidence view
 
 For the current task, group applicable rules by the actual engineering decisions and affected boundaries, regardless of catalog module. Maintain one applicability decision per rule ID (qualified by its source where necessary) and one canonical revision per source. Use the selected canonical bodies to derive a compact view:
@@ -50,7 +66,7 @@ For the current task, group applicable rules by the actual engineering decisions
 - Design/context: choices to settle now, governing AP-IDs, constraints and tradeoffs.
 - Planning: affected slice/contract, AP-IDs and evidence that must be designed before execution.
 - Implementation: changed boundary, AP-IDs and the concrete constraints to carry into the slice.
-- Review: expected evidence, affected outcome and AP-IDs needed to assess it.
+- Review: the finite Review Evidence Set, expected evidence, affected outcome and qualified rule references needed to assess it.
 
 A rule may appear in multiple views. These views are task-specific projections of the same context map; maturity stage, priority and applicability remain independent. Use existing project artifacts, no new mandatory document or duplicate body text. Include only decision groups that matter in the task. Keep applicable unresolved evidence obligations visible until verified or explicitly dispositioned under the project policy. Refresh affected groups when scope or applicability changes. At each phase load the canonical bodies relevant to that phase; a missing view entry never waives an applicable requirement.
 
@@ -72,7 +88,8 @@ Architecture Context Map
 - Not applicable: AP-... because ...
 - Deviations: none | ...
 - Plan decisions still open: ...
-- Decision/evidence view (as relevant): design -> AP IDs and decisions; plan -> AP IDs and slice evidence; implementation -> AP IDs and affected constraints; review -> AP IDs and expected evidence
+- Review Evidence Set: selected rule refs and local obligations, verification IDs and product journey classes with applicability and expected evidence; scope-selected, frozen before dispatch
+- Decision/evidence view (as relevant): design -> AP IDs and decisions; plan -> AP IDs and slice evidence; implementation -> AP IDs and affected constraints; review -> Review Evidence Set and expected evidence
 ```
 
 ## Common Mistakes

@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.0.0 — 2026-12-16
+
+- Breaking structured review receipt contract: schemaVersion 3 and workflow 7.0.0. One qualified ruleRef is shared by finding attribution and rule coverage, including exact source revision.
+- Finalized Architecture Context Map owns a finite, frozen Review Evidence Set. Receipts cover only scope-relevant rules, local mandatory obligations, verification checks and assigned public journeys; no catalog-wide AP matrix.
+- Separate rule applicability, obligation effect and assessment outcome. Advisory failures remain visible and may coexist with PASS; blocking failures prevent PASS.
+- Define mapped, other, disputed and unresolved attribution with required rationale and support for local/workspace rule namespaces.
+- Enforce circuit-specific coverage and all three golden journey classes for product PASS. Add field-level schema descriptions and a complete valid example.
+- Extend native Draft 2020-12 contract tests. Keep the existing two circuits, fourteen workflow states, twelve skills and ledger ownership. Historical v1/v2 receipts remain immutable; no legacy decoder, new runtime or downstream EO integration.
+
 ## 6.1.0 — 2026-12-16
 
 - Reconcile known prior in-scope findings before aggregate acceptance; preserve original identity, explicit unassessed/excluded evidence and linked verified closure using existing receipts and ledger. No new schema or registry.
