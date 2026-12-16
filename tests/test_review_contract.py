@@ -317,11 +317,33 @@ class ReviewContractTest(unittest.TestCase):
         r["coverage"][0] = rule_check()
         self.invalid(r)
 
+    def test_product_pass_rejects_duplicate_journey_classes(self):
+        r = product_receipt()
+        duplicate = dict(r["coverage"][0], id="second-happy-path")
+        r["coverage"].append(duplicate)
+        self.invalid(r)
+
     def test_product_not_applicable_journey_needs_evidence(self):
         r = product_receipt()
         r["coverage"][1].update(
             applicability="not_applicable", outcome="NOT_APPLICABLE", evidence=[],
         )
+        self.invalid(r)
+
+    def test_not_run_cannot_claim_not_applicable_coverage(self):
+        r = receipt()
+        r.update(
+            circuit="product", verdict="NOT_RUN", completion="INCOMPLETE",
+            producer={"skill":"arch-product-review","execution":"not_run","identity":None},
+            coverage=[journey_check("happy_path", outcome="NOT_APPLICABLE", applicability="not_applicable")],
+            gaps=["Product review was not executed."],
+        )
+        self.invalid(r)
+
+    def test_duplicate_findings_rejected(self):
+        r = receipt()
+        f = finding()
+        r["findings"] = [f, dict(f)]
         self.invalid(r)
 
     def test_duplicate_coverage_rejected(self):
