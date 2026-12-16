@@ -29,6 +29,40 @@
 - Expected coverage limited to the frozen, scope-relevant Review Evidence Set; missing expected checks prevent PASS.
 - Product PASS includes the three golden journey classes; NOT_RUN remains distinguishable from a complete empty review.
 
+## Frozen Architecture Context Map and Review Evidence Set
+
+- Stage: `mvp`, per the current workspace stage policy. The repository's public GitHub URL alone does not establish production stage.
+- Arch Rules baseline: `1.1.1` at `7071d05cb9c099e42f3923111700401cc0dbfe65`. Read `policy.md`, `catalog.json`, `index.json`; reviewed metadata for all 65 active APs and the full bodies of selected rules.
+- Workspace policy source: `VanDalkvist/projects-home` at `844b7481a7d1338eaec1eda868cd51295df19cf6`.
+- Mandatory local gates:
+  - `MAIN-001`: direct development on `main`; no feature branch. Source `projects-home/.agents/policy/development/AGENTS.md#MAIN-001`.
+  - `Development-first`: update the active contract directly, no compatibility decoder or legacy path; preserve historical receipts. Source `projects-home/.agents/policy/development/AGENTS.md#development-first`.
+  - `MOD-001`: preserve ownership and explicit public contracts; this documentation/skills repository needs no synthetic `modules/` tree. Source `projects-home/.agents/policy/architecture/AGENTS.md#mandatory-modularity-invariant`.
+  - `NATIVE-001`: use Draft 2020-12 and the existing `jsonschema` dependency; no custom validator or additional dependency. Source `projects-home/.agents/policy/knowledge/AGENTS.md#native-001`.
+- Selected rule evidence assigned to architecture/code:
+  - `AP-012` (`critical`, blocking): validate receipt inputs at the trusted boundary; exact path `rules/contracts/AP-012.md`.
+  - `AP-015` (`guideline`, advisory): keep the contract minimal; exact path `rules/modularity/AP-015.md`.
+  - `AP-018` (`baseline`, blocking at mvp): keep the schema and authoring instructions clear; exact path `rules/modularity/AP-018.md`.
+  - `AP-026` (`critical`, blocking): treat the receipt as a versioned public contract with contract tests; exact path `rules/contracts/AP-026.md`.
+  - `AP-028` (`baseline`, advisory before its prod threshold): deterministic, layer-appropriate tests; exact path `rules/verification/AP-028.md`.
+  - `AP-050` (`critical`, blocking): explicit status/enum contract and valid transitions; exact path `rules/contracts/AP-050.md`.
+  - `AP-056` and `AP-057` (`baseline`, advisory before prod threshold): risk-proportionate and deterministic test evidence; exact paths `rules/verification/AP-056.md` and `AP-057.md`.
+  - `AP-072` (`critical`, blocking): keep complex gate semantics explicit and testable; exact path `rules/modularity/AP-072.md`.
+  - `AP-076` (`critical`, blocking): evidence must establish the actual assessed result; reject hollow receipts and tautological tests; exact path `rules/verification/AP-076.md`.
+  - Each AP reference uses namespace `arch-rules` and baseline revision above.
+- Applicability exclusions: APs for database/storage transactions, auth/tenancy, network integrations, asynchronous delivery, frontend/UI, runtime composition, migrations and deployment were reviewed against their `appliesWhen` metadata and excluded because this slice changes a portable schema/skill contract only. `AP-046` remains below its prod threshold; `AP-075` has no new multi-package system or protocol migration; `AP-011` has no changed module boundary; `AP-021` has no executable entrypoint change; `AP-022` has no application exception-mapping change; `AP-073` has no dynamic registry/configuration; `AP-077` has no remote-persistence implementation change.
+- Architecture verification checks:
+  - `schema-v3-native-validation`: exact Draft 2020-12 validation of the schema and every embedded example.
+  - `receipt-v3-negative-controls`: adversarial cross-field mutations for stage/circuit, verdict, applicability, requirement, mapping and completion.
+  - `historical-receipt-integrity`: historical v1/v2 receipt blobs remain unchanged.
+  - `producer-contract-alignment`: context, orchestrator, ledger and both reviewer instructions agree on the same contract.
+- Product journey assignment:
+  - `happy_path`: an agent performs the public review workflow and returns a complete, scope-matched receipt with meaningful evidence.
+  - `empty_state`: a real no-findings review still assesses its frozen coverage and returns `findings=[]`.
+  - `error_recovery`: unavailable reviewer/evidence yields `BLOCKED`/`NOT_RUN` with an explicit gap and no fabricated PASS or execution evidence.
+- The lead freezes this set in this plan before any S9 dispatch. Architecture receives the rule/local/verification rows; product receives only the three public journey rows and sanitized expected outcomes.
+
+
 ---
 
 ## S5 — Scope Decision
@@ -87,6 +121,10 @@
 - [ ] Re-run adversarial structural controls and confirm historical v1/v2 receipt blobs remain unchanged.
 - [ ] Perform scoped architecture/code review; record independent architecture/product execution as NOT_RUN when unavailable.
 - [ ] Persist both terminal receipts, ledger and memory; verify exact Git readback.
+
+## Current Execution Boundary
+
+The source edits are being made directly on `main` as required by MAIN-001. This session has authorized GitHub read/write access but no checkout or repository test runner; `git clone` failed because the execution environment could not resolve GitHub, and the repository has no existing Actions workflow. JSON parsing and source-level checks can be performed through the GitHub connector, but native Draft 2020-12 validation and the Python test suite remain unexecuted. Keep those gates open and record both independent S9 circuits as `NOT_RUN` if no independent host is available. Do not claim schema validation, behavioral acceptance or PASS from source inspection alone.
 
 ## S8–S12 — Completion Contract
 
