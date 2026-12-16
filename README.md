@@ -1,6 +1,6 @@
 # Arch Loop
 
-**Версия workflow: 7.0.0** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
+**Версия workflow: 7.0.1** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
 
 Навыки для агентов, которые запускают архитектурно-осмысленный цикл улучшения репозитория: review -> plan -> fix -> verify -> learn.
 
@@ -215,7 +215,7 @@ Claude Code skills documentation: https://code.claude.com/docs/en/skills
 
 ## Проверка
 
-Структурный контракт: `python -m unittest discover -s tests -p 'test_review_contract.py'` в окружении с установленным native `jsonschema` (Draft 2020-12). Эти тесты проверяют схему и негативные примеры; независимый запуск агентного workflow требует отдельной проверки.
+Структурный контракт: Node.js >=22.18, TypeScript, Ajv 8 (Draft 2020-12), native `node:test`. В checkout: `npm install`, затем `npm test`. Проверить конкретный receipt: `npm run validate:receipt -- <receipt.json>`. Семантическая проверка источников, контекста и независимого исполнения остаётся в контракте ревью. [Потоки данных и guides/sensors](docs/review-pipeline.md).
 
 
 ```sh

@@ -1,0 +1,16 @@
+{
+  "name": "arch-loop",
+  "version": "7.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/review-contract.test.ts",
+    "validate:receipt": "node composition/validate-receipt.ts"
+  },
+  "dependencies": {
+    "ajv": "8.*"
+  }
+}

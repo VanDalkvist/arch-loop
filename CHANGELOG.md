@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.0.1 — 2026-12-16
+
+- Replace the Python receipt tests with TypeScript and native Node.js test runner; use Ajv 8 Draft 2020-12 behind a small public structural validation function and explicit composition entrypoint.
+- Remove the displaced Python test implementation, align active commands and workflow version reference, retain schema v3 and historical receipts unchanged.
+- Document data flow, artifacts and guide/sensor/gate boundaries. Native execution status is recorded separately from source integration.
+
 ## 7.0.0 — 2026-12-16
 
 - Breaking structured review receipt contract: schemaVersion 3 and workflow 7.0.0. One qualified ruleRef is shared by finding attribution and rule coverage, including exact source revision.

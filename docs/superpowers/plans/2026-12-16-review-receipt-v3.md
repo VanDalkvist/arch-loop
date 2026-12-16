@@ -149,3 +149,7 @@ S9/S10 records are now persisted: [architecture receipt](../arch-improvement/rev
 - Historical receipts are byte-identical.
 - S9 architecture and product outcomes retain actual provenance; no independent PASS is claimed without independent execution.
 - S10 persistence/readback and S11 learning are verified; S12 reports remaining behavioral acceptance gaps.
+
+## Follow-up — Node.js/TypeScript toolchain correction (7.0.1)
+
+Owner requested replacement of incidental Python. Workspace development policy at 810918d05c6d2514e86663ce05d33a29d8c93acd explicitly prefers JS/TS/Node for ordinary automation; MAIN-001, Development-first, MOD-001, NATIVE-001 and DEP-001 apply. Active test source is now tests/review-contract.test.ts, using native node:test and Ajv 8 Draft 2020-12. The earlier Python verification statements above are historical; superseded commands and unexecuted Python test tasks no longer apply to new work. The schema and historical receipt blobs are unchanged. The public structural sensor takes schema and data explicitly; composition handles file/process effects. See [data flow and sensor boundaries](../../review-pipeline.md). Native source test cases preserve the prior contract scenarios and add a non-mutation/error-result check. Node 22.16/npm 10.9.2 available in current isolated host; npm registry and GitHub DNS fail (EAI_AGAIN / could not resolve host), Ajv is absent. Native full suite and independent behavior remain NOT_VERIFIED until an actual compatible execution. No Python fallback, synthetic lockfile or independent PASS.

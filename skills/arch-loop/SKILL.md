@@ -5,7 +5,7 @@ description: "Use for an explicitly requested repository review or architecture 
 
 # Arch Loop
 
-Workflow contract: 6.1.0. Version source: repository `VERSION`.
+Workflow version source: repository `VERSION`. Receipt schema: v3.
 
 ## Purpose
 
