@@ -127,3 +127,41 @@ Suggested sensor acceptance: read-only local run on upstream fixtures and an aut
 ## Follow-up comparative research (2026-12-15)
 
 [Arch Loop × Compound Engineering: composable review and compounding](compound-engineering-comparison.md) expands the stage-by-stage and skill-by-skill comparison, proposes an independently callable S9 → S10 → S11 lifecycle, and records external engineering evidence and acceptance scenarios. Research/design only; active workflow and implementation remain unchanged.
+
+## Receipt v3 design decision — 2026-12-16
+
+This decision resolves the source-contract gaps found in [receipt contract review 06](arch-improvement/review-log.md#2026-12-16-receipt-contract-review-06). The selected change is a breaking source-owned contract revision: JSON Schema v3 and Arch Loop workflow 7.0.0. Historical v1/v2 receipts remain byte-identical and are interpreted only at their original pinned revisions; no legacy decoder is added.
+
+### Shared rule identity
+
+Use one qualified `ruleRef` object wherever a rule is referenced: `namespace`, `ruleId`, `source`, and exact `revision`. A finding stores `ruleLinks[].rule`; a rule-coverage row stores `rule`. For the selected baseline namespace, the ref must match the receipt's baseline revision and the canonical path in that revision's `index.json`. Workspace/project rules use their own stable namespace, source locator and source revision. Do not copy AP titles, priority, applicability or bodies into receipts.
+
+### Selected coverage, not a catalog-wide matrix
+
+The finalized Architecture Context Map owns a finite **Review Evidence Set**: only the rules, local mandatory obligations, verification checks and user journeys materially relevant to this reviewed scope. Each entry has a stable qualified identity and expected evidence. The lead freezes this set before reviewer dispatch. Each circuit receipt contains exactly one coverage row for each assigned expected item; a skipped expected item remains present with `BLOCKED` or `NOT_RUN`. Newly discovered scope/rules require a context refresh before the set is changed. No exhaustive matrix over all active APs and no requirement to record every guideline on every review.
+
+A rule coverage row contains the shared `rule` reference and `requirement`: `blocking`, `advisory`, or `unknown`. A failed advisory assessment is retained and may coexist with PASS. A failed blocking assessment prevents PASS. Unknown applicability or requirement cannot support PASS. Applicability, assessment outcome and obligation effect remain distinct.
+
+### Finding attribution
+
+- `mapped`: one or more established rule links; every link has status `mapped`.
+- `other`: no links; the selected baseline and applicable local/workspace rule sources were inspected and no rule matches. Supply `mappingReason`.
+- `disputed`: at least one grounded candidate link has status `disputed`; established links may coexist. Supply `mappingReason`.
+- `unresolved`: no links because evidence is insufficient to identify a grounded candidate. Supply `mappingReason`.
+
+A local-only finding links its actual local/workspace rule using that source's namespace. Use `other` only after relevant sources were inspected. Use `unresolved` when attribution evidence is missing. A product reviewer stays black-box and uses only caller-supplied rule references; it can return unresolved attribution with a reason.
+
+### Semantic validation and acceptance
+
+The existing arch-ledger validation boundary performs the following checks after native Draft 2020-12 validation:
+
+1. Resolve the receipt's baseline `VERSION`, `catalog.json` and `index.json` at one exact revision; verify index/catalog agreement, issued IDs, reserved IDs and source paths.
+2. Resolve every qualified rule reference at its declared source revision. For baseline refs, require the exact baseline revision and canonical indexed path. Reject unknown/reserved IDs and archived IDs used as active rules; preserve explicit historical archived references only with their recorded status and reason. Verify local/workspace rule IDs or heading anchors against the exact source revision.
+3. Reconcile coverage exactly against the frozen Review Evidence Set in the finalized context map. Check unique identities by `kind + qualified ruleRef` or `kind + id`, no missing expected rows, and no ungrounded extras. The same rule ref must be used consistently by its coverage row and finding links.
+4. Check mapping semantics, duplicate qualified rule links, source/revision consistency and mapping rationale. Schema validity alone does not establish catalog membership or semantic applicability.
+5. Derive `requirement` from canonical priority, maturity stage, applicability, approved deviations and local mandatory policy. A blocking failed check or confirmed open P0–P2 finding yields FAIL; missing required evidence without a confirmed blocker yields BLOCKED. Advisory failures remain visible and do not alone block PASS.
+6. For product PASS, reconcile all three golden journey classes (happy path, empty state, error recovery), with actual PASS evidence or an evidence-backed non-applicability decision for each. Product review remains black-box.
+
+Keep the current two circuits, fourteen workflow states, source-owned receipts, ledger, and independent acceptance boundary. No new service, validator runtime, downstream EO dependency, automatic export, historical backfill or additional review stage is justified by these findings.
+
+Fowler lenses: [Consumer-Driven Contracts](https://martinfowler.com/articles/consumerDrivenContracts.html) (Ian Robinson, 2006-06-12) supports explicit consumer expectations checked against a versioned provider contract; [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html) (Martin Fowler, 2014-01-15) supports separate authoritative models and explicit mappings; [Yagni](https://martinfowler.com/bliki/Yagni.html) (Martin Fowler, 2015-05-26) supports keeping the contract limited to demonstrated review and consumer obligations. Their application here is an architectural decision, not author endorsement.
