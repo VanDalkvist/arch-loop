@@ -125,14 +125,20 @@
 - [x] Confirm workflow 7.0.0 and record the breaking schema v3 semantics; `VERSION` and the README were already at 7.0.0.
 - [ ] Validate the exact candidate schema and every embedded example with Draft 2020-12.
 - [x] Confirm historical v1/v2 receipt paths are untouched by the candidate diff. Native adversarial suite execution remains pending.
-- [ ] Perform scoped architecture/code review; record independent architecture/product execution as NOT_RUN when unavailable.
-- [ ] Persist both terminal receipts, ledger and memory; verify exact Git readback.
+- [x] Perform scoped source review and record independent architecture/product execution as NOT_RUN when no independent host is available.
+- [x] Persist both terminal receipts, ledger and memory; verify exact Git readback.
 
 ## Current Execution Boundary
 
 The source edits are being made directly on `main` as required by MAIN-001. This session has authorized GitHub read/write access but no checkout or repository test runner; `git clone` failed because the execution environment could not resolve GitHub, and the repository has no existing Actions workflow. JSON parsing and source-level checks can be performed through the GitHub connector, but native Draft 2020-12 validation and the Python test suite remain unexecuted. Keep those gates open and record both independent S9 circuits as `NOT_RUN` if no independent host is available. Do not claim schema validation, behavioral acceptance or PASS from source inspection alone.
 
 Source-level checks on candidate `38332c6c8293229fe307717609ead04429166502`: schema JSON parses; schemaVersion is 3; six example IDs are unique; S9 circuit and S4-only top-level NOT_APPLICABLE guards are present; the unknown-applicability rule no longer overwrites requirement; all 12 skills remain. The source diff from base `195c837e0cf41a18621ab1674f2fb42a6c9cad73` is limited to the schema, contract tests, shared artifact instructions, structured-findings decision, this plan and changelog; no historical receipt was modified. A separate Python `jsonschema` 4.26.0 Draft 2020-12 probe validated the new cross-field fragments and 11 targeted cases (11/11). This is fragment-level verification only: the exact full schema, six embedded examples and all 35 repository test methods have not been run through the repository's native suite.
+
+S9/S10 records are now persisted: [architecture receipt](../arch-improvement/reviews/2026-12-16-review-receipt-v3-07-architecture.json) and [product receipt](../arch-improvement/reviews/2026-12-16-review-receipt-v3-07-product.json) both read back with exact Git blob hashes `0ea837d9683cca7674e629e97f763ebac45bac2e` and `12cd1b9090e4a5f15d23e779f01633b7b461c81a`. The [review ledger](../arch-improvement/review-log.md#2026-12-16-review-receipt-v3-07) and [memory lesson](../arch-improvement/memory.md#2026-12-16--receipt-v3-cross-field-guards-and-verification-boundaries) also read back byte-identically. All 12 pre-existing historical receipt blobs remain unchanged. S9 architecture and product are both `NOT_RUN`; aggregate acceptance remains BLOCKED. S10 persistence/readback is PASS; S11 learning is recorded; S12 retains the native-suite and independent-review gaps.
+
+## Current Status
+
+<badge>BLOCKED</badge> Source implementation, documentation, context map and durable records are committed on `main`. S10 persistence/readback and S11 learning are complete. Native full-schema validation and independent S9 architecture/product execution remain open; no acceptance PASS is claimed.
 
 ## S8–S12 — Completion Contract
 
