@@ -486,6 +486,22 @@
               "mappingReason"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "identity": {
+                "const": "new"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "priorRefs": {
+                "maxItems": 0
+              }
+            }
+          }
         }
       ]
     },
@@ -1193,6 +1209,32 @@
         "skill",
         "execution",
         "identity"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "execution": {
+                "const": "not_run"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "identity": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "identity": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
       ]
     }
   },
