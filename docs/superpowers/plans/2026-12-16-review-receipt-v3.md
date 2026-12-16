@@ -95,9 +95,9 @@
 - Produces: schemaVersion 3; shared `$defs.ruleRef`; distinct rule/journey/verification coverage shapes; explicit finding attribution reason; rule requirement effect; valid schema examples.
 - Consumes: Draft 2020-12 native validator and existing receipt contract.
 
-- [ ] Write failing tests for the v3 fixture, rule refs, mapping-state combinations, advisory-vs-blocking verdicts, product journey classes, and schema examples.
+- [x] Add adversarial tests for v3 fixtures, rule refs, mapping states, advisory-vs-blocking verdicts, product journeys, stage/circuit pairing, applicability/requirement independence and embedded examples.
 - [ ] Run the existing suite and observe the expected failures against v2.
-- [ ] Implement the minimal v3 schema and complete examples.
+- [x] Implement the v3 schema guards and six complete examples.
 - [ ] Run the focused contract tests and the complete existing test command.
 
 ### Task 2: Specify context coverage and semantic validation
@@ -110,10 +110,10 @@
 - Consumes: v3 schema and exact baseline/context references.
 - Produces: unambiguous producer instructions, frozen expected evidence set, catalog resolution and mapping rules, PASS/FAIL/BLOCKED semantics.
 
-- [ ] Document exact field ownership, source, revision, nullability and enum semantics.
-- [ ] Document how Architecture Context Map expresses the finite Review Evidence Set and how coverage rows match it.
-- [ ] Document the semantic validation sequence and product black-box limits.
-- [ ] Include complete examples in the schema and test every example against Draft 2020-12.
+- [x] Document field ownership, source/revision, nullability and enum semantics in the shared artifact contract and schema annotations.
+- [x] Document the finite Review Evidence Set, coverage matching and frozen assignment in the shared contract and context map instructions.
+- [x] Document semantic validation ownership, stage/circuit pairing and product black-box limits.
+- [x] Embed six complete examples (PASS, FAIL, Other, disputed, incomplete and repeat review) and add a native validator test for every embedded example.
 
 ### Task 3: Version, validate and preserve continuity
 
@@ -122,9 +122,9 @@
 - Modify: `docs/arch-improvement/review-log.md`, `docs/arch-improvement/memory.md`.
 - Create: v3 architecture and product terminal receipts under `docs/arch-improvement/reviews/`.
 
-- [ ] Bump workflow to 7.0.0 and record breaking schema v3 semantics.
+- [x] Confirm workflow 7.0.0 and record the breaking schema v3 semantics; `VERSION` and the README were already at 7.0.0.
 - [ ] Validate the exact candidate schema and every embedded example with Draft 2020-12.
-- [ ] Re-run adversarial structural controls and confirm historical v1/v2 receipt blobs remain unchanged.
+- [x] Confirm historical v1/v2 receipt paths are untouched by the candidate diff. Native adversarial suite execution remains pending.
 - [ ] Perform scoped architecture/code review; record independent architecture/product execution as NOT_RUN when unavailable.
 - [ ] Persist both terminal receipts, ledger and memory; verify exact Git readback.
 
@@ -132,7 +132,7 @@
 
 The source edits are being made directly on `main` as required by MAIN-001. This session has authorized GitHub read/write access but no checkout or repository test runner; `git clone` failed because the execution environment could not resolve GitHub, and the repository has no existing Actions workflow. JSON parsing and source-level checks can be performed through the GitHub connector, but native Draft 2020-12 validation and the Python test suite remain unexecuted. Keep those gates open and record both independent S9 circuits as `NOT_RUN` if no independent host is available. Do not claim schema validation, behavioral acceptance or PASS from source inspection alone.
 
-Source-level checks on candidate `38332c6c8293229fe307717609ead04429166502`: schema JSON parses; schemaVersion is 3; six example IDs are unique; S9 circuit and S4-only top-level NOT_APPLICABLE guards are present; the unknown-applicability rule no longer overwrites requirement; all 12 skills remain. The source diff from base `195c837e0cf41a18621ab1674f2fb42a6c9cad73` is limited to the schema, contract tests, artifact instructions, this plan and changelog; no historical receipt was modified. A separate Python `jsonschema` 4.26.0 Draft 2020-12 probe validated the new cross-field fragments and 11 targeted cases (11/11). This is fragment-level verification only: the exact full schema, six embedded examples and all 35 repository test methods have not been run through the repository's native suite.
+Source-level checks on candidate `38332c6c8293229fe307717609ead04429166502`: schema JSON parses; schemaVersion is 3; six example IDs are unique; S9 circuit and S4-only top-level NOT_APPLICABLE guards are present; the unknown-applicability rule no longer overwrites requirement; all 12 skills remain. The source diff from base `195c837e0cf41a18621ab1674f2fb42a6c9cad73` is limited to the schema, contract tests, shared artifact instructions, structured-findings decision, this plan and changelog; no historical receipt was modified. A separate Python `jsonschema` 4.26.0 Draft 2020-12 probe validated the new cross-field fragments and 11 targeted cases (11/11). This is fragment-level verification only: the exact full schema, six embedded examples and all 35 repository test methods have not been run through the repository's native suite.
 
 ## S8–S12 — Completion Contract
 
