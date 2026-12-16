@@ -1,6 +1,6 @@
 # Arch Loop
 
-**Версия workflow: 7.0.1** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
+**Версия workflow: 7.0.2** — [VERSION](VERSION) · [CHANGELOG](CHANGELOG.md).
 
 Навыки для агентов, которые запускают архитектурно-осмысленный цикл улучшения репозитория: review -> plan -> fix -> verify -> learn.
 
@@ -223,13 +223,6 @@ find skills -name SKILL.md -maxdepth 3 -print
 grep -R "<project-specific-name>\|<absolute-home-path>\|<private-user-name>" -n skills docs README.md AGENTS.md scripts || true
 ```
 
-Для Codex schema validation:
-
-```sh
-for skill in skills/arch-*; do
-  uv run --with pyyaml python "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" "$skill"
-done
-```
 
 ## License
 

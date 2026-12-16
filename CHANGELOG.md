@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.0.2 — 2026-12-16
+
+- Remove two stage/verdict schema guards already implied by the canonical stage branch, and two prose-substring tests that did not measure agent behavior. Retain the native contract scenarios and schema v3.
+- Keep semantic validation rules in the shared review artifact contract; the ledger invokes that contract and owns persistence/recovery. Remove stale optional Python command and active plan references to the displaced test implementation.
+- Preserve all historical receipt bytes and original evidence; no compatibility decoder or additional runtime. Full native verification remains open.
+
 ## 7.0.1 — 2026-12-16
 
 - Replace the Python receipt tests with TypeScript and native Node.js test runner; use Ajv 8 Draft 2020-12 behind a small public structural validation function and explicit composition entrypoint.

@@ -2090,44 +2090,6 @@
           }
         }
       }
-    },
-    {
-      "if": {
-        "properties": {
-          "stage": {
-            "const": "S9"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "circuit": {
-            "enum": [
-              "architecture",
-              "product"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "verdict": {
-            "const": "NOT_APPLICABLE"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "stage": {
-            "const": "S4"
-          },
-          "circuit": {
-            "const": "discovery"
-          }
-        }
-      }
     }
   ],
   "examples": [

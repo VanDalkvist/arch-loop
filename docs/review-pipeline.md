@@ -1,6 +1,6 @@
 # Arch Loop data flow, guides and sensors
 
-Workflow 7.0.1, receipt schema v3. This describes the current agent protocol and separates implemented source mechanisms from execution evidence.
+Workflow 7.0.2, receipt schema v3. This describes the current agent protocol and separates implemented source mechanisms from execution evidence.
 
 ## State pipeline and data contracts
 
@@ -21,7 +21,7 @@ Workflow 7.0.1, receipt schema v3. This describes the current agent protocol and
 | S11 Learn | verified evidence and outcomes | arch-memory; ledger checkpoint update | memory update or explicit learning outcome |
 | S12 Stop | checkpoint | orchestrator | user summary and next authorized route |
 
-Review-only: S0 → S1 → S2 → S9 → S10 → S11 → S12. Early blocked attempts retain actual evidence; no invented receipts. S10 retry preserves original bytes and IDs. Full-cycle continuation returns to the appropriate existing state. The map, triage and plan review may be retained in existing plan/ledger/host artifacts; they do not have a separate JSON contract today. A frozen map must remain recoverable for validation.
+Review-only: S0 → S1 → S2 → S9 → S10 → S11 → S12. Early blocked attempts retain actual evidence; no invented receipts. S10 retry preserves original bytes and IDs. Full-cycle continuation returns to the appropriate existing state. The map, triage and plan review may be retained in existing plan/ledger/host artifacts; they do not have a separate JSON contract today. A frozen map must remain recoverable for validation. Repeated prose tokens do not measure guide adherence; behavioral verification requires actual agent execution.
 
 ## Data ownership and persistence
 
@@ -39,7 +39,7 @@ Interpretation of Birgitta Böckeler's [Harness engineering for coding agent use
 | --- | --- | --- |
 | Inferential feedforward (guide) | AGENTS, Arch Rules, context map, skills, reviewed plan, memory | Guides are inputs to reasoning; reading is not adherence. |
 | Computational feedforward | JSON Schema descriptions and valid examples constrain the output contract; native tool affordances when available | JSON Schema is a declarative contract; examples guide authors. It does not itself generate or enforce an agent output. |
-| Computational feedback (sensor) | Native tests, lint/build/checks supplied by the target; Ajv structural sensor in this repo | Specific executed result on a candidate. The new TS sensor has source code; execution needs a Node checkout with Ajv. |
+| Computational feedback (sensor) | Native tests, lint/build/checks supplied by the target; Ajv structural sensor in this repo | Specific executed result on a candidate. The TS sensor has source code; execution needs a Node checkout with Ajv. |
 | Inferential feedback (sensor) | S4/S9 architecture/code review, product intent assessment, semantic attribution | Requires actual evidence, scope, provenance; inference is fallible. |
 | Behavioral feedback | Product black-box real journeys, native e2e | Only actual interactions count; unavailable execution remains NOT_RUN. |
 | Gate | S5 scope, S7 plan, S9 provisional/S10 final acceptance | Policy decision consumes sensor results. It is not a measurement. |

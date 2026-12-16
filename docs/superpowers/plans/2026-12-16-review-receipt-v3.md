@@ -6,7 +6,7 @@
 
 **Architecture:** JSON Schema remains the single structural contract. A shared qualified `ruleRef` is used by findings and rule coverage. The Architecture Context Map owns the selected Review Evidence Set; arch-ledger validates that set against actual receipt coverage and the pinned catalog. Canonical rule meaning stays in the source catalog. Historical receipt bytes remain immutable.
 
-**Tech Stack:** JSON Schema Draft 2020-12, existing Python `jsonschema` test dependency, Markdown and GitHub source.
+**Tech Stack (current):** JSON Schema Draft 2020-12, Node.js/TypeScript, Ajv 8, native node:test, Markdown and GitHub source.
 
 **Spec:** [docs/structured-findings-review.md — Receipt v3 design decision](../../structured-findings-review.md#receipt-v3-design-decision--2026-12-16).
 
@@ -38,7 +38,7 @@
   - `MAIN-001`: direct development on `main`; no feature branch. Source `projects-home/.agents/policy/development/AGENTS.md#MAIN-001`.
   - `Development-first`: update the active contract directly, no compatibility decoder or legacy path; preserve historical receipts. Source `projects-home/.agents/policy/development/AGENTS.md#development-first`.
   - `MOD-001`: preserve ownership and explicit public contracts; this documentation/skills repository needs no synthetic `modules/` tree. Source `projects-home/.agents/policy/architecture/AGENTS.md#mandatory-modularity-invariant`.
-  - `NATIVE-001`: use Draft 2020-12 and the existing `jsonschema` dependency; no custom validator or additional dependency. Source `projects-home/.agents/policy/knowledge/AGENTS.md#native-001`.
+  - `NATIVE-001`: use Ajv's native Draft 2020-12 validator; no custom validator runtime. Source `projects-home/.agents/policy/knowledge/AGENTS.md#native-001`.
 - Local policy evidence assigned to architecture/code, all under namespace `projects-home` at revision `844b7481a7d1338eaec1eda868cd51295df19cf6`:
   - `MAIN-001`: `projects-home/.agents/policy/development/AGENTS.md#MAIN-001`.
   - `Development-first`: `projects-home/.agents/policy/development/AGENTS.md#development-first`.
@@ -88,7 +88,7 @@
 ### Task 1: Lock the v3 schema with adversarial tests
 
 **Files:**
-- Modify: `tests/test_review_contract.py`
+- Modify: `tests/review-contract.test.ts` (active; previous test source is in Git history)
 - Modify: `skills/arch-review/references/review.schema.json`
 
 **Interfaces:**
@@ -128,7 +128,7 @@
 - [x] Perform scoped source review and record independent architecture/product execution as NOT_RUN when no independent host is available.
 - [x] Persist both terminal receipts, ledger and memory; verify exact Git readback.
 
-## Current Execution Boundary
+## Historical execution boundary — round 07
 
 The source edits are being made directly on `main` as required by MAIN-001. This session has authorized GitHub read/write access but no checkout or repository test runner; `git clone` failed because the execution environment could not resolve GitHub, and the repository has no existing Actions workflow. JSON parsing and source-level checks can be performed through the GitHub connector, but native Draft 2020-12 validation and the Python test suite remain unexecuted. Keep those gates open and record both independent S9 circuits as `NOT_RUN` if no independent host is available. Do not claim schema validation, behavioral acceptance or PASS from source inspection alone.
 
@@ -153,3 +153,7 @@ S9/S10 records are now persisted: [architecture receipt](../arch-improvement/rev
 ## Follow-up — Node.js/TypeScript toolchain correction (7.0.1)
 
 Owner requested replacement of incidental Python. Workspace development policy at 810918d05c6d2514e86663ce05d33a29d8c93acd explicitly prefers JS/TS/Node for ordinary automation; MAIN-001, Development-first, MOD-001, NATIVE-001 and DEP-001 apply. Active test source is now tests/review-contract.test.ts, using native node:test and Ajv 8 Draft 2020-12. The earlier Python verification statements above are historical; superseded commands and unexecuted Python test tasks no longer apply to new work. The schema and historical receipt blobs are unchanged. The public structural sensor takes schema and data explicitly; composition handles file/process effects. See [data flow and sensor boundaries](../../review-pipeline.md). Native source test cases preserve the prior contract scenarios and add a non-mutation/error-result check. Node 22.16/npm 10.9.2 available in current isolated host; npm registry and GitHub DNS fail (EAI_AGAIN / could not resolve host), Ajv is absent. Native full suite and independent behavior remain NOT_VERIFIED until an actual compatible execution. No Python fallback, synthetic lockfile or independent PASS.
+
+## Active cleanup — 7.0.2
+
+Removed redundant stage/verdict conditions already implied by the first schema branch, two prose-substring tests, duplicated ledger semantics and the optional Python command. Current Node suite has 34 named test cases. The earlier round-07 evidence remains historical. Current command: `npm test`; full native execution and independent acceptance are unverified. No new workflow states, validators or fallback paths.

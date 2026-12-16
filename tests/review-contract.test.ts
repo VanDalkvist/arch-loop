@@ -158,18 +158,6 @@ test("every declared field has an authoring description", () => {
     for (const [key, field] of Object.entries<any>(definition.properties ?? {})) assert.ok(field.description, name + "." + key);
   }
 });
-test("context and ledger use frozen evidence set", () => {
-  assert.match(read("skills/arch-context/SKILL.md"), /Review Evidence Set/);
-  assert.match(read("skills/arch-ledger/SKILL.md"), /schema v3/i);
-  const contract = read("skills/arch-review/references/review-artifact.md");
-  for (const token of ["Review Evidence Set", "ruleRef", "advisory"]) assert.ok(contract.includes(token));
-});
-test("orchestrator and reviewers share v3 coverage", () => {
-  for (const skill of ["arch-loop", "arch-review", "arch-implementation-review"]) assert.match(read("skills/" + skill + "/SKILL.md"), /Review Evidence Set/);
-  assert.match(read("skills/arch-loop/SKILL.md"), /schema v3/i);
-  const p = read("skills/arch-product-review/SKILL.md");
-  for (const token of ["happy_path", "empty_state", "error_recovery"]) assert.ok(p.includes(token));
-});
 test("S9 uses only the two acceptance circuits", () => {
   mutate(r => { r.circuit = "discovery"; r.producer.skill = "arch-review"; });
   mutate(r => { r.stage = "S4"; });

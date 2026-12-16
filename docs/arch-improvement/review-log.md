@@ -117,3 +117,9 @@ Five source repair directions, one behavioral acceptance condition. Group change
 - Prior findings R01–R05 have source remediation in the candidate; independent closure remains unverified. R06 agent-level behavioral acceptance remains open. No new normative rule or third review circuit is proposed.
 - S11: [lesson](memory.md#2026-12-16--receipt-v3-cross-field-guards-and-verification-boundaries). S12 reports aggregate acceptance BLOCKED and the remaining native/independent evidence gaps.
 - Resume: run the full native Draft 2020-12 suite against the exact frozen candidate and obtain independent architecture/product execution on an authorized host. No pending reviewer invocation is carried forward.
+
+## 2026-12-16 — Receipt tooling correction and cleanup
+
+- Owner-directed Node.js/TypeScript correction. Workspace development policy @ 810918d05c6d2514e86663ce05d33a29d8c93acd explicitly requires the existing JS/TS/Node stack for ordinary automation; incidental Python had no justification. Initial implementation @ 42d922836bebfd5e363ee3a829429f9c4ca47426; active version 7.0.2, schema v3.
+- Public structural sensor: modules/receipt-validation/index.ts, Ajv 8; composition/validate-receipt.ts is file/process adapter; tests/review-contract.test.ts uses native node:test. Old Python test source removed. Removed two redundant schema branches (implied by first S4/S9 condition), two source-text presence tests, redundant ledger validation prose, stale Python example and active plan references. No new state, runtime, registry or compatibility decoder. See [pipeline](../review-pipeline.md).
+- Source inspection and Git readback only for this candidate; full native Node suite (34 cases) and independent agent review remain NOT_VERIFIED/NOT_RUN. Current environment Node 22.16, Ajv absent, npm/GitHub DNS unavailable; no fabricated execution result or lockfile. Historical receipts remain immutable; earlier Python evidence is retained as historical evidence only.
