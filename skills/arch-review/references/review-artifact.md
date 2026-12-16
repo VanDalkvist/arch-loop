@@ -1,6 +1,6 @@
 # Source review artifact
 
-`arch-review` owns this contract and [JSON Schema](review.schema.json), version 3. New workflow release: 7.0.0. S4 has one discovery receipt owned by arch-review. S9 has one architecture/code receipt owned by arch-implementation-review (using arch-review methods) and one product receipt owned by arch-product-review. The orchestrator owns dispatch and aggregate acceptance; arch-review owns finding identity, lifecycle and reconciliation semantics; arch-ledger owns source retrieval, durable receipts, decision history and checkpoint recovery; arch-memory owns learning. Human reports are projections of original evidence. Standalone reviews follow these verdict meanings; the workflow schema applies to S4/S9 receipts. S4 has one discovery receipt owned by arch-review. S9 has one architecture/code receipt owned by arch-implementation-review (using arch-review methods) and one product receipt owned by arch-product-review. The orchestrator owns dispatch and aggregate acceptance; arch-review owns finding identity, lifecycle and reconciliation semantics; arch-ledger owns source retrieval, durable receipts, decision history and checkpoint recovery; arch-memory owns learning. Human reports are projections of original evidence. Standalone reviews follow these verdict meanings; the workflow schema applies to S4/S9 receipts.
+`arch-review` owns this contract and [JSON Schema](review.schema.json), version 3. New workflow release: 7.0.0. S4 has one discovery receipt owned by arch-review. S9 has one architecture/code receipt owned by arch-implementation-review (using arch-review methods) and one product receipt owned by arch-product-review. The orchestrator owns dispatch and aggregate acceptance; arch-review owns finding identity, lifecycle and reconciliation semantics; arch-ledger owns source retrieval, durable receipts, decision history and checkpoint recovery; arch-memory owns learning. Human reports are projections of original evidence. Standalone reviews follow these verdict meanings; the workflow schema applies to S4/S9 receipts.
 
 ## Scope and identity
 
@@ -88,6 +88,8 @@ Coverage records observed outcomes:
 - The product reviewer receives sanitized public symptoms and intended outcomes. It stays black-box, does not inspect implementation or independently resolve AP applicability, and uses only caller-supplied rule references. When the caller supplies no grounded reference, use `ruleMapping=unresolved` with a `mappingReason`; never infer an AP from the visible symptom alone.
 - The Review Evidence Set is scope-selected. Inspecting metadata for all active APs is part of context discovery; receipt coverage remains limited to the rules and obligations selected for this review. Do not generate a catalog-wide AP matrix or require every guideline on every review.
 
+Schema examples cover `example-pass`, `example-fail`, `example-other`, `example-disputed`, `example-incomplete` and `example-repeat`; the native contract suite validates every embedded example.
+
 ### Requirement effect and assessment outcome
 
 Keep normative obligation separate from the observed outcome:
@@ -96,7 +98,7 @@ Keep normative obligation separate from the observed outcome:
 - `requirement=advisory`: a recommendation is materially assessed and recorded; its failure remains visible and does not alone prevent PASS.
 - `requirement=unknown`: the obligation effect is unresolved. The row must be BLOCKED/NOT_RUN and the circuit cannot PASS.
 
-`applicability` answers whether the rule governs this scope. `outcome` answers what the evidence showed. `NOT_APPLICABLE` requires a concrete reason and evidence. A failed advisory assessment may coexist with a PASS verdict when every blocking obligation and required verification passes. An advisory failure alone cannot establish FAIL.
+`applicability`, `requirement` and `outcome` are independent axes: applicability says whether the rule governs this scope; requirement says how strongly an applicable obligation binds; outcome records what the evidence showed. The canonical priority and stage may establish a blocking/advisory requirement while applicability remains unknown. Either unknown applicability or unknown requirement effect requires `BLOCKED`/`NOT_RUN`; `not_applicable` requires outcome `NOT_APPLICABLE`. A row-level `NOT_APPLICABLE` requires a concrete reason and evidence. A failed advisory assessment may coexist with a PASS verdict when every blocking obligation and required verification passes. An advisory failure alone cannot establish FAIL.
 
 ## Prior-finding reconciliation
 
@@ -121,7 +123,7 @@ Completion describes the assessed scope; verdict describes its result.
 - `BLOCKED`: a required prerequisite, independent dispatch, evidence, applicability or requirement effect is unresolved, with no confirmed blocking failure established. Inline review may preserve partial evidence but cannot PASS.
 - `NOT_RUN`: no reviewer execution. Use `execution=not_run`, null producer identity, no findings and no invented executed checks. Any retained expected coverage rows are `BLOCKED` or `NOT_RUN`; a non-executed reviewer cannot assert `NOT_APPLICABLE`.
 - `PASS`: the circuit independently executed at the frozen candidate with COMPLETE coverage, no failed blocking check, no failed required journey/verification, no open confirmed or unresolved P0–P2 finding, and no unresolved mandatory obligation. Assessed advisory failures remain in coverage and may coexist with PASS.
-- S4 discovery uses `NOT_APPLICABLE` for COMPLETE discovery (no acceptance claim), `BLOCKED` for partial discovery, or `NOT_RUN` when no review occurred.
+- Top-level `NOT_APPLICABLE` is reserved for S4 discovery when discovery completed; it carries no acceptance claim. S9 architecture/product receipts use row-level `NOT_APPLICABLE` only for evidenced non-applicability and retain a circuit verdict of `PASS`, `FAIL`, `BLOCKED` or `NOT_RUN`. A product PASS still requires at least one actual journey PASS.
 - Product PASS requires exactly three journey rows, one each for `happy_path`, `empty_state`, and `error_recovery`. Each class needs an actual PASS or evidence-backed NOT_APPLICABLE result; at least one journey must PASS. The schema enforces three rows and the presence of all three classes; arch-ledger also rejects duplicate journey classes. The product reviewer remains black-box and exercises only public behavior.
 - Each circuit reports its own result independently. The architecture circuit owns code, rule and technical verification; the product circuit owns public user journeys.
 
