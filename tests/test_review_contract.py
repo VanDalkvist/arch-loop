@@ -459,8 +459,14 @@ class ReviewContractTest(unittest.TestCase):
         self.invalid(r)
 
     def test_embedded_examples_validate(self):
-        self.assertGreaterEqual(len(self.schema.get("examples", [])), 1)
-        for example in self.schema["examples"]:
+        examples = self.schema.get("examples", [])
+        self.assertGreaterEqual(len(examples), 6)
+        self.assertTrue({
+            "example-pass", "example-fail", "example-other",
+            "example-disputed", "example-incomplete", "example-repeat",
+        }.issubset({example["reviewId"] for example in examples}))
+        self.assertEqual(len({example["reviewId"] for example in examples}), len(examples))
+        for example in examples:
             self.valid(example)
 
 
