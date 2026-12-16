@@ -353,6 +353,16 @@ class ReviewContractTest(unittest.TestCase):
             for name, field in definition.get("properties", {}).items():
                 self.assertTrue(field.get("description"), f"{definition_name}.{name}")
 
+    def test_context_and_ledger_use_frozen_review_evidence_set(self):
+        context = (ROOT / "skills/arch-context/SKILL.md").read_text()
+        ledger = (ROOT / "skills/arch-ledger/SKILL.md").read_text()
+        artifact = (ROOT / "skills/arch-review/references/review-artifact.md").read_text()
+        self.assertIn("Review Evidence Set", context)
+        self.assertIn("Review Evidence Set", artifact)
+        self.assertIn("schema v3", ledger.lower())
+        self.assertIn("ruleRef", artifact)
+        self.assertIn("advisory", artifact)
+
     def test_embedded_examples_validate(self):
         self.assertGreaterEqual(len(self.schema.get("examples", [])), 1)
         for example in self.schema["examples"]:
