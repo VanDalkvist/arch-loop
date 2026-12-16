@@ -109,7 +109,8 @@
       "items": {
         "$ref": "#/$defs/finding"
       },
-      "description": "Original finding occurrences from this review; later reports reference these IDs instead of rewriting them."
+      "description": "Original finding occurrences from this review; later reports reference these IDs instead of rewriting them.",
+      "uniqueItems": true
     },
     "gaps": {
       "type": "array",
@@ -1564,8 +1565,7 @@
                 "outcome": {
                   "enum": [
                     "BLOCKED",
-                    "NOT_RUN",
-                    "NOT_APPLICABLE"
+                    "NOT_RUN"
                   ]
                 }
               }
@@ -2019,7 +2019,9 @@
                   ]
                 }
               }
-            ]
+            ],
+            "minItems": 3,
+            "maxItems": 3
           }
         }
       }
