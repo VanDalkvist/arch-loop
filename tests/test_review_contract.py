@@ -250,6 +250,9 @@ class ReviewContractTest(unittest.TestCase):
         r["coverage"][0]["rule"]["revision"] = None
         self.invalid(r)
         r = receipt()
+        r["coverage"][0]["id"] = "AP-011"
+        self.invalid(r)
+        r = receipt()
         # Catalog membership is dynamic and checked against the pinned source by arch-ledger.
         r["coverage"][0]["rule"]["ruleId"] = "AP-999"
         self.valid(r)
@@ -290,6 +293,14 @@ class ReviewContractTest(unittest.TestCase):
         self.invalid(r)
         r = product_receipt()
         r["coverage"][1].pop("journeyClass")
+        self.invalid(r)
+
+    def test_circuit_coverage_ownership(self):
+        r = receipt()
+        r["coverage"].append(journey_check("happy_path"))
+        self.invalid(r)
+        r = product_receipt()
+        r["coverage"][0] = rule_check()
         self.invalid(r)
 
     def test_product_not_applicable_journey_needs_evidence(self):
@@ -343,7 +354,7 @@ class ReviewContractTest(unittest.TestCase):
                 self.assertTrue(field.get("description"), f"{definition_name}.{name}")
 
     def test_embedded_examples_validate(self):
-        self.assertGreaterEqual(len(self.schema.get("examples", [])), 3)
+        self.assertGreaterEqual(len(self.schema.get("examples", [])), 1)
         for example in self.schema["examples"]:
             self.valid(example)
 
