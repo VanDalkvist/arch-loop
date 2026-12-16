@@ -24,7 +24,7 @@
         "S4",
         "S9"
       ],
-      "description": "S4 is source discovery; S9 is one of the two independent acceptance circuits."
+      "description": "S4 is source discovery. S9 is one of the two independent acceptance circuits."
     },
     "circuit": {
       "enum": [
@@ -32,7 +32,7 @@
         "architecture",
         "product"
       ],
-      "description": "Producer responsibility within the existing workflow."
+      "description": "Producer responsibility: S4 discovery, or S9 architecture/code or product acceptance."
     },
     "target": {
       "$ref": "#/$defs/target",
@@ -94,7 +94,7 @@
         "NOT_RUN",
         "NOT_APPLICABLE"
       ],
-      "description": "Circuit result under the shared verdict authority; it is not a synonym for completion."
+      "description": "Circuit result. Top-level NOT_APPLICABLE is reserved for COMPLETE S4 discovery; S9 uses coverage-level NOT_APPLICABLE outcomes."
     },
     "coverage": {
       "type": "array",
@@ -612,9 +612,6 @@
           },
           "then": {
             "properties": {
-              "requirement": {
-                "const": "unknown"
-              },
               "outcome": {
                 "enum": [
                   "BLOCKED",
@@ -2093,13 +2090,51 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "S9"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "circuit": {
+            "enum": [
+              "architecture",
+              "product"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "NOT_APPLICABLE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "stage": {
+            "const": "S4"
+          },
+          "circuit": {
+            "const": "discovery"
+          }
+        }
+      }
     }
   ],
   "examples": [
     {
       "schemaVersion": 3,
-      "reviewId": "example-architecture-pass",
-      "roundId": "fixture-round",
+      "reviewId": "example-pass",
+      "roundId": "example-pass-round",
       "stage": "S9",
       "circuit": "architecture",
       "target": {
@@ -2190,6 +2225,580 @@
           "identity": "new",
           "priorRefs": [],
           "title": "Observed contract defect",
+          "severity": "P3",
+          "confirmation": "confirmed",
+          "impact": "Bounded contract confusion.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ],
+          "ruleMapping": "mapped",
+          "ruleLinks": [
+            {
+              "rule": {
+                "namespace": "arch-rules",
+                "ruleId": "AP-015",
+                "source": "fixture:AP-015.md",
+                "revision": "fixture-rules-1"
+              },
+              "status": "mapped",
+              "reason": "The canonical obligation governs this finding."
+            }
+          ],
+          "disposition": "log-only"
+        }
+      ],
+      "gaps": [],
+      "residualRisk": []
+    },
+    {
+      "schemaVersion": 3,
+      "reviewId": "example-fail",
+      "roundId": "example-fail-round",
+      "stage": "S9",
+      "circuit": "architecture",
+      "target": {
+        "repository": "example/repo",
+        "revision": "fixture-head",
+        "snapshot": "fixture-head",
+        "scope": "receipt fixture",
+        "paths": [
+          "README.md"
+        ],
+        "scopeKind": "change",
+        "baseRevision": "fixture-base",
+        "excludedPaths": []
+      },
+      "workflowRevision": "7.0.0-fixture",
+      "baseline": {
+        "namespace": "arch-rules",
+        "version": "1.1.1",
+        "revision": "fixture-rules-1"
+      },
+      "contextRef": "fixture:context",
+      "planRef": null,
+      "producer": {
+        "skill": "arch-implementation-review",
+        "execution": "independent",
+        "identity": "reviewer-a"
+      },
+      "completion": "COMPLETE",
+      "verdict": "FAIL",
+      "coverage": [
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-011",
+            "source": "fixture:AP-011.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "blocking",
+          "applicability": "applicable",
+          "outcome": "FAIL",
+          "reason": "The blocking canonical criterion failed in the observed candidate.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-015",
+            "source": "fixture:AP-015.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "advisory",
+          "applicability": "applicable",
+          "outcome": "FAIL",
+          "reason": "The guideline is unmet and retained as advisory evidence.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "verification",
+          "id": "source-contract",
+          "applicability": "applicable",
+          "outcome": "PASS",
+          "source": "fixture:tests",
+          "reason": "The check ran.",
+          "evidence": [
+            {
+              "locator": "fixture:tests",
+              "observation": "Observed result."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "occurrenceId": "occ-1",
+          "findingId": "f-advisory",
+          "identity": "new",
+          "priorRefs": [],
+          "title": "Observed contract defect",
+          "severity": "P3",
+          "confirmation": "confirmed",
+          "impact": "Bounded contract confusion.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ],
+          "ruleMapping": "mapped",
+          "ruleLinks": [
+            {
+              "rule": {
+                "namespace": "arch-rules",
+                "ruleId": "AP-015",
+                "source": "fixture:AP-015.md",
+                "revision": "fixture-rules-1"
+              },
+              "status": "mapped",
+              "reason": "The canonical obligation governs this finding."
+            }
+          ],
+          "disposition": "log-only"
+        }
+      ],
+      "gaps": [],
+      "residualRisk": []
+    },
+    {
+      "schemaVersion": 3,
+      "reviewId": "example-other",
+      "roundId": "example-other-round",
+      "stage": "S9",
+      "circuit": "architecture",
+      "target": {
+        "repository": "example/repo",
+        "revision": "fixture-head",
+        "snapshot": "fixture-head",
+        "scope": "receipt fixture",
+        "paths": [
+          "README.md"
+        ],
+        "scopeKind": "change",
+        "baseRevision": "fixture-base",
+        "excludedPaths": []
+      },
+      "workflowRevision": "7.0.0-fixture",
+      "baseline": {
+        "namespace": "arch-rules",
+        "version": "1.1.1",
+        "revision": "fixture-rules-1"
+      },
+      "contextRef": "fixture:context",
+      "planRef": null,
+      "producer": {
+        "skill": "arch-implementation-review",
+        "execution": "independent",
+        "identity": "reviewer-a"
+      },
+      "completion": "COMPLETE",
+      "verdict": "PASS",
+      "coverage": [
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-011",
+            "source": "fixture:AP-011.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "blocking",
+          "applicability": "applicable",
+          "outcome": "PASS",
+          "reason": "Canonical criterion assessed.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-015",
+            "source": "fixture:AP-015.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "advisory",
+          "applicability": "applicable",
+          "outcome": "FAIL",
+          "reason": "The guideline is unmet and retained as advisory evidence.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "verification",
+          "id": "source-contract",
+          "applicability": "applicable",
+          "outcome": "PASS",
+          "source": "fixture:tests",
+          "reason": "The check ran.",
+          "evidence": [
+            {
+              "locator": "fixture:tests",
+              "observation": "Observed result."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "occurrenceId": "occ-1",
+          "findingId": "f-advisory",
+          "identity": "new",
+          "priorRefs": [],
+          "title": "Observed contract defect",
+          "severity": "P3",
+          "confirmation": "confirmed",
+          "impact": "Bounded contract confusion.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ],
+          "ruleMapping": "other",
+          "ruleLinks": [],
+          "disposition": "log-only",
+          "mappingReason": "The pinned baseline and applicable local sources were inspected; no governing rule matched."
+        }
+      ],
+      "gaps": [],
+      "residualRisk": []
+    },
+    {
+      "schemaVersion": 3,
+      "reviewId": "example-disputed",
+      "roundId": "example-disputed-round",
+      "stage": "S9",
+      "circuit": "architecture",
+      "target": {
+        "repository": "example/repo",
+        "revision": "fixture-head",
+        "snapshot": "fixture-head",
+        "scope": "receipt fixture",
+        "paths": [
+          "README.md"
+        ],
+        "scopeKind": "change",
+        "baseRevision": "fixture-base",
+        "excludedPaths": []
+      },
+      "workflowRevision": "7.0.0-fixture",
+      "baseline": {
+        "namespace": "arch-rules",
+        "version": "1.1.1",
+        "revision": "fixture-rules-1"
+      },
+      "contextRef": "fixture:context",
+      "planRef": null,
+      "producer": {
+        "skill": "arch-implementation-review",
+        "execution": "independent",
+        "identity": "reviewer-a"
+      },
+      "completion": "COMPLETE",
+      "verdict": "PASS",
+      "coverage": [
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-011",
+            "source": "fixture:AP-011.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "blocking",
+          "applicability": "applicable",
+          "outcome": "PASS",
+          "reason": "Canonical criterion assessed.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-015",
+            "source": "fixture:AP-015.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "advisory",
+          "applicability": "applicable",
+          "outcome": "FAIL",
+          "reason": "The guideline is unmet and retained as advisory evidence.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "verification",
+          "id": "source-contract",
+          "applicability": "applicable",
+          "outcome": "PASS",
+          "source": "fixture:tests",
+          "reason": "The check ran.",
+          "evidence": [
+            {
+              "locator": "fixture:tests",
+              "observation": "Observed result."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "occurrenceId": "occ-1",
+          "findingId": "f-advisory",
+          "identity": "new",
+          "priorRefs": [],
+          "title": "Observed contract defect",
+          "severity": "P3",
+          "confirmation": "confirmed",
+          "impact": "Bounded contract confusion.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ],
+          "ruleMapping": "disputed",
+          "ruleLinks": [
+            {
+              "rule": {
+                "namespace": "arch-rules",
+                "ruleId": "AP-015",
+                "source": "fixture:AP-015.md",
+                "revision": "fixture-rules-1"
+              },
+              "status": "mapped",
+              "reason": "The canonical obligation governs this finding."
+            },
+            {
+              "rule": {
+                "namespace": "arch-rules",
+                "ruleId": "AP-050",
+                "source": "fixture:AP-050.md",
+                "revision": "fixture-rules-1"
+              },
+              "status": "disputed",
+              "reason": "The candidate rule may not govern this observed boundary."
+            }
+          ],
+          "disposition": "log-only",
+          "mappingReason": "AP-015 is established; the AP-050 relationship remains contested."
+        }
+      ],
+      "gaps": [],
+      "residualRisk": []
+    },
+    {
+      "schemaVersion": 3,
+      "reviewId": "example-incomplete",
+      "roundId": "example-incomplete-round",
+      "stage": "S9",
+      "circuit": "architecture",
+      "target": {
+        "repository": "example/repo",
+        "revision": "fixture-head",
+        "snapshot": "fixture-head",
+        "scope": "receipt fixture",
+        "paths": [
+          "README.md"
+        ],
+        "scopeKind": "change",
+        "baseRevision": "fixture-base",
+        "excludedPaths": []
+      },
+      "workflowRevision": "7.0.0-fixture",
+      "baseline": {
+        "namespace": "arch-rules",
+        "version": "1.1.1",
+        "revision": "fixture-rules-1"
+      },
+      "contextRef": "fixture:context",
+      "planRef": null,
+      "producer": {
+        "skill": "arch-implementation-review",
+        "execution": "independent",
+        "identity": "reviewer-a"
+      },
+      "completion": "INCOMPLETE",
+      "verdict": "BLOCKED",
+      "coverage": [
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-011",
+            "source": "fixture:AP-011.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "blocking",
+          "applicability": "applicable",
+          "outcome": "BLOCKED",
+          "reason": "The required canonical source evidence was unavailable.",
+          "evidence": []
+        },
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-015",
+            "source": "fixture:AP-015.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "advisory",
+          "applicability": "applicable",
+          "outcome": "FAIL",
+          "reason": "The guideline is unmet and retained as advisory evidence.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "verification",
+          "id": "source-contract",
+          "applicability": "applicable",
+          "outcome": "NOT_RUN",
+          "source": "fixture:tests",
+          "reason": "The verification could not be executed.",
+          "evidence": []
+        }
+      ],
+      "findings": [],
+      "gaps": [
+        "The pinned source evidence for a required assessment was unavailable."
+      ],
+      "residualRisk": []
+    },
+    {
+      "schemaVersion": 3,
+      "reviewId": "example-repeat",
+      "roundId": "example-repeat-round",
+      "stage": "S9",
+      "circuit": "architecture",
+      "target": {
+        "repository": "example/repo",
+        "revision": "fixture-head",
+        "snapshot": "fixture-head",
+        "scope": "receipt fixture",
+        "paths": [
+          "README.md"
+        ],
+        "scopeKind": "change",
+        "baseRevision": "fixture-base",
+        "excludedPaths": []
+      },
+      "workflowRevision": "7.0.0-fixture",
+      "baseline": {
+        "namespace": "arch-rules",
+        "version": "1.1.1",
+        "revision": "fixture-rules-1"
+      },
+      "contextRef": "fixture:context",
+      "planRef": null,
+      "producer": {
+        "skill": "arch-implementation-review",
+        "execution": "independent",
+        "identity": "reviewer-a"
+      },
+      "completion": "COMPLETE",
+      "verdict": "PASS",
+      "coverage": [
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-011",
+            "source": "fixture:AP-011.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "blocking",
+          "applicability": "applicable",
+          "outcome": "PASS",
+          "reason": "Canonical criterion assessed.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-015",
+            "source": "fixture:AP-015.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "advisory",
+          "applicability": "applicable",
+          "outcome": "FAIL",
+          "reason": "The guideline is unmet and retained as advisory evidence.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "verification",
+          "id": "source-contract",
+          "applicability": "applicable",
+          "outcome": "PASS",
+          "source": "fixture:tests",
+          "reason": "The check ran.",
+          "evidence": [
+            {
+              "locator": "fixture:tests",
+              "observation": "Observed result."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "occurrenceId": "occ-2",
+          "findingId": "f-advisory",
+          "identity": "linked",
+          "priorRefs": [
+            "review-previous#f-advisory"
+          ],
+          "title": "The previously observed advisory defect remains.",
           "severity": "P3",
           "confirmation": "confirmed",
           "impact": "Bounded contract confusion.",
