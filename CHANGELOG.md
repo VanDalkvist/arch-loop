@@ -6,7 +6,7 @@
 - Finalized Architecture Context Map owns a finite, frozen Review Evidence Set. Receipts cover only scope-relevant rules, local mandatory obligations, verification checks and assigned public journeys; no catalog-wide AP matrix.
 - Separate rule applicability, obligation effect and assessment outcome. Advisory failures remain visible and may coexist with PASS; blocking failures prevent PASS.
 - Define mapped, other, disputed and unresolved attribution with required rationale and support for local/workspace rule namespaces.
-- Enforce circuit-specific coverage and all three golden journey classes for product PASS. Add field-level schema descriptions and a complete valid example.
+- Enforce circuit-specific coverage, exactly one row per golden journey class for product PASS, producer/finding identity consistency, and strict NOT_RUN semantics. Add field-level schema descriptions and a complete valid example.
 - Extend native Draft 2020-12 contract tests. Keep the existing two circuits, fourteen workflow states, twelve skills and ledger ownership. Historical v1/v2 receipts remain immutable; no legacy decoder, new runtime or downstream EO integration.
 
 ## 6.1.0 — 2026-12-16

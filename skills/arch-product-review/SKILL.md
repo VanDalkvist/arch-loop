@@ -40,7 +40,7 @@ Recheck assigned previous user-visible failures using the frozen candidate and s
 
 ## The Three Golden Journeys (Execution Matrix)
 
-Actively execute real commands or interactions across the three required journey classes. In schema v3 set `journeyClass` to the exact values `happy_path`, `empty_state`, and `error_recovery`; the product circuit records public journey coverage only. A product PASS receipt contains one row for each class, each with PASS or evidence-backed NOT_APPLICABLE, and at least one actual PASS. Record unavailable expected journeys as NOT_RUN with a gap. Derive concrete actions and success criteria from the affected product, recording unavailable checks and evidenced non-applicability under the shared contract:
+Actively execute real commands or interactions across the three required journey classes. In schema v3 set `journeyClass` to the exact values `happy_path`, `empty_state`, and `error_recovery`; the product circuit records public journey coverage only. A product PASS receipt contains exactly three rows, one per class, each with PASS or evidence-backed NOT_APPLICABLE, and at least one actual PASS. Duplicate journey classes invalidate PASS even when their row IDs differ. Record unavailable expected journeys as NOT_RUN with a gap. Derive concrete actions and success criteria from the affected product, recording unavailable checks and evidenced non-applicability under the shared contract:
 
 ### 1. Happy Path (`happy_path` — Primary Value Journey — Functional Outcome Invariant)
 - Execute the primary intended user flow with realistic, valid inputs.
