@@ -140,7 +140,13 @@ Use one qualified `ruleRef` object wherever a rule is referenced: `namespace`, `
 
 The finalized Architecture Context Map owns a finite **Review Evidence Set**: only the rules, local mandatory obligations, verification checks and user journeys materially relevant to this reviewed scope. Each entry has a stable qualified identity and expected evidence. The lead freezes this set before reviewer dispatch. Each circuit receipt contains exactly one coverage row for each assigned expected item; a skipped expected item remains present with `BLOCKED` or `NOT_RUN`. Newly discovered scope/rules require a context refresh before the set is changed. No exhaustive matrix over all active APs and no requirement to record every guideline on every review.
 
-A rule coverage row contains the shared `rule` reference and `requirement`: `blocking`, `advisory`, or `unknown`. A failed advisory assessment is retained and may coexist with PASS. A failed blocking assessment prevents PASS. Unknown applicability or requirement cannot support PASS. Applicability, assessment outcome and obligation effect remain distinct.
+A rule coverage row contains the shared `rule` reference, `applicability`, `requirement` (`blocking`, `advisory`, or `unknown`) and `outcome`. These are independent axes: a canonical priority/stage can establish a known obligation effect while applicability remains unknown, and applicability can be known while the obligation effect remains unknown. Either unknown axis requires `BLOCKED`/`NOT_RUN`; `not_applicable` requires a reason-backed row outcome of `NOT_APPLICABLE`. A failed advisory assessment is retained and may coexist with PASS. A failed blocking assessment prevents PASS.
+
+### Stage and circuit pairing
+
+S4 is the discovery circuit and has one discovery receipt owned by `arch-review`. S9 has exactly two acceptance circuits: architecture/code owned by `arch-implementation-review`, and product owned by `arch-product-review`. The schema rejects S4 architecture/product receipts and S9 discovery receipts. Top-level `NOT_APPLICABLE` is reserved for a completed S4 discovery result, which carries no acceptance claim. S9 expresses non-applicability on individual coverage rows; its circuit verdict remains `PASS`, `FAIL`, `BLOCKED` or `NOT_RUN`. Product PASS still requires exactly one row for each golden journey class and at least one actual PASS.
+
+The schema embeds complete examples for PASS, FAIL, Other attribution, disputed attribution, incomplete execution and repeat review. The native contract suite validates every embedded example against Draft 2020-12.
 
 ### Finding attribution
 
