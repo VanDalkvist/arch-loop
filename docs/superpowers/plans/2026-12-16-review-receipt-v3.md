@@ -138,7 +138,7 @@ S9/S10 records are now persisted: [architecture receipt](../arch-improvement/rev
 
 ## Current Status
 
-<badge>BLOCKED</badge> Source implementation, documentation, context map and durable records are committed on `main`. S10 persistence/readback and S11 learning are complete. Native full-schema validation and independent S9 architecture/product execution remain open; no acceptance PASS is claimed.
+**Status: BLOCKED** Source implementation, documentation, context map and durable records are committed on `main`. S10 persistence/readback and S11 learning are complete. Native full-schema validation and independent S9 architecture/product execution remain open; no acceptance PASS is claimed.
 
 ## S8–S12 — Completion Contract
 
