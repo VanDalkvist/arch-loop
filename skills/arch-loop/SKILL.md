@@ -23,7 +23,7 @@ Hard rules:
 - Every attempted state returns its required artifact or an explicit failure receipt naming missing evidence. Missing required evidence blocks acceptance or execution, not finalization.
 - Repository integration, version-control strategy, release, and activation belong to the target project's operating contract. This loop supplies scoped verification evidence and does not prescribe delivery mechanics.
 - Use an explicitly authorized scope. Clarify material ambiguity; request approval only when the applicable operating contract or authorization requires it. For a settled task, record the existing intent.
-- The orchestrator owns state transitions, required skills and artifacts. Canonical architecture policy and application methods remain with their owners. Pass the finalized map and plan to the required skills; consume their findings/evidence and verdicts. Do not restate rule requirements, criteria, or execution methods here.
+- The orchestrator owns state transitions, required skills and artifacts. Canonical architecture policy and application methods remain with their owners. At S2, freeze the finite Review Evidence Set inside the finalized Architecture Context Map and assign each entry to its circuit. Pass that exact map and assignment to the producers. Each S9 schema v3 receipt contains exactly one coverage row per assigned expected item. Do not make reviewers rediscover the expected set or enumerate every active AP. Consume their findings, evidence and verdicts; do not restate canonical rule criteria or execution methods here.
 - Technical failures in S4/S8/S9 route through `arch-review`'s evidence gate. Remediation requires execution authority and a reviewed plan. Retain all terminal evidence before selecting the next action. No new cycle state.
 
 ## Entry and continuation
@@ -41,7 +41,7 @@ Resolve caller intent and authority before selecting a route. Ordinary developme
 | --- | --- | --- | --- |
 | S0 Bootstrap | `superpowers:using-superpowers`, local project instructions | Target root, source revision, existing changes, mode and authority | S1; S10 if blocked |
 | S1 Memory Load | `arch-memory` | Active memory lessons or `none` | S2; S10 if blocked |
-| S2 Orientation | `arch-orientation`, `arch-context` | Architecture Context Map; finalized for explicit review | S9 for review-only; S3 for new improvement; S5 for authorized repair of recovered findings; S10 for persistence resume or blocked context |
+| S2 Orientation | `arch-orientation`, `arch-context` | Architecture Context Map with frozen Review Evidence Set; finalized for explicit review | S9 for review-only; S3 for new improvement; S5 for authorized repair of recovered findings; S10 for persistence resume or blocked context |
 | S3 Intent & Research | `superpowers:brainstorming` when applicable, relevant research, `arch-context` | Established intent and finalized Architecture Context Map | S3a; S10 if blocked |
 | S3a Legacy Discovery | `arch-legacy-discovery` | Bounded candidate packet or explicit SKIPPED/NOT_RUN | S4; S10 if blocked |
 | S4 Review | `arch-review`, `arch-implementation-review` | Structured source review receipt (arch-review, incorporating architecture findings) and severity-ranked findings | S5; S10 if blocked |
@@ -49,7 +49,7 @@ Resolve caller intent and authority before selecting a route. Ordinary developme
 | S6 Plan Write | `superpowers:writing-plans`, `arch-slice-planning` | Saved Superpowers plan with checkbox steps | S7; S10 if blocked |
 | S7 Plan Review | `arch-slice-planning`, `superpowers:writing-plans` | Critical review of the plan before execution | S8 if sound; S6 for plan gaps; S5 if scope changes; S10 if blocked |
 | S8 Execute Fix Slice | `arch-fix`, `superpowers:test-driven-development` | Red/green evidence or documented non-code validation | S9 for selected slice verification; S10 if blocked |
-| S9 Verify Gate | `arch-ledger` (history recovery), `superpowers:verification-before-completion`, `arch-review` + `arch-implementation-review` (one architecture/code circuit), `arch-product-review` | Terminal structured receipts, prior-finding reconciliation, coverage and provisional acceptance | S10 for every terminal attempt |
+| S9 Verify Gate | `arch-ledger` (history recovery), `superpowers:verification-before-completion`, `arch-review` + `arch-implementation-review` (one architecture/code circuit), `arch-product-review` | Schema v3 terminal receipts; coverage reconciled to the frozen Review Evidence Set; prior-finding reconciliation and provisional acceptance | S10 for every terminal attempt |
 | S10 Ledger Update | `arch-ledger` | Available receipts or actual attempted-state failure evidence, persistence/readback, final acceptance and checkpoint or explicit loss | S11, including persistence failure |
 | S11 Learn Gate | `arch-memory`, `arch-ledger` (checkpoint update) | Learning outcome and existing checkpoint or explicit persistence blocker | S12 for review-only, persistence failure or stop; S1 / S9 on authorized continuation; S5 / S6 / S8 for authorized full-cycle follow-up |
 | S12 Stop | orchestrator | Final summary, checkpoint locator or persistence blocker | terminal |

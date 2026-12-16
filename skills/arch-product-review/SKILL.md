@@ -40,9 +40,9 @@ Recheck assigned previous user-visible failures using the frozen candidate and s
 
 ## The Three Golden Journeys (Execution Matrix)
 
-Actively execute real commands or interactions across the three required journey classes. Derive concrete actions and success criteria from the affected product, recording unavailable checks and evidenced non-applicability under the shared contract:
+Actively execute real commands or interactions across the three required journey classes. In schema v3 set `journeyClass` to the exact values `happy_path`, `empty_state`, and `error_recovery`; the product circuit records public journey coverage only. A product PASS receipt contains one row for each class, each with PASS or evidence-backed NOT_APPLICABLE, and at least one actual PASS. Record unavailable expected journeys as NOT_RUN with a gap. Derive concrete actions and success criteria from the affected product, recording unavailable checks and evidenced non-applicability under the shared contract:
 
-### 1. Happy Path (Primary Value Journey — Functional Outcome Invariant)
+### 1. Happy Path (`happy_path` — Primary Value Journey — Functional Outcome Invariant)
 - Execute the primary intended user flow with realistic, valid inputs.
 - **Functional Outcome Invariant (Anti-Receipt Rule):**
   - An acknowledgment receipt (e.g. an acceptance token, task ID ticket, HTTP 202 response, or "task queued" banner) **IS NOT A FINISHED HAPPY PATH**.
@@ -54,13 +54,13 @@ Actively execute real commands or interactions across the three required journey
   - Does the output avoid cognitive noise, internal stack traces, or developer jargon?
   - Is progress feedback provided if the operation takes noticeable time?
 
-### 2. Cold-Start / Empty State (Zero-Data Journey)
+### 2. Cold-Start / Empty State (`empty_state` — Zero-Data Journey)
 - Trigger the command, view or conversation in a fresh authorized environment, with no prior records, an empty query, or missing data.
 - **Verification checks:**
   - Does the system show a helpful, legible empty state (e.g. "No items found. Run `...` to create one")?
   - Does it avoid crashing, throwing raw runtime errors, or exiting with silent blankness?
 
-### 3. Error Recovery & Edge Case (Adversarial Operator Journey)
+### 3. Error Recovery & Edge Case (`error_recovery` — Adversarial Operator Journey)
 - Exercise relevant invalid input, nonexistent paths/IDs, denied authority, or safe cancellation/recovery through the real public surface. For agent workflows, check a bounded interrupted or incomplete operation and follow-up continuation when relevant.
 - **Verification checks:**
   - Does the failure surface an actionable error message explaining **what went wrong** and **what the user can do next**?
