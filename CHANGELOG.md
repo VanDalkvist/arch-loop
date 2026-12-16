@@ -8,6 +8,7 @@
 - Define mapped, other, disputed and unresolved attribution with required rationale and support for local/workspace rule namespaces.
 - Enforce circuit-specific coverage, exactly one row per golden journey class for product PASS, producer/finding identity consistency, and strict NOT_RUN semantics. Add field-level schema descriptions and a complete valid example.
 - Extend native Draft 2020-12 contract tests. Keep the existing two circuits, fourteen workflow states, twelve skills and ledger ownership. Historical v1/v2 receipts remain immutable; no legacy decoder, new runtime or downstream EO integration.
+- Tighten stage/circuit combinations and reserve top-level NOT_APPLICABLE for S4 discovery. Keep applicability and obligation effect independent, and add six complete PASS/FAIL/Other/disputed/incomplete/repeat examples with native test coverage.
 
 ## 6.1.0 — 2026-12-16
 
