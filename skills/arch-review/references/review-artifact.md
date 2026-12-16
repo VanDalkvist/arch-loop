@@ -85,6 +85,7 @@ Coverage records observed outcomes:
 - Verification rows use `kind=verification`, a stable `id`, source, applicability, outcome, reason and evidence.
 - Journey rows use `kind=journey`, stable `id`, `journeyClass`, public source, applicability, outcome, reason and evidence.
 - The architecture circuit records rule and verification checks. The product circuit records public journeys only. S4 discovery may record rule and verification checks. JSON Schema enforces these circuit-specific shapes.
+- The product reviewer receives sanitized public symptoms and intended outcomes. It stays black-box, does not inspect implementation or independently resolve AP applicability, and uses only caller-supplied rule references. When the caller supplies no grounded reference, use `ruleMapping=unresolved` with a `mappingReason`; never infer an AP from the visible symptom alone.
 - The Review Evidence Set is scope-selected. Inspecting metadata for all active APs is part of context discovery; receipt coverage remains limited to the rules and obligations selected for this review. Do not generate a catalog-wide AP matrix or require every guideline on every review.
 
 ### Requirement effect and assessment outcome
@@ -145,4 +146,3 @@ If native validation or required source evidence is unavailable, preserve the pr
 
 Use [arch-ledger](../../arch-ledger/SKILL.md) for persistence, recovery, idempotency and readback. Preserve historical receipts with their pinned original schema. Do not publish private evidence or introduce new effects without project authority.
 
-Use [arch-ledger](../../arch-ledger/SKILL.md) for persistence, recovery, idempotency and readback. Preserve historical receipts with their pinned original schema; no active legacy decoder. Do not publish private evidence or introduce new effects without project authority.
