@@ -1,73 +1,90 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Arch Loop source review artifact",
+  "title": "Arch Loop source review artifact v3",
+  "description": "Canonical machine-readable review receipt. JSON Schema validates structure; arch-ledger validates pinned source identity, frozen expected coverage, and cross-record semantics.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "const": 2
+      "const": 3,
+      "description": "Receipt contract version. New reviews use 3; historical v1/v2 receipts remain at their original pinned revisions."
     },
     "reviewId": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "description": "Unique producer receipt identity within one round."
     },
     "roundId": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "description": "Shared identity for the review attempt; both S9 circuits use the same value."
     },
     "stage": {
       "enum": [
         "S4",
         "S9"
-      ]
+      ],
+      "description": "S4 is source discovery; S9 is one of the two independent acceptance circuits."
     },
     "circuit": {
       "enum": [
         "discovery",
         "architecture",
         "product"
-      ]
+      ],
+      "description": "Producer responsibility within the existing workflow."
     },
     "target": {
-      "$ref": "#/$defs/target"
+      "$ref": "#/$defs/target",
+      "description": "Frozen target candidate and review scope."
     },
     "workflowRevision": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "Exact Arch Loop source commit SHA used for the workflow and all twelve skills."
     },
     "baseline": {
-      "$ref": "#/$defs/baseline"
+      "$ref": "#/$defs/baseline",
+      "description": "Exact selected architecture baseline identity."
     },
     "contextRef": {
       "anyOf": [
         {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Locator for the finalized Architecture Context Map and its frozen Review Evidence Set."
         },
         {
-          "type": "null"
+          "type": "null",
+          "description": "Null only for an incomplete receipt whose context could not be established."
         }
-      ]
+      ],
+      "description": "Source of scope-specific rule applicability and expected review evidence."
     },
     "planRef": {
       "anyOf": [
         {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Locator for the reviewed plan, when one exists."
         },
         {
-          "type": "null"
+          "type": "null",
+          "description": "Null when the review is review-only or no plan exists."
         }
-      ]
+      ],
+      "description": "Optional plan source; it does not replace the context map."
     },
     "producer": {
-      "$ref": "#/$defs/producer"
+      "$ref": "#/$defs/producer",
+      "description": "Actual producer and execution provenance."
     },
     "completion": {
       "enum": [
         "COMPLETE",
         "INCOMPLETE"
-      ]
+      ],
+      "description": "Whether every expected check in the frozen scope was assessed. Completion is separate from verdict."
     },
     "verdict": {
       "enum": [
@@ -76,34 +93,41 @@
         "BLOCKED",
         "NOT_RUN",
         "NOT_APPLICABLE"
-      ]
+      ],
+      "description": "Circuit result under the shared verdict authority; it is not a synonym for completion."
     },
     "coverage": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/check"
       },
+      "description": "Actual results for the finite Review Evidence Set selected in the context map. No catalog-wide AP matrix is expected.",
       "uniqueItems": true
     },
     "findings": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/finding"
-      }
+      },
+      "description": "Original finding occurrences from this review; later reports reference these IDs instead of rewriting them."
     },
     "gaps": {
       "type": "array",
       "items": {
         "type": "string",
-        "minLength": 1
-      }
+        "minLength": 1,
+        "description": "Specific missing expected evidence or prerequisite, with its effect on acceptance."
+      },
+      "description": "Required when completion is INCOMPLETE; empty for COMPLETE."
     },
     "residualRisk": {
       "type": "array",
       "items": {
         "type": "string",
-        "minLength": 1
-      }
+        "minLength": 1,
+        "description": "Known remaining risk that does not change the recorded circuit verdict."
+      },
+      "description": "Visible residual risk; never use it to conceal a blocking gap."
     }
   },
   "required": [
@@ -129,14 +153,17 @@
     "evidence": {
       "type": "object",
       "additionalProperties": false,
+      "description": "A re-checkable observation supporting one finding or coverage result.",
       "properties": {
         "locator": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Stable path, command/result reference, public surface, or sanitized evidence locator."
         },
         "observation": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "What was directly observed at this locator; separate observation from inference."
         }
       },
       "required": [
@@ -144,49 +171,63 @@
         "observation"
       ]
     },
-    "ruleLink": {
+    "ruleRef": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Qualified identity of a canonical rule. Source and revision identify the exact rule text; normative metadata remains in that source.",
       "properties": {
         "namespace": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Stable logical rule source, such as arch-rules, projects-home, or a project policy namespace."
         },
         "ruleId": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Stable rule identifier within the namespace; never invent or renumber it."
         },
         "source": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Exact canonical rule file or section locator at the declared revision."
         },
         "revision": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "status": {
-          "enum": [
-            "mapped",
-            "disputed"
-          ]
-        },
-        "reason": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Exact immutable source revision containing this rule; never null when a rule is referenced."
         }
       },
       "required": [
         "namespace",
         "ruleId",
         "source",
-        "revision",
+        "revision"
+      ]
+    },
+    "ruleLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One finding-to-rule relationship. Multiple independent obligations may govern one finding.",
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/ruleRef",
+          "description": "The exact qualified rule identity."
+        },
+        "status": {
+          "enum": [
+            "mapped",
+            "disputed"
+          ],
+          "description": "mapped means the relationship is established; disputed means this is a grounded candidate whose applicability or relationship remains contested."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why this rule governs the finding, or what evidence makes the candidate disputed."
+        }
+      },
+      "required": [
+        "rule",
         "status",
         "reason"
       ]
@@ -194,10 +235,12 @@
     "finding": {
       "type": "object",
       "additionalProperties": false,
+      "description": "One original observed finding. Preserve its identity and evidence across later reconciliation.",
       "properties": {
         "occurrenceId": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+          "description": "Unique occurrence identity within the review; allocate once for this observation."
         },
         "findingId": {
           "anyOf": [
@@ -208,26 +251,31 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "Stable defect identity; null only while defect identity is unresolved."
         },
         "identity": {
           "enum": [
             "new",
             "linked",
             "unresolved"
-          ]
+          ],
+          "description": "new is a distinct defect; linked reuses an established prior defect; unresolved preserves uncertain identity."
         },
         "priorRefs": {
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Original receipt/finding reference."
           },
+          "description": "Known prior occurrence/finding references. Required for linked identity.",
           "uniqueItems": true
         },
         "title": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Short statement of the observed defect."
         },
         "severity": {
           "enum": [
@@ -235,24 +283,28 @@
             "P1",
             "P2",
             "P3"
-          ]
+          ],
+          "description": "Impact-based severity; do not derive it mechanically from AP priority."
         },
         "confirmation": {
           "enum": [
             "confirmed",
             "unresolved",
             "rejected"
-          ]
+          ],
+          "description": "Whether the defect claim is supported, unresolved, or refuted by discriminating evidence."
         },
         "impact": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Concrete user, data, security, contract, or operational consequence."
         },
         "evidence": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/evidence"
           },
+          "description": "Direct observations that support the claim; no unsupported suspicion.",
           "minItems": 1
         },
         "ruleMapping": {
@@ -261,14 +313,21 @@
             "other",
             "disputed",
             "unresolved"
-          ]
+          ],
+          "description": "Aggregate attribution state. Its exact meaning and relationship to ruleLinks are defined in the shared review artifact contract."
         },
         "ruleLinks": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/ruleLink"
           },
+          "description": "Qualified rule links. Semantic validation also rejects duplicate namespace/ruleId pairs even when their reasons differ.",
           "uniqueItems": true
+        },
+        "mappingReason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Required for other, disputed, or unresolved attribution. Explain inspected sources, contested relationship, or missing evidence."
         },
         "disposition": {
           "enum": [
@@ -277,7 +336,8 @@
             "log-only",
             "blocked",
             "resolved"
-          ]
+          ],
+          "description": "Current action disposition. Resolved requires evidence of closure at the reviewed candidate."
         }
       },
       "required": [
@@ -339,22 +399,6 @@
           "if": {
             "properties": {
               "ruleMapping": {
-                "const": "other"
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "ruleLinks": {
-                "maxItems": 0
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "ruleMapping": {
                 "const": "mapped"
               }
             }
@@ -364,25 +408,38 @@
               "ruleLinks": {
                 "minItems": 1,
                 "items": {
-                  "allOf": [
-                    {
-                      "$ref": "#/$defs/ruleLink"
-                    },
-                    {
-                      "properties": {
-                        "status": {
-                          "const": "mapped"
-                        },
-                        "revision": {
-                          "type": "string",
-                          "minLength": 1
-                        }
-                      }
+                  "properties": {
+                    "status": {
+                      "const": "mapped"
                     }
-                  ]
+                  }
                 }
               }
+            },
+            "not": {
+              "required": [
+                "mappingReason"
+              ]
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ruleMapping": {
+                "const": "other"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ruleLinks": {
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "mappingReason"
+            ]
           }
         },
         {
@@ -402,34 +459,64 @@
                       "const": "disputed"
                     }
                   }
-                }
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "mappingReason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ruleMapping": {
+                "const": "unresolved"
               }
             }
+          },
+          "then": {
+            "properties": {
+              "ruleLinks": {
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "mappingReason"
+            ]
           }
         }
       ]
     },
-    "check": {
+    "ruleCheck": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Assessment of one selected rule from the frozen Review Evidence Set.",
       "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
         "kind": {
+          "const": "rule",
+          "description": "Discriminator for a canonical rule assessment."
+        },
+        "rule": {
+          "$ref": "#/$defs/ruleRef",
+          "description": "The same qualified rule identity used by any finding links to this rule."
+        },
+        "requirement": {
           "enum": [
-            "rule",
-            "journey",
-            "verification"
-          ]
+            "blocking",
+            "advisory",
+            "unknown"
+          ],
+          "description": "blocking failures prevent PASS; advisory failures are retained but do not alone block PASS; unknown prevents PASS."
         },
         "applicability": {
           "enum": [
             "applicable",
             "not_applicable",
             "unknown"
-          ]
+          ],
+          "description": "Whether the canonical rule governs this reviewed scope, based on the finalized context map."
         },
         "outcome": {
           "enum": [
@@ -438,33 +525,203 @@
             "BLOCKED",
             "NOT_RUN",
             "NOT_APPLICABLE"
-          ]
-        },
-        "source": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1
-            },
-            {
-              "type": "null"
-            }
-          ]
+          ],
+          "description": "Observed assessment result; BLOCKED and NOT_RUN are incomplete evidence."
         },
         "reason": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Why the rule applies or does not apply, how its requirement effect was derived, and what the evidence establishes."
         },
         "evidence": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/evidence"
-          }
+          },
+          "description": "Direct evidence for the assessment; PASS, FAIL and NOT_APPLICABLE require at least one item."
         }
       },
       "required": [
-        "id",
         "kind",
+        "rule",
+        "requirement",
+        "applicability",
+        "outcome",
+        "reason",
+        "evidence"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "const": "NOT_APPLICABLE"
+              },
+              "requirement": {
+                "enum": [
+                  "blocking",
+                  "advisory"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "BLOCKED",
+                  "NOT_RUN"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "requirement": {
+                "const": "unknown"
+              },
+              "outcome": {
+                "enum": [
+                  "BLOCKED",
+                  "NOT_RUN"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "applicable"
+              },
+              "requirement": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "BLOCKED",
+                  "NOT_RUN"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "NOT_APPLICABLE"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "journeyCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One black-box public user journey. The product circuit uses all three stable journey classes.",
+      "properties": {
+        "kind": {
+          "const": "journey",
+          "description": "Discriminator for a public user journey."
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable scenario identity within this review."
+        },
+        "journeyClass": {
+          "enum": [
+            "happy_path",
+            "empty_state",
+            "error_recovery"
+          ],
+          "description": "One of the three product review classes; the product circuit records each class exactly once in its expected evidence set."
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "not_applicable",
+            "unknown"
+          ],
+          "description": "Whether this public journey applies to the reviewed product surface."
+        },
+        "outcome": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "NOT_RUN",
+            "NOT_APPLICABLE"
+          ],
+          "description": "Observed public-surface result; an acknowledgment alone cannot satisfy happy_path."
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "description": "Public command, API, UI, agent workflow, or other consumer surface used for this journey."
+            },
+            {
+              "type": "null",
+              "description": "Null only when relevant evidence is genuinely unavailable at an incomplete checkpoint."
+            }
+          ],
+          "description": "Public command, API, UI, agent workflow, or other consumer surface used for this journey."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Expected and observed user outcome, including a reason for non-applicability or an execution gap."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "description": "Direct public interaction evidence; PASS, FAIL and NOT_APPLICABLE require at least one item."
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "journeyClass",
         "applicability",
         "outcome",
         "source",
@@ -532,32 +789,12 @@
           },
           "then": {
             "properties": {
-              "evidence": {
-                "minItems": 1
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "rule"
-              },
-              "outcome": {
-                "enum": [
-                  "PASS",
-                  "FAIL",
-                  "NOT_APPLICABLE"
-                ]
-              }
-            }
-          },
-          "then": {
-            "properties": {
               "source": {
                 "type": "string",
                 "minLength": 1
+              },
+              "evidence": {
+                "minItems": 1
               }
             }
           }
@@ -580,42 +817,223 @@
         }
       ]
     },
+    "verificationCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One non-rule verification obligation selected for this review.",
+      "properties": {
+        "kind": {
+          "const": "verification",
+          "description": "Discriminator for a technical or contract verification."
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identity of the check in the finalized Review Evidence Set."
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "not_applicable",
+            "unknown"
+          ],
+          "description": "Whether this verification applies to the reviewed scope."
+        },
+        "outcome": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "NOT_RUN",
+            "NOT_APPLICABLE"
+          ],
+          "description": "Observed verification result."
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "description": "Exact command, test, source, artifact or execution locator."
+            },
+            {
+              "type": "null",
+              "description": "Null only when relevant evidence is genuinely unavailable at an incomplete checkpoint."
+            }
+          ],
+          "description": "Exact command, test, source, artifact or execution locator."
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What was checked and why the observed result supports this outcome."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "description": "Direct check output or source evidence; PASS, FAIL and NOT_APPLICABLE require at least one item."
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "applicability",
+        "outcome",
+        "source",
+        "reason",
+        "evidence"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "const": "NOT_APPLICABLE"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "BLOCKED",
+                  "NOT_RUN"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "BLOCKED",
+                  "NOT_RUN"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "PASS",
+                  "FAIL"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "NOT_APPLICABLE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check": {
+      "description": "Exactly one rule, journey, or verification result.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ruleCheck"
+        },
+        {
+          "$ref": "#/$defs/journeyCheck"
+        },
+        {
+          "$ref": "#/$defs/verificationCheck"
+        }
+      ]
+    },
     "baseline": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Selected architecture baseline identity. A referenced baseline rule must match this namespace and revision.",
       "properties": {
         "namespace": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "Stable namespace of the selected rule baseline."
             },
             {
-              "type": "null"
+              "type": "null",
+              "description": "Null only when an incomplete review could not resolve the baseline."
             }
-          ]
+          ],
+          "description": "Stable namespace of the selected rule baseline."
         },
         "version": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "Baseline's published VERSION value."
             },
             {
-              "type": "null"
+              "type": "null",
+              "description": "Null only when an incomplete review could not resolve the baseline version."
             }
-          ]
+          ],
+          "description": "Published VERSION value of the selected baseline."
         },
         "revision": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "Exact immutable Git revision containing VERSION, catalog.json, index.json and rule bodies."
             },
             {
-              "type": "null"
+              "type": "null",
+              "description": "Null only when an incomplete review could not resolve the baseline revision."
             }
-          ]
+          ],
+          "description": "Exact immutable Git revision containing VERSION, catalog.json, index.json and rule bodies."
         }
       },
       "required": [
@@ -627,68 +1045,85 @@
     "target": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Immutable target and exact review scope.",
       "properties": {
         "repository": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Canonical repository identity."
         },
         "revision": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "Exact candidate revision reviewed."
             },
             {
-              "type": "null"
+              "type": "null",
+              "description": "Null only when relevant evidence is genuinely unavailable at an incomplete checkpoint."
             }
-          ]
+          ],
+          "description": "Exact candidate revision reviewed."
         },
         "snapshot": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "Immutable content snapshot or digest locator for the reviewed candidate."
             },
             {
-              "type": "null"
+              "type": "null",
+              "description": "Null only when relevant evidence is genuinely unavailable at an incomplete checkpoint."
             }
-          ]
+          ],
+          "description": "Immutable content snapshot or digest locator for the reviewed candidate."
         },
         "scope": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Human-readable boundary of the reviewed behavior."
         },
         "paths": {
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "In-scope repository path."
           },
+          "description": "Exact in-scope paths for a change review; empty for a repository-wide review when appropriate.",
           "uniqueItems": true
         },
         "scopeKind": {
           "enum": [
             "change",
             "repository"
-          ]
+          ],
+          "description": "change compares a frozen base to candidate; repository reviews use one pinned snapshot."
         },
         "baseRevision": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "Exact recorded base revision for a change review; null for repository-wide review or unresolved incomplete scope."
             },
             {
-              "type": "null"
+              "type": "null",
+              "description": "Null only when relevant evidence is genuinely unavailable at an incomplete checkpoint."
             }
-          ]
+          ],
+          "description": "Exact recorded base revision for a change review; null for repository-wide review or unresolved incomplete scope."
         },
         "excludedPaths": {
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Explicitly excluded path or boundary, with its reason recorded in scope/context."
           },
+          "description": "Excluded paths remain open in history and cannot be represented as closed.",
           "uniqueItems": true
         }
       },
@@ -724,28 +1159,34 @@
     "producer": {
       "type": "object",
       "additionalProperties": false,
+      "description": "The actual producer and execution provenance.",
       "properties": {
         "skill": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Canonical producer skill name."
         },
         "execution": {
           "enum": [
             "independent",
             "inline",
             "not_run"
-          ]
+          ],
+          "description": "independent is a separate reviewer execution; inline is evidence from the lead/implementer; not_run means no reviewer execution."
         },
         "identity": {
           "anyOf": [
             {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "description": "Stable reviewer identity supplied by the host or caller."
             },
             {
-              "type": "null"
+              "type": "null",
+              "description": "Null only when execution is not_run."
             }
-          ]
+          ],
+          "description": "Stable reviewer identity; null only when execution is not_run."
         }
       },
       "required": [
@@ -854,6 +1295,13 @@
           },
           "findings": {
             "maxItems": 0
+          },
+          "producer": {
+            "properties": {
+              "identity": {
+                "type": "null"
+              }
+            }
           }
         }
       }
@@ -885,14 +1333,83 @@
                   "$ref": "#/$defs/check"
                 },
                 {
-                  "properties": {
-                    "outcome": {
-                      "enum": [
-                        "PASS",
-                        "NOT_APPLICABLE"
+                  "anyOf": [
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/ruleCheck"
+                        },
+                        {
+                          "properties": {
+                            "requirement": {
+                              "const": "advisory"
+                            },
+                            "outcome": {
+                              "enum": [
+                                "PASS",
+                                "FAIL",
+                                "NOT_APPLICABLE"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/ruleCheck"
+                        },
+                        {
+                          "properties": {
+                            "requirement": {
+                              "const": "blocking"
+                            },
+                            "outcome": {
+                              "enum": [
+                                "PASS",
+                                "NOT_APPLICABLE"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/journeyCheck"
+                        },
+                        {
+                          "properties": {
+                            "outcome": {
+                              "enum": [
+                                "PASS",
+                                "NOT_APPLICABLE"
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/verificationCheck"
+                        },
+                        {
+                          "properties": {
+                            "outcome": {
+                              "enum": [
+                                "PASS",
+                                "NOT_APPLICABLE"
+                              ]
+                            }
+                          }
+                        }
                       ]
                     }
-                  }
+                  ]
                 }
               ]
             }
@@ -1001,22 +1518,15 @@
           },
           "coverage": {
             "items": {
-              "allOf": [
-                {
-                  "$ref": "#/$defs/check"
-                },
-                {
-                  "properties": {
-                    "outcome": {
-                      "enum": [
-                        "BLOCKED",
-                        "NOT_RUN",
-                        "NOT_APPLICABLE"
-                      ]
-                    }
-                  }
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "BLOCKED",
+                    "NOT_RUN",
+                    "NOT_APPLICABLE"
+                  ]
                 }
-              ]
+              }
             }
           }
         }
@@ -1187,11 +1697,53 @@
             "properties": {
               "coverage": {
                 "contains": {
-                  "properties": {
-                    "outcome": {
-                      "const": "FAIL"
+                  "anyOf": [
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/ruleCheck"
+                        },
+                        {
+                          "properties": {
+                            "requirement": {
+                              "const": "blocking"
+                            },
+                            "outcome": {
+                              "const": "FAIL"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/journeyCheck"
+                        },
+                        {
+                          "properties": {
+                            "outcome": {
+                              "const": "FAIL"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/verificationCheck"
+                        },
+                        {
+                          "properties": {
+                            "outcome": {
+                              "const": "FAIL"
+                            }
+                          }
+                        }
+                      ]
                     }
-                  }
+                  ]
                 }
               }
             }
@@ -1245,11 +1797,53 @@
               "properties": {
                 "coverage": {
                   "contains": {
-                    "properties": {
-                      "outcome": {
-                        "const": "FAIL"
+                    "anyOf": [
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/ruleCheck"
+                          },
+                          {
+                            "properties": {
+                              "requirement": {
+                                "const": "blocking"
+                              },
+                              "outcome": {
+                                "const": "FAIL"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/journeyCheck"
+                          },
+                          {
+                            "properties": {
+                              "outcome": {
+                                "const": "FAIL"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/verificationCheck"
+                          },
+                          {
+                            "properties": {
+                              "outcome": {
+                                "const": "FAIL"
+                              }
+                            }
+                          }
+                        ]
                       }
-                    }
+                    ]
                   }
                 }
               }
@@ -1300,19 +1894,285 @@
       "then": {
         "properties": {
           "coverage": {
-            "contains": {
-              "properties": {
-                "kind": {
-                  "const": "journey"
-                },
-                "outcome": {
-                  "const": "PASS"
+            "allOf": [
+              {
+                "contains": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/journeyCheck"
+                    },
+                    {
+                      "properties": {
+                        "journeyClass": {
+                          "const": "happy_path"
+                        },
+                        "outcome": {
+                          "enum": [
+                            "PASS",
+                            "NOT_APPLICABLE"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/journeyCheck"
+                    },
+                    {
+                      "properties": {
+                        "journeyClass": {
+                          "const": "empty_state"
+                        },
+                        "outcome": {
+                          "enum": [
+                            "PASS",
+                            "NOT_APPLICABLE"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/journeyCheck"
+                    },
+                    {
+                      "properties": {
+                        "journeyClass": {
+                          "const": "error_recovery"
+                        },
+                        "outcome": {
+                          "enum": [
+                            "PASS",
+                            "NOT_APPLICABLE"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/journeyCheck"
+                    },
+                    {
+                      "properties": {
+                        "outcome": {
+                          "const": "PASS"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "circuit": {
+            "const": "architecture"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ruleCheck"
+                },
+                {
+                  "$ref": "#/$defs/verificationCheck"
+                }
+              ]
             }
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "circuit": {
+            "const": "product"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "items": {
+              "$ref": "#/$defs/journeyCheck"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "circuit": {
+            "const": "discovery"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ruleCheck"
+                },
+                {
+                  "$ref": "#/$defs/verificationCheck"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "schemaVersion": 3,
+      "reviewId": "example-architecture-pass",
+      "roundId": "fixture-round",
+      "stage": "S9",
+      "circuit": "architecture",
+      "target": {
+        "repository": "example/repo",
+        "revision": "fixture-head",
+        "snapshot": "fixture-head",
+        "scope": "receipt fixture",
+        "paths": [
+          "README.md"
+        ],
+        "scopeKind": "change",
+        "baseRevision": "fixture-base",
+        "excludedPaths": []
+      },
+      "workflowRevision": "7.0.0-fixture",
+      "baseline": {
+        "namespace": "arch-rules",
+        "version": "1.1.1",
+        "revision": "fixture-rules-1"
+      },
+      "contextRef": "fixture:context",
+      "planRef": null,
+      "producer": {
+        "skill": "arch-implementation-review",
+        "execution": "independent",
+        "identity": "reviewer-a"
+      },
+      "completion": "COMPLETE",
+      "verdict": "PASS",
+      "coverage": [
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-011",
+            "source": "fixture:AP-011.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "blocking",
+          "applicability": "applicable",
+          "outcome": "PASS",
+          "reason": "Canonical criterion assessed.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "rule",
+          "rule": {
+            "namespace": "arch-rules",
+            "ruleId": "AP-015",
+            "source": "fixture:AP-015.md",
+            "revision": "fixture-rules-1"
+          },
+          "requirement": "advisory",
+          "applicability": "applicable",
+          "outcome": "FAIL",
+          "reason": "The guideline is unmet and retained as advisory evidence.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ]
+        },
+        {
+          "kind": "verification",
+          "id": "source-contract",
+          "applicability": "applicable",
+          "outcome": "PASS",
+          "source": "fixture:tests",
+          "reason": "The check ran.",
+          "evidence": [
+            {
+              "locator": "fixture:tests",
+              "observation": "Observed result."
+            }
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "occurrenceId": "occ-1",
+          "findingId": "f-advisory",
+          "identity": "new",
+          "priorRefs": [],
+          "title": "Observed contract defect",
+          "severity": "P3",
+          "confirmation": "confirmed",
+          "impact": "Bounded contract confusion.",
+          "evidence": [
+            {
+              "locator": "fixture:source",
+              "observation": "Observed result."
+            }
+          ],
+          "ruleMapping": "mapped",
+          "ruleLinks": [
+            {
+              "rule": {
+                "namespace": "arch-rules",
+                "ruleId": "AP-015",
+                "source": "fixture:AP-015.md",
+                "revision": "fixture-rules-1"
+              },
+              "status": "mapped",
+              "reason": "The canonical obligation governs this finding."
+            }
+          ],
+          "disposition": "log-only"
+        }
+      ],
+      "gaps": [],
+      "residualRisk": []
     }
   ]
 }
