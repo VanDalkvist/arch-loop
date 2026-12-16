@@ -132,6 +132,8 @@
 
 The source edits are being made directly on `main` as required by MAIN-001. This session has authorized GitHub read/write access but no checkout or repository test runner; `git clone` failed because the execution environment could not resolve GitHub, and the repository has no existing Actions workflow. JSON parsing and source-level checks can be performed through the GitHub connector, but native Draft 2020-12 validation and the Python test suite remain unexecuted. Keep those gates open and record both independent S9 circuits as `NOT_RUN` if no independent host is available. Do not claim schema validation, behavioral acceptance or PASS from source inspection alone.
 
+Source-level checks on candidate `38332c6c8293229fe307717609ead04429166502`: schema JSON parses; schemaVersion is 3; six example IDs are unique; S9 circuit and S4-only top-level NOT_APPLICABLE guards are present; the unknown-applicability rule no longer overwrites requirement; all 12 skills remain. The source diff from base `195c837e0cf41a18621ab1674f2fb42a6c9cad73` is limited to the schema, contract tests, artifact instructions, this plan and changelog; no historical receipt was modified. A separate Python `jsonschema` 4.26.0 Draft 2020-12 probe validated the new cross-field fragments and 11 targeted cases (11/11). This is fragment-level verification only: the exact full schema, six embedded examples and all 35 repository test methods have not been run through the repository's native suite.
+
 ## S8–S12 — Completion Contract
 
 - Every changed contract has a failing test observed before implementation and a passing test afterward.
