@@ -48,6 +48,117 @@ Interpretation of Birgitta Böckeler's [Harness engineering for coding agent use
 
 The structural sensor exposes a narrow API with explicit inputs; composition supplies filesystem and process effects. The semantic validation sequence in the artifact contract remains agent-executed: external catalog membership, expected-set matching, cross-receipt identity and evidence truth are not guaranteed by Ajv. The current context/decision history is partly Markdown; deterministic cross-artifact checking needs a stable structured expected-set input first. Do not duplicate semantic policy, introduce a registry or claim complete automation. Keep inexpensive native feedback close to S8, use S9 for independent evidence, then S11 to improve the guides or sensors where justified.
 
+
+## Control flow and data flow
+
+Solid edges describe control/data handoffs in the skill protocol. Dotted edges describe learning or optional downstream consumption. The state machine is agent-executed; the diagram does not imply a deployed workflow engine.
+
+```mermaid
+flowchart TD
+    G["Guides: pinned rules, project policy, skills"]
+    M["Memory and prior ledger/receipts"]
+    U["User intent and authority"]
+    A["S0-S2: context recovery and orientation"]
+    C["Architecture Context Map + Review Evidence Set"]
+    R["S3-S3a: research and bounded legacy discovery"]
+    D["S4: discovery review"]
+    F["Discovery receipt JSON"]
+    T["S5: triage / scope gate"]
+    P["S6-S7: saved, reviewed plan"]
+    X["S8: execute bounded slice"]
+    N["Native tests / lint / build receipts"]
+    V["S9: freeze candidate, scope, prior IDs"]
+    AR["Architecture/code reviewer"]
+    PR["Product reviewer"]
+    RA["Architecture receipt JSON"]
+    RP["Product receipt JSON"]
+    S["Structural sensor: Ajv"]
+    H["Semantic reconciliation and acceptance decision"]
+    L["S10: original receipts + ledger/checkpoint"]
+    K["S11: learning outcome"]
+    Z["S12: summary / stop"]
+    EO["Engineering Observations: validated consumer draft"]
+    O["Ouroboros: intervention research"]
+
+    G --> A
+    M --> A
+    U --> A
+    A --> C
+    C -->|Full cycle| R
+    R --> D
+    D --> F
+    F --> T
+    T -->|READY| P
+    P --> X
+    X --> N
+    N --> V
+    C -->|Explicit review| V
+    C --> V
+    V --> AR
+    V --> PR
+    AR --> RA
+    PR --> RP
+    RA --> S
+    RP --> S
+    S --> H
+    C --> H
+    M --> H
+    H --> L
+    T -->|No selected fixes or blocked| L
+    L --> K
+    K --> Z
+    K -.->|Authorized next round| A
+    K -.->|Verified lesson / owner-authorized change| G
+    L -.->|Separate admitted consumer| EO
+    EO -.-> O
+    O -.->|Tested improvement hypothesis| K
+```
+
+S4 receipt validation and persistence also occur at S5 before repair; both use the same schema and ledger boundary. Every early terminal failure goes through S10/S11 with the evidence actually available. Reconciliation may be provisional at S9; final acceptance includes S10 validation and readback. Resume at S10 uses original bytes and identities.
+
+### Artifact inventory and concrete example
+
+The current protocol deliberately uses existing files and references. Formats below describe what is actually specified today.
+
+| Artifact / payload | Format and owner | Durability / current limit |
+| --- | --- | --- |
+| Rule catalog and policy | JSON metadata + Markdown bodies, baseline/project owners | Git-pinned canonical inputs |
+| Context Map / Review Evidence Set | Structured concepts in Markdown or existing host/plan context, arch-context | No separate versioned JSON schema or deterministic set-equality checker |
+| Legacy candidates, research and scope decision | Existing packet/plan/ledger/host output, relevant skills | No universal persisted JSON receipt |
+| Reviewed slices | Markdown Superpowers plan, arch-slice-planning | Saved plan, target and acceptance criteria |
+| Changed candidate and native evidence | Git revision or frozen dirty snapshot; actual tool outputs, arch-fix/target project | No universal tool-output envelope or raw-log store |
+| Review receipts | JSON Schema v3, arch-review and circuit producers | S4/S9 original source records at existing ledger owner |
+| Structural validation result | JSON `{ kind: "receipt-structure", valid, errors }`, TS CLI | Command output; no separate mandatory durable file |
+| Acceptance, triage, finding continuity and checkpoint | Markdown ledger, arch-ledger/orchestrator | Original source IDs/refs, decisions, validation/readback status |
+| Learning outcome | Existing memory.md and checkpoint, arch-memory | Verified reusable lessons or NO_CHANGE / explicit gap |
+| EO consumer record | EO-owned Zod contract | Separate extraction, semantic admission and delivery; no active v3 automatic export in Arch Loop |
+
+A real source example is [round 07](arch-improvement/review-log.md#2026-12-16-review-receipt-v3-07), targeting 7.0.0 candidate `61e75f0855a44adca5aeea0f4622736df2fc207a`, before the TypeScript migration:
+
+- [Frozen context and expected set](https://github.com/VanDalkvist/arch-loop/blob/61e75f0855a44adca5aeea0f4622736df2fc207a/docs/superpowers/plans/2026-12-16-review-receipt-v3.md#frozen-architecture-context-map-and-review-evidence-set): plan Markdown, 11 AP checks, 4 local obligations, 4 verification checks, 3 product journeys.
+- [Architecture JSON](arch-improvement/reviews/2026-12-16-review-receipt-v3-07-architecture.json): 19 expected rows, all NOT_RUN; zero findings, incomplete execution.
+- [Product JSON](arch-improvement/reviews/2026-12-16-review-receipt-v3-07-product.json): 3 journey rows, all NOT_RUN; zero findings, incomplete execution.
+- [Ledger](arch-improvement/review-log.md#2026-12-16-review-receipt-v3-07) and [memory](arch-improvement/memory.md#2026-12-16--receipt-v3-cross-field-guards-and-verification-boundaries): persisted with exact Git readback; native full-schema validation and independent acceptance remained open.
+- Empty findings in these receipts provide no measured defect-free outcome. Round 06 contains actual prior findings under its historical schema v2; preserve those originals. A future v3 repeat uses the same stable finding IDs when evidence supports the match.
+
+## Where the harness is strong and where evidence is missing
+
+Böckeler distinguishes feedforward and feedback, computational and inferential execution, and maintainability, architecture fitness and behavior. Apply those axes to each control separately:
+
+| Regulation goal | Feedforward | Feedback | Actual boundary |
+| --- | --- | --- | --- |
+| Maintainability | MOD-001, stack policy, selected AP, narrow skills | target-native lint, tests, structural checks; S4/S9 code review | Native checks depend on actual target tooling; no universal automatic instrumentation |
+| Architecture fitness | pinned rule criteria, map, reviewed slices | S9 architecture/code inference; Ajv for the receipt format | Ajv checks the shape of the measurement, not whether architecture satisfies AP rules |
+| Product behavior | user job, acceptance criteria, public journey definitions | public commands/UI/API and independent product assessment | Actual journeys require an authorized executable host; NOT_RUN remains unknown |
+| Review-process integrity | stage/circuit contract, IDs, schema and authoring instructions | structural sensor, semantic ledger reconciliation, prior-finding checks | Cross-artifact semantic checks are still agent-executed |
+| Harness learning | previous memory, explicit owner corrections | recorded failures and rechecks, external EO/Ouroboros research | Control exposure and reduced recurrence require measured independent tasks |
+
+A schema is a guide when supplied as a constrained authoring contract, and becomes computational feedback when a validator runs on returned data. No provider-native constrained generation is established by these files. Gates consume evidence and make a decision; receipts carry observations. S11 is the steering loop: select a justified change to a guide or sensor, preserve source ownership, and measure its effect later.
+
+Fowler's configuration/use separation supports the current sensor: `createReceiptValidator(schema)` receives the contract explicitly; the composition module reads the filesystem and invokes the validator. It returns Ajv diagnostics with no extra registry or runtime dependency on ledger/EO. Node type stripping is execution support, not a type checker ([Node documentation](https://nodejs.org/api/typescript.html)); the current manifest has no `tsc` gate. The production boundary accepts unknown JSON and checks it at runtime, while intentionally malformed test fixtures have localized mutable types. Strict compile-time verification and native behavioral execution remain separate evidence.
+
+The most useful next deterministic improvement is conditional on a real missing/incorrect cross-artifact comparison: give the existing expected set a stable machine-readable representation, then compare qualified keys, pinned rule references and candidate identity with the original receipts. Keep it at the existing context/ledger boundary. Until such a slice is implemented and tested, the current semantic checks remain manual/inferential. Avoid a new rule engine, universal sensor registry or obligatory standalone file for each state.
+
 ## Current toolchain
 
 Node.js >=22.18 with native type stripping and test runner; Ajv 8 Draft 2020-12. `npm install`, `npm test`, `npm run validate:receipt -- <receipt.json>` in the checkout. The sensor is structural only and does not mutate input. Exit 0 valid structure, 1 invalid, 2 invocation/input/schema failure. No production service or new workflow state.
