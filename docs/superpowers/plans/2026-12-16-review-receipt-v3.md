@@ -39,10 +39,16 @@
   - `Development-first`: update the active contract directly, no compatibility decoder or legacy path; preserve historical receipts. Source `projects-home/.agents/policy/development/AGENTS.md#development-first`.
   - `MOD-001`: preserve ownership and explicit public contracts; this documentation/skills repository needs no synthetic `modules/` tree. Source `projects-home/.agents/policy/architecture/AGENTS.md#mandatory-modularity-invariant`.
   - `NATIVE-001`: use Draft 2020-12 and the existing `jsonschema` dependency; no custom validator or additional dependency. Source `projects-home/.agents/policy/knowledge/AGENTS.md#native-001`.
+- Local policy evidence assigned to architecture/code, all under namespace `projects-home` at revision `844b7481a7d1338eaec1eda868cd51295df19cf6`:
+  - `MAIN-001`: `projects-home/.agents/policy/development/AGENTS.md#MAIN-001`.
+  - `Development-first`: `projects-home/.agents/policy/development/AGENTS.md#development-first`.
+  - `MOD-001`: `projects-home/.agents/policy/architecture/AGENTS.md#mandatory-modularity-invariant`.
+  - `NATIVE-001`: `projects-home/.agents/policy/knowledge/AGENTS.md#native-001`.
 - Selected rule evidence assigned to architecture/code:
   - `AP-012` (`critical`, blocking): validate receipt inputs at the trusted boundary; exact path `rules/contracts/AP-012.md`.
   - `AP-015` (`guideline`, advisory): keep the contract minimal; exact path `rules/modularity/AP-015.md`.
   - `AP-018` (`baseline`, blocking at mvp): keep the schema and authoring instructions clear; exact path `rules/modularity/AP-018.md`.
+  - `AP-019` (`baseline`, advisory): reviewed the schema's file size; it remains one cohesive public contract, and splitting its definitions/examples would add external-reference and packaging coupling without separating ownership; exact path `rules/modularity/AP-019.md`.
   - `AP-026` (`critical`, blocking): treat the receipt as a versioned public contract with contract tests; exact path `rules/contracts/AP-026.md`.
   - `AP-028` (`baseline`, advisory before its prod threshold): deterministic, layer-appropriate tests; exact path `rules/verification/AP-028.md`.
   - `AP-050` (`critical`, blocking): explicit status/enum contract and valid transitions; exact path `rules/contracts/AP-050.md`.
