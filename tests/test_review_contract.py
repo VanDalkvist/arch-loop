@@ -412,6 +412,52 @@ class ReviewContractTest(unittest.TestCase):
         self.assertIn("empty_state", product)
         self.assertIn("error_recovery", product)
 
+    def test_s9_circuit_is_one_of_two_acceptance_circuits(self):
+        r = receipt()
+        r.update(circuit="discovery")
+        r["producer"] = {
+            "skill": "arch-review", "execution": "independent",
+            "identity": "reviewer-a",
+        }
+        self.invalid(r)
+
+        r = receipt()
+        r.update(stage="S4")
+        self.invalid(r)
+
+    def test_not_applicable_verdict_is_reserved_for_s4_discovery(self):
+        r = receipt()
+        r.update(verdict="NOT_APPLICABLE")
+        self.invalid(r)
+
+        r = product_receipt()
+        r.update(verdict="NOT_APPLICABLE")
+        self.invalid(r)
+
+        r = receipt()
+        r.update(stage="S4", circuit="discovery", verdict="NOT_APPLICABLE")
+        r["producer"] = {
+            "skill": "arch-review", "execution": "inline", "identity": "lead",
+        }
+        self.valid(r)
+
+    def test_unknown_applicability_and_requirement_are_independent(self):
+        r = receipt()
+        r["coverage"][0].update(
+            applicability="unknown", requirement="blocking", outcome="BLOCKED",
+        )
+        r.update(
+            completion="INCOMPLETE", verdict="BLOCKED",
+            gaps=["Applicability could not be resolved."],
+        )
+        self.valid(r)
+
+        r = receipt()
+        r["coverage"][0].update(
+            applicability="unknown", requirement="blocking", outcome="PASS",
+        )
+        self.invalid(r)
+
     def test_embedded_examples_validate(self):
         self.assertGreaterEqual(len(self.schema.get("examples", [])), 1)
         for example in self.schema["examples"]:
