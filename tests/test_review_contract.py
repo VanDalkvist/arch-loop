@@ -197,6 +197,20 @@ class ReviewContractTest(unittest.TestCase):
         ]
         self.invalid(r)
 
+    def test_new_identity_has_no_prior_refs(self):
+        r = receipt()
+        f = finding()
+        f["priorRefs"] = ["review-old#f-1"]
+        r["findings"] = [f]
+        self.invalid(r)
+
+    def test_execution_identity_matches_execution_state(self):
+        r = receipt()
+        r["producer"]["identity"] = None
+        r.update(completion="INCOMPLETE", verdict="BLOCKED", gaps=["Evidence gap."])
+        r["coverage"][0]["outcome"] = "BLOCKED"
+        self.invalid(r)
+
     def test_prior_identity_and_multi_rule_mapping(self):
         r = receipt()
         f = finding(links=[
