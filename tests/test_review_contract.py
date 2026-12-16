@@ -363,6 +363,19 @@ class ReviewContractTest(unittest.TestCase):
         self.assertIn("ruleRef", artifact)
         self.assertIn("advisory", artifact)
 
+    def test_orchestrator_and_reviewers_share_v3_coverage_contract(self):
+        loop = (ROOT / "skills/arch-loop/SKILL.md").read_text()
+        review = (ROOT / "skills/arch-review/SKILL.md").read_text()
+        implementation = (ROOT / "skills/arch-implementation-review/SKILL.md").read_text()
+        product = (ROOT / "skills/arch-product-review/SKILL.md").read_text()
+        self.assertIn("Review Evidence Set", loop)
+        self.assertIn("schema v3", loop.lower())
+        self.assertIn("Review Evidence Set", review)
+        self.assertIn("Review Evidence Set", implementation)
+        self.assertIn("happy_path", product)
+        self.assertIn("empty_state", product)
+        self.assertIn("error_recovery", product)
+
     def test_embedded_examples_validate(self):
         self.assertGreaterEqual(len(self.schema.get("examples", [])), 1)
         for example in self.schema["examples"]:
